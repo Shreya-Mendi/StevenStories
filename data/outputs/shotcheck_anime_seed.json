@@ -1,0 +1,49 @@
+{
+  "stage": "shotcheck",
+  "model": "anime_resnet50_full_la_lr9e-05",
+  "split": "val",
+  "n": {
+    "runs": 2
+  },
+  "metrics": {
+    "seed0_val_macro_f1": 0.7716,
+    "seed1_val_macro_f1": 0.7562,
+    "spread": 0.0154,
+    "seed1_run": {
+      "run_name": "full_la_lr9e-05_seed1",
+      "freeze": "full",
+      "lr": 9e-05,
+      "seed": 1,
+      "train_frames": 2262,
+      "best_val_macro_f1": 0.7562,
+      "best_val_accuracy": 0.7721,
+      "best_val_macro_f1_3": 0.8218,
+      "epochs_run": 10,
+      "params": {
+        "total": 23518277,
+        "trainable": 23518277
+      },
+      "checkpoint": null,
+      "checkpoint_sha256": null,
+      "seconds": 1191.21
+    }
+  },
+  "config": {},
+  "seed": 1,
+  "seconds": 1211.33,
+  "git_commit": null,
+  "code_sha256": "46281134baf7285acbf47d4867efbddafe915f003e5fc501e1e86558f7004a41",
+  "code_files": [
+    "scripts/shotcheck/anime_grader.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/optimize.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py",
+    "scripts/shotcheck/train_deep_learning.py",
+    "scripts/shotcheck/train_naive.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T20:07:39-0500"
+}

@@ -1,0 +1,300 @@
+{
+  "stage": "shotcheck",
+  "model": "class_prior_random + hog_hsv_linearsvc",
+  "split": "val",
+  "n": {
+    "train_frames": 2262,
+    "val_frames": 452
+  },
+  "metrics": {
+    "naive": {
+      "priors": {
+        "ECS": 0.08267020335985853,
+        "CS": 0.26746242263483644,
+        "MS": 0.2550839964633068,
+        "FS": 0.246684350132626,
+        "LS": 0.14809902740937222
+      },
+      "val": {
+        "scale5": {
+          "n": 452,
+          "accuracy": 0.2168,
+          "macro_f1": 0.1855,
+          "per_class_f1": {
+            "ECS": 0.0263,
+            "CS": 0.25,
+            "MS": 0.2466,
+            "FS": 0.2605,
+            "LS": 0.1439
+          },
+          "confusion": [
+            [
+              1,
+              11,
+              7,
+              14,
+              10
+            ],
+            [
+              15,
+              29,
+              31,
+              33,
+              22
+            ],
+            [
+              5,
+              26,
+              27,
+              24,
+              18
+            ],
+            [
+              7,
+              25,
+              37,
+              31,
+              19
+            ],
+            [
+              5,
+              11,
+              17,
+              17,
+              10
+            ]
+          ],
+          "labels": [
+            "ECS",
+            "CS",
+            "MS",
+            "FS",
+            "LS"
+          ],
+          "n_unparsed": 0
+        },
+        "scale3": {
+          "n": 452,
+          "accuracy": 0.354,
+          "macro_f1": 0.3396,
+          "per_class_f1": {
+            "close": 0.3636,
+            "medium": 0.2466,
+            "wide": 0.4085
+          },
+          "confusion": [
+            [
+              56,
+              38,
+              79
+            ],
+            [
+              31,
+              27,
+              42
+            ],
+            [
+              48,
+              54,
+              77
+            ]
+          ],
+          "labels": [
+            "close",
+            "medium",
+            "wide"
+          ],
+          "n_unparsed": 0
+        }
+      }
+    },
+    "classical": {
+      "best_C": 0.3,
+      "best_C_on_grid_edge": false,
+      "selection_rule": "best val macro-F1 among converged fits, ties to smaller C",
+      "tuning": [
+        {
+          "C": 0.0003,
+          "val_macro_f1": 0.3734,
+          "val_accuracy": 0.3894,
+          "converged": true,
+          "seconds": 2.54
+        },
+        {
+          "C": 0.001,
+          "val_macro_f1": 0.358,
+          "val_accuracy": 0.3761,
+          "converged": true,
+          "seconds": 5.67
+        },
+        {
+          "C": 0.003,
+          "val_macro_f1": 0.3495,
+          "val_accuracy": 0.3673,
+          "converged": true,
+          "seconds": 9.44
+        },
+        {
+          "C": 0.01,
+          "val_macro_f1": 0.357,
+          "val_accuracy": 0.3739,
+          "converged": true,
+          "seconds": 11.5
+        },
+        {
+          "C": 0.03,
+          "val_macro_f1": 0.3666,
+          "val_accuracy": 0.3805,
+          "converged": true,
+          "seconds": 11.26
+        },
+        {
+          "C": 0.1,
+          "val_macro_f1": 0.3739,
+          "val_accuracy": 0.3916,
+          "converged": true,
+          "seconds": 38.08
+        },
+        {
+          "C": 0.3,
+          "val_macro_f1": 0.3742,
+          "val_accuracy": 0.3938,
+          "converged": true,
+          "seconds": 122.29
+        },
+        {
+          "C": 1.0,
+          "val_macro_f1": 0.376,
+          "val_accuracy": 0.396,
+          "converged": false,
+          "seconds": 686.42
+        }
+      ],
+      "val": {
+        "scale5": {
+          "n": 452,
+          "accuracy": 0.3938,
+          "macro_f1": 0.3742,
+          "per_class_f1": {
+            "ECS": 0.2308,
+            "CS": 0.4958,
+            "MS": 0.3486,
+            "FS": 0.366,
+            "LS": 0.4296
+          },
+          "confusion": [
+            [
+              9,
+              12,
+              9,
+              7,
+              6
+            ],
+            [
+              9,
+              59,
+              26,
+              25,
+              11
+            ],
+            [
+              4,
+              21,
+              38,
+              28,
+              9
+            ],
+            [
+              8,
+              12,
+              36,
+              43,
+              20
+            ],
+            [
+              5,
+              4,
+              9,
+              13,
+              29
+            ]
+          ],
+          "labels": [
+            "ECS",
+            "CS",
+            "MS",
+            "FS",
+            "LS"
+          ],
+          "n_unparsed": 0
+        },
+        "scale3": {
+          "n": 452,
+          "accuracy": 0.5133,
+          "macro_f1": 0.4932,
+          "per_class_f1": {
+            "close": 0.5633,
+            "medium": 0.3486,
+            "wide": 0.5676
+          },
+          "confusion": [
+            [
+              89,
+              35,
+              49
+            ],
+            [
+              25,
+              38,
+              37
+            ],
+            [
+              29,
+              45,
+              105
+            ]
+          ],
+          "labels": [
+            "close",
+            "medium",
+            "wide"
+          ],
+          "n_unparsed": 0
+        }
+      },
+      "params": 12241
+    }
+  },
+  "config": {
+    "C_grid": [
+      0.0003,
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "class_weight": "balanced"
+  },
+  "seed": 0,
+  "seconds": 1137.1,
+  "git_commit": null,
+  "code_sha256": "247581b754682657c8a92ff2acab7e7d4bff8b54232aaf01c940d496c2a6003a",
+  "code_files": [
+    "scripts/shotcheck/anime_grader.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/optimize.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py",
+    "scripts/shotcheck/train_deep_learning.py",
+    "scripts/shotcheck/train_naive.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T15:10:48-0500",
+  "naive_model": "models/shotcheck_anime_naive.json",
+  "classical_model": "models/shotcheck_anime_classical.joblib"
+}

@@ -1,0 +1,106 @@
+{
+  "stage": "shotcheck",
+  "model": "anime_resnet50_full_la_lr9e-05",
+  "split": "val",
+  "n": {
+    "runs": 4
+  },
+  "metrics": {
+    "mode": "full",
+    "by_lr": {
+      "1e-05": {
+        "run_name": "full_la_lr1e-05",
+        "freeze": "full",
+        "lr": 1e-05,
+        "seed": 0,
+        "train_frames": 2262,
+        "best_val_macro_f1": 0.7374,
+        "best_val_accuracy": 0.7478,
+        "best_val_macro_f1_3": 0.8096,
+        "epochs_run": 12,
+        "params": {
+          "total": 23518277,
+          "trainable": 23518277
+        },
+        "checkpoint": "models/shotcheck_anime_resnet50_full_la_lr1e-05.pt",
+        "checkpoint_sha256": "196572420a84c421fa5e5dd5a5469999ea101e2f795710eb0c32a238bbb462f5",
+        "seconds": 6549.88
+      },
+      "3e-05": {
+        "run_name": "full_la",
+        "freeze": "full",
+        "lr": 3e-05,
+        "seed": 0,
+        "train_frames": 2262,
+        "best_val_macro_f1": 0.7584,
+        "best_val_accuracy": 0.7765,
+        "best_val_macro_f1_3": 0.8308,
+        "epochs_run": 10,
+        "params": {
+          "total": 23518277,
+          "trainable": 23518277
+        },
+        "checkpoint": "models/shotcheck_anime_resnet50_full_la.pt",
+        "checkpoint_sha256": "861ac9f3c871a49a10d96d93228bb44fc9ebadd29654fa7b75b9f7c83e89bce2",
+        "seconds": 3033.96
+      },
+      "9e-05": {
+        "run_name": "full_la_lr9e-05",
+        "freeze": "full",
+        "lr": 9e-05,
+        "seed": 0,
+        "train_frames": 2262,
+        "best_val_macro_f1": 0.7716,
+        "best_val_accuracy": 0.7832,
+        "best_val_macro_f1_3": 0.8293,
+        "epochs_run": 11,
+        "params": {
+          "total": 23518277,
+          "trainable": 23518277
+        },
+        "checkpoint": "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
+        "checkpoint_sha256": "9dc18d3d3df13309886facaf6102f1588fc755d6f5fa1e3ba86a88d3f4ad91ba",
+        "seconds": 1307.42
+      },
+      "0.00027": {
+        "run_name": "full_la_lr0.00027",
+        "freeze": "full",
+        "lr": 0.00027,
+        "seed": 0,
+        "train_frames": 2262,
+        "best_val_macro_f1": 0.7452,
+        "best_val_accuracy": 0.7611,
+        "best_val_macro_f1_3": 0.8009,
+        "epochs_run": 9,
+        "params": {
+          "total": 23518277,
+          "trainable": 23518277
+        },
+        "checkpoint": "models/shotcheck_anime_resnet50_full_la_lr0.00027.pt",
+        "checkpoint_sha256": "60bc960e69e92fea36446db169ba5056d798e3536db7a8a49e8d1e3bf4646d5a",
+        "seconds": 1089.38
+      }
+    },
+    "selected_lr": 9e-05,
+    "extensions": 1,
+    "selected_is_grid_edge": false
+  },
+  "config": {},
+  "seed": 0,
+  "seconds": 1109.49,
+  "git_commit": null,
+  "code_sha256": "46281134baf7285acbf47d4867efbddafe915f003e5fc501e1e86558f7004a41",
+  "code_files": [
+    "scripts/shotcheck/anime_grader.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/optimize.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py",
+    "scripts/shotcheck/train_deep_learning.py",
+    "scripts/shotcheck/train_naive.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T19:47:24-0500"
+}

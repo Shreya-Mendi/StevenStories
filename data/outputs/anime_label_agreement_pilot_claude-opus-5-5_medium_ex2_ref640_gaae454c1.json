@@ -1,0 +1,230 @@
+{
+  "stage": "shotcheck",
+  "model": "anime_labels",
+  "split": "test",
+  "n": {
+    "compared": 78,
+    "both_kept": 71
+  },
+  "metrics": {
+    "kappa_5": 0.5665,
+    "weighted_kappa_5": 0.6598,
+    "kappa_3": 0.6431,
+    "accuracy_5": 0.6761
+  },
+  "config": {
+    "bootstrap_resamples": 2000,
+    "kappa_weights": "linear"
+  },
+  "seed": 0,
+  "seconds": 2.91,
+  "git_commit": null,
+  "code_sha256": "48e52efc9e25c3378ca9f8220d0bf767f1b19e0ca60aed1703c08b662d382e13",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_labels.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T04:04:24-0500",
+  "run": "claude-opus-5-5_medium_ex2_ref640_gaae454c1",
+  "pilot_csv": "labels_claude_pilot_claude-opus-5-5_medium_ex2_ref640_gaae454c1.csv",
+  "trust_kappa": 0.7,
+  "passes_gate": false,
+  "agreement_on_test": {
+    "frames_compared": 78,
+    "frames_both_kept": 71,
+    "dropped_by_human_only": 3,
+    "dropped_by_model_only": 1,
+    "dropped_by_both": 3,
+    "confusion_6x6": {
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS",
+        "DROP"
+      ],
+      "rows_human_cols_model": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          10,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          7,
+          18,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          13,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    "accuracy_5": 0.6761,
+    "kappa_5": 0.5665,
+    "kappa_5_ci95": [
+      0.4213,
+      0.705
+    ],
+    "weighted_kappa_5": 0.6598,
+    "weighted_kappa_5_ci95": [
+      0.5157,
+      0.7808
+    ],
+    "classes_apart": {
+      "0": 48,
+      "1": 19,
+      "2+": 4
+    },
+    "accuracy_3": 0.7606,
+    "kappa_3": 0.6431,
+    "human_class_counts": {
+      "ECS": 2,
+      "CS": 14,
+      "MS": 30,
+      "FS": 18,
+      "LS": 7
+    },
+    "model_class_counts": {
+      "ECS": 5,
+      "CS": 19,
+      "MS": 20,
+      "FS": 19,
+      "LS": 8
+    }
+  },
+  "agreement_without_unsure": {
+    "frames_compared": 75,
+    "frames_both_kept": 69,
+    "dropped_by_human_only": 2,
+    "dropped_by_model_only": 1,
+    "dropped_by_both": 3,
+    "confusion_6x6": {
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS",
+        "DROP"
+      ],
+      "rows_human_cols_model": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          10,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          7,
+          17,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          1,
+          13,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    "accuracy_5": 0.6812,
+    "kappa_5": 0.5738,
+    "kappa_5_ci95": [
+      0.4177,
+      0.7234
+    ],
+    "weighted_kappa_5": 0.6628,
+    "weighted_kappa_5_ci95": [
+      0.518,
+      0.7909
+    ],
+    "classes_apart": {
+      "0": 47,
+      "1": 18,
+      "2+": 4
+    },
+    "accuracy_3": 0.7536,
+    "kappa_3": 0.6337,
+    "human_class_counts": {
+      "ECS": 2,
+      "CS": 14,
+      "MS": 29,
+      "FS": 17,
+      "LS": 7
+    },
+    "model_class_counts": {
+      "ECS": 5,
+      "CS": 19,
+      "MS": 19,
+      "FS": 19,
+      "LS": 7
+    }
+  }
+}

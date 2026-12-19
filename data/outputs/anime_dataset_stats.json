@@ -1,0 +1,55 @@
+{
+  "stage": "shotcheck",
+  "model": "anime_dataset",
+  "split": "all",
+  "n": {
+    "train": 2346,
+    "val": 472,
+    "test": 465
+  },
+  "metrics": {},
+  "config": {},
+  "seed": 0,
+  "seconds": 11.59,
+  "git_commit": null,
+  "code_sha256": "762b51b4a26cd35fde859c183d8bd552a45ade2303d42af5425a6adcfdfdc55a",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_dataset.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-17T14:09:56-0500",
+  "fractions_of_franchises": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "dup_bits": 6,
+  "dup_min_corr": 0.9,
+  "frames_kept_by_extractor": 3283,
+  "frames_missing_on_disk": 0,
+  "hash_matches_rejected_by_corr": 204,
+  "near_duplicates_dropped": 0,
+  "frames": {
+    "train": 2346,
+    "val": 472,
+    "test": 465
+  },
+  "franchises": {
+    "train": 508,
+    "val": 109,
+    "test": 109
+  },
+  "largest_franchise_share": {
+    "train": 0.0051,
+    "val": 0.0254,
+    "test": 0.0258
+  },
+  "aspect_ratios": {
+    "1.78": 1194,
+    "1.77": 1026,
+    "1.33": 723,
+    "1.85": 41,
+    "2.35": 34,
+    "1.86": 30
+  }
+}
