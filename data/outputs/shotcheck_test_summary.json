@@ -1,0 +1,86 @@
+{
+  "stage": "shotcheck",
+  "model": "all",
+  "split": "test",
+  "n": {
+    "frames": 514,
+    "films": 118
+  },
+  "metrics": {
+    "naive": {
+      "macro_f1_5": 0.1978,
+      "accuracy_5": 0.1984,
+      "macro_f1_3": 0.3311,
+      "accuracy_3": 0.3502,
+      "params": 5,
+      "ms_per_image": 0.00125
+    },
+    "classical": {
+      "macro_f1_5": 0.5066,
+      "accuracy_5": 0.5,
+      "macro_f1_3": 0.6143,
+      "accuracy_3": 0.6498,
+      "params": 12241,
+      "ms_per_image": 42.793
+    },
+    "resnet50_features": {
+      "macro_f1_5": 0.8311,
+      "accuracy_5": 0.8307,
+      "macro_f1_3": 0.9025,
+      "accuracy_3": 0.9163,
+      "params": 23518277,
+      "ms_per_image": 6.657
+    },
+    "resnet50_full": {
+      "macro_f1_5": 0.8574,
+      "accuracy_5": 0.856,
+      "macro_f1_3": 0.9149,
+      "accuracy_3": 0.9241,
+      "params": 23518277,
+      "ms_per_image": 6.783
+    },
+    "resnet50_partial": {
+      "macro_f1_5": 0.8373,
+      "accuracy_5": 0.8346,
+      "macro_f1_3": 0.8972,
+      "accuracy_3": 0.9105,
+      "params": 23518277,
+      "ms_per_image": 6.781
+    },
+    "vlm_qwen3vl": {
+      "macro_f1_5": 0.4997,
+      "accuracy_5": 0.5409,
+      "macro_f1_3": 0.6969,
+      "accuracy_3": 0.7646,
+      "params": 8767123696,
+      "ms_per_image": 313.172
+    },
+    "vlm_shotvl": {
+      "macro_f1_5": 0.5484,
+      "accuracy_5": 0.5642,
+      "macro_f1_3": 0.7301,
+      "accuracy_3": 0.7646,
+      "params": 8292166656,
+      "ms_per_image": 439.123
+    }
+  },
+  "config": {},
+  "seed": null,
+  "seconds": 4.81,
+  "git_commit": null,
+  "code_sha256": "68d432116344eadc5946f7321f33a9c09f17fa8a9429f4dd04631becb65d866e",
+  "code_files": [
+    "scripts/shotcheck/evaluate.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py",
+    "scripts/shotcheck/train_deep_learning.py",
+    "scripts/shotcheck/train_naive.py",
+    "scripts/shotcheck/vlm_reference.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-10T01:02:47-0500"
+}

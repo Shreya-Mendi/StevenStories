@@ -1,0 +1,39 @@
+{
+  "built": "2026-12-09",
+  "rule": "oscar_craft OR (IMDb >= 7.5 AND votes >= 100000)",
+  "films": 2200,
+  "missing_imdb_rating": 3,
+  "oscar_rows": 4451,
+  "by_split": {
+    "test": {
+      "films": 200,
+      "original_screenplay": 16,
+      "adapted_screenplay": 21,
+      "cinematography": 24,
+      "best_picture": 44,
+      "oscar_craft": 48,
+      "imdb_high": 65,
+      "acclaimed": 77
+    },
+    "train": {
+      "films": 1800,
+      "original_screenplay": 122,
+      "adapted_screenplay": 126,
+      "cinematography": 97,
+      "best_picture": 190,
+      "oscar_craft": 288,
+      "imdb_high": 382,
+      "acclaimed": 500
+    },
+    "val": {
+      "films": 200,
+      "original_screenplay": 9,
+      "adapted_screenplay": 8,
+      "cinematography": 9,
+      "best_picture": 15,
+      "oscar_craft": 21,
+      "imdb_high": 30,
+      "acclaimed": 42
+    }
+  }
+}

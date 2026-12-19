@@ -1,0 +1,482 @@
+{
+  "min_scenes": 20,
+  "splits": {
+    "train": {
+      "films_in": 1800,
+      "ptb": 313287,
+      "transition": 43660,
+      "camera": 40945,
+      "dropped_empty_scenes": 1496,
+      "headings_tagged_as_character": 4211,
+      "films_out": 1719,
+      "units": 2302037,
+      "scenes": 234792,
+      "removed_overlap_with_test": [
+        "Cherry Falls_2000",
+        "(500) Days of Summer_2009",
+        "Frankenstein_1994"
+      ],
+      "removed_under_min_scenes": {
+        "count": 78,
+        "films": [
+          {
+            "film": "All the King's Men_2006",
+            "scenes": 1
+          },
+          {
+            "film": "The Third Man_1949",
+            "scenes": 6
+          },
+          {
+            "film": "Evil Dead_2013",
+            "scenes": 1
+          },
+          {
+            "film": "Heist_2001",
+            "scenes": 14
+          },
+          {
+            "film": "Barton Fink_1991",
+            "scenes": 13
+          },
+          {
+            "film": "Orgy of the Dead_1965",
+            "scenes": 11
+          },
+          {
+            "film": "American Graffiti_1973",
+            "scenes": 1
+          },
+          {
+            "film": "From Hell_2001",
+            "scenes": 1
+          },
+          {
+            "film": "The Swimmer_1968",
+            "scenes": 18
+          },
+          {
+            "film": "The Big Lebowski_1998",
+            "scenes": 3
+          },
+          {
+            "film": "Midnight Express_1978",
+            "scenes": 6
+          },
+          {
+            "film": "My Girl 2_1994",
+            "scenes": 1
+          },
+          {
+            "film": "Buried_2010",
+            "scenes": 3
+          },
+          {
+            "film": "Ask the Dust_2006",
+            "scenes": 4
+          },
+          {
+            "film": "2001: A Space Odyssey_1968",
+            "scenes": 16
+          },
+          {
+            "film": "Kate_2021",
+            "scenes": 1
+          },
+          {
+            "film": "Escape from the Planet of the Apes_1971",
+            "scenes": 18
+          },
+          {
+            "film": "Dust Devil_1992",
+            "scenes": 1
+          },
+          {
+            "film": "Inferno_2016",
+            "scenes": 2
+          },
+          {
+            "film": "Duck Soup_1933",
+            "scenes": 10
+          },
+          {
+            "film": "Ender's Game_2013",
+            "scenes": 1
+          },
+          {
+            "film": "O Brother, Where Art Thou?_2000",
+            "scenes": 6
+          },
+          {
+            "film": "The Red Turtle_2016",
+            "scenes": 12
+          },
+          {
+            "film": "The Power of the Dog_2021",
+            "scenes": 19
+          },
+          {
+            "film": "Away from Her_2006",
+            "scenes": 1
+          },
+          {
+            "film": "531_2001",
+            "scenes": 1
+          },
+          {
+            "film": "It Happened One Night_1934",
+            "scenes": 1
+          },
+          {
+            "film": "All the President's Men_1976",
+            "scenes": 1
+          },
+          {
+            "film": "The Shallows_2016",
+            "scenes": 11
+          },
+          {
+            "film": "T\u00e1r_2022",
+            "scenes": 1
+          },
+          {
+            "film": "My Own Private Idaho_1991",
+            "scenes": 17
+          },
+          {
+            "film": "The Siege_1998",
+            "scenes": 9
+          },
+          {
+            "film": "Happy-Go-Lucky_2008",
+            "scenes": 1
+          },
+          {
+            "film": "A Monster Calls_2016",
+            "scenes": 4
+          },
+          {
+            "film": "The Favourite_2018",
+            "scenes": 5
+          },
+          {
+            "film": "Fatal Beauty_1987",
+            "scenes": 12
+          },
+          {
+            "film": "House of the Damned_1996",
+            "scenes": 1
+          },
+          {
+            "film": "Inside Llewyn Davis_2013",
+            "scenes": 9
+          },
+          {
+            "film": "Misery_1990",
+            "scenes": 1
+          },
+          {
+            "film": "Nightcrawler_2014",
+            "scenes": 1
+          },
+          {
+            "film": "The Producers_1967",
+            "scenes": 3
+          },
+          {
+            "film": "44 Inch Chest_2009",
+            "scenes": 5
+          },
+          {
+            "film": "The Grapes of Wrath_1940",
+            "scenes": 1
+          },
+          {
+            "film": "The Wizard of Oz_1939",
+            "scenes": 2
+          },
+          {
+            "film": "Where'd You Go, Bernadette_2019",
+            "scenes": 6
+          },
+          {
+            "film": "Fantastic Beasts and Where to Find Them_2016",
+            "scenes": 18
+          },
+          {
+            "film": "Night of the Living Dead_1968",
+            "scenes": 2
+          },
+          {
+            "film": "Sex and the City_2008",
+            "scenes": 10
+          },
+          {
+            "film": "THX 1138_1971",
+            "scenes": 4
+          },
+          {
+            "film": "The Boss Baby: Family Business_2021",
+            "scenes": 12
+          },
+          {
+            "film": "Twelve_2010",
+            "scenes": 2
+          },
+          {
+            "film": "Inglourious Basterds_2009",
+            "scenes": 16
+          },
+          {
+            "film": "The Princess Bride_1987",
+            "scenes": 1
+          },
+          {
+            "film": "The Piano_1993",
+            "scenes": 1
+          },
+          {
+            "film": "12 Angry Men_1957",
+            "scenes": 2
+          },
+          {
+            "film": "Ninotchka_1939",
+            "scenes": 2
+          },
+          {
+            "film": "Jonah: A VeggieTales Movie_2002",
+            "scenes": 11
+          },
+          {
+            "film": "The Disaster Artist_2017",
+            "scenes": 4
+          },
+          {
+            "film": "The African Queen_1951",
+            "scenes": 13
+          },
+          {
+            "film": "Mute Witness_1995",
+            "scenes": 1
+          },
+          {
+            "film": "Despicable Me_2010",
+            "scenes": 3
+          },
+          {
+            "film": "Smoke_1995",
+            "scenes": 4
+          },
+          {
+            "film": "The Blues Brothers_1980",
+            "scenes": 1
+          },
+          {
+            "film": "Indecent Proposal_1993",
+            "scenes": 5
+          },
+          {
+            "film": "Ratatouille_2007",
+            "scenes": 2
+          },
+          {
+            "film": "Manhattan Murder Mystery_1993",
+            "scenes": 1
+          },
+          {
+            "film": "Mr. Smith Goes to Washington_1939",
+            "scenes": 1
+          },
+          {
+            "film": "Arsenic and Old Lace_1944",
+            "scenes": 1
+          },
+          {
+            "film": "Mad Max 2_1981",
+            "scenes": 9
+          },
+          {
+            "film": "Dawn of the Dead_1978",
+            "scenes": 1
+          },
+          {
+            "film": "My Girl_1991",
+            "scenes": 1
+          },
+          {
+            "film": "Foxtrot_2017",
+            "scenes": 1
+          },
+          {
+            "film": "Happy Feet_2006",
+            "scenes": 2
+          },
+          {
+            "film": "Bridge of Spies_2015",
+            "scenes": 3
+          },
+          {
+            "film": "Argentina, 1985_2022",
+            "scenes": 2
+          },
+          {
+            "film": "Portrait of Jennie_1948",
+            "scenes": 18
+          },
+          {
+            "film": "Happy Birthday, Wanda June_1971",
+            "scenes": 1
+          },
+          {
+            "film": "Another Year_2010",
+            "scenes": 1
+          }
+        ]
+      },
+      "boundary_rate": 0.102,
+      "unit_kind": {
+        "action": 779684,
+        "dialogue": 1522353
+      },
+      "int_ext": {
+        "INT": 139863,
+        "EXT": 85914,
+        "INT/EXT": 3872,
+        "none": 5143
+      },
+      "time_of_day": {
+        "DAY": 112140,
+        "NIGHT": 80551,
+        "none": 42101
+      },
+      "shot_weak_labels": {
+        "none": 2289015,
+        "close": 9684,
+        "wide": 1748,
+        "medium": 1590
+      }
+    },
+    "val": {
+      "films_in": 200,
+      "ptb": 34491,
+      "transition": 5661,
+      "camera": 5228,
+      "dropped_empty_scenes": 131,
+      "headings_tagged_as_character": 686,
+      "films_out": 193,
+      "units": 264070,
+      "scenes": 26596,
+      "removed_overlap_with_test": [],
+      "removed_under_min_scenes": {
+        "count": 7,
+        "films": [
+          {
+            "film": "Phone Booth_2002",
+            "scenes": 2
+          },
+          {
+            "film": "Dazed and Confused_1993",
+            "scenes": 6
+          },
+          {
+            "film": "Clockers_1995",
+            "scenes": 9
+          },
+          {
+            "film": "Despicable Me 2_2013",
+            "scenes": 2
+          },
+          {
+            "film": "The Lorax_2012",
+            "scenes": 6
+          },
+          {
+            "film": "Brigsby Bear_2017",
+            "scenes": 1
+          },
+          {
+            "film": "Oxygen_2021",
+            "scenes": 3
+          }
+        ]
+      },
+      "boundary_rate": 0.1007,
+      "unit_kind": {
+        "action": 90685,
+        "dialogue": 173385
+      },
+      "int_ext": {
+        "INT": 15962,
+        "EXT": 9504,
+        "INT/EXT": 536,
+        "none": 594
+      },
+      "time_of_day": {
+        "DAY": 12637,
+        "NIGHT": 9224,
+        "none": 4735
+      },
+      "shot_weak_labels": {
+        "none": 262668,
+        "close": 1035,
+        "wide": 251,
+        "medium": 116
+      }
+    },
+    "test": {
+      "films_in": 200,
+      "ptb": 58053,
+      "transition": 4438,
+      "camera": 4192,
+      "dropped_empty_scenes": 167,
+      "headings_tagged_as_character": 413,
+      "films_out": 196,
+      "units": 262827,
+      "scenes": 30328,
+      "removed_overlap_with_test": [],
+      "removed_under_min_scenes": {
+        "count": 4,
+        "films": [
+          {
+            "film": "Mr. Turner_2014",
+            "scenes": 1
+          },
+          {
+            "film": "Minions_2015",
+            "scenes": 3
+          },
+          {
+            "film": "Cecil B. Demented_2000",
+            "scenes": 9
+          },
+          {
+            "film": "Three Thousand Years of Longing_2022",
+            "scenes": 5
+          }
+        ]
+      },
+      "boundary_rate": 0.1154,
+      "unit_kind": {
+        "action": 92299,
+        "dialogue": 170528
+      },
+      "int_ext": {
+        "none": 717,
+        "INT": 18195,
+        "EXT": 10915,
+        "INT/EXT": 501
+      },
+      "time_of_day": {
+        "none": 7091,
+        "NIGHT": 9750,
+        "DAY": 13487
+      },
+      "shot_weak_labels": {
+        "none": 261571,
+        "close": 1021,
+        "wide": 117,
+        "medium": 118
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "stage": "shotcheck",
+  "model": "class_prior_random",
+  "split": "val",
+  "n": {
+    "train_frames": 13596,
+    "val_frames": 498
+  },
+  "metrics": {
+    "val": {
+      "scale5": {
+        "n": 498,
+        "accuracy": 0.2149,
+        "macro_f1": 0.2133,
+        "per_class_f1": {
+          "ECS": 0.2202,
+          "CS": 0.2132,
+          "MS": 0.2488,
+          "FS": 0.1942,
+          "LS": 0.1899
+        },
+        "confusion": [
+          [
+            24,
+            13,
+            32,
+            31,
+            21
+          ],
+          [
+            20,
+            21,
+            26,
+            22,
+            17
+          ],
+          [
+            20,
+            19,
+            27,
+            19,
+            11
+          ],
+          [
+            21,
+            19,
+            21,
+            20,
+            18
+          ],
+          [
+            12,
+            19,
+            15,
+            15,
+            15
+          ]
+        ],
+        "labels": [
+          "ECS",
+          "CS",
+          "MS",
+          "FS",
+          "LS"
+        ],
+        "n_unparsed": 0
+      },
+      "scale3": {
+        "n": 498,
+        "accuracy": 0.3474,
+        "macro_f1": 0.3328,
+        "per_class_f1": {
+          "close": 0.3759,
+          "medium": 0.2488,
+          "wide": 0.3736
+        },
+        "confusion": [
+          [
+            78,
+            58,
+            91
+          ],
+          [
+            39,
+            27,
+            30
+          ],
+          [
+            71,
+            36,
+            68
+          ]
+        ],
+        "labels": [
+          "close",
+          "medium",
+          "wide"
+        ],
+        "n_unparsed": 0
+      }
+    }
+  },
+  "config": {
+    "priors": {
+      "ECS": 0.20528096498970286,
+      "CS": 0.2180788467196234,
+      "MS": 0.23448072962636068,
+      "FS": 0.19755810532509563,
+      "LS": 0.14460135333921742
+    }
+  },
+  "seed": 0,
+  "seconds": 0.05,
+  "git_commit": null,
+  "code_sha256": "61e1652cb25672eedc82bb44de22201a7e5174e7befe56ec194a8e8030092a18",
+  "code_files": [
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_naive.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-10-16T11:24:20-0400"
+}

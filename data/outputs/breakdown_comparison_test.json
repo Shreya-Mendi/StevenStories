@@ -1,0 +1,54 @@
+{
+  "naive": {
+    "boundary_f1_exact": 0.0195,
+    "boundary_f1_within_1": 0.0215,
+    "int_ext_macro_f1": 0.2537,
+    "time_of_day_macro_f1": 0.3673,
+    "shot_macro_f1": 0.2989,
+    "n": {
+      "films": 196,
+      "units": 262827,
+      "scenes": 30328,
+      "shot_labeled_units": 1256
+    }
+  },
+  "naive_structure": {
+    "boundary_f1_exact": 0.1744,
+    "boundary_f1_within_1": 0.3689,
+    "int_ext_macro_f1": 0.2537,
+    "time_of_day_macro_f1": 0.3673,
+    "shot_macro_f1": 0.2989,
+    "n": {
+      "films": 196,
+      "units": 262827,
+      "scenes": 30328,
+      "shot_labeled_units": 1256
+    }
+  },
+  "classical": {
+    "boundary_f1_exact": 0.8185,
+    "boundary_f1_within_1": 0.8233,
+    "int_ext_macro_f1": 0.5823,
+    "time_of_day_macro_f1": 0.6586,
+    "shot_macro_f1": 0.4969,
+    "n": {
+      "films": 196,
+      "units": 262827,
+      "scenes": 30328,
+      "shot_labeled_units": 1256
+    }
+  },
+  "classical_text_only": {
+    "boundary_f1_exact": 0.7205,
+    "boundary_f1_within_1": 0.7347,
+    "int_ext_macro_f1": 0.5823,
+    "time_of_day_macro_f1": 0.6586,
+    "shot_macro_f1": 0.4969,
+    "n": {
+      "films": 196,
+      "units": 262827,
+      "scenes": 30328,
+      "shot_labeled_units": 1256
+    }
+  }
+}

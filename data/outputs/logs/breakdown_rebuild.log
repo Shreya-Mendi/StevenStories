@@ -1,0 +1,33 @@
+train: 1719/1800 films, 234792 scenes, 2302037 units
+val  : 193/200 films, 26596 scenes, 264070 units
+test : 196/200 films, 30328 scenes, 262827 units
+============================================================
+[breakdown] build_features
+============================================================
+train: 2,302,037 units, 234,792 scenes, 1719 films
+val  : 264,070 units, 26,596 scenes, 193 films
+test : 262,827 units, 30,328 scenes, 196 films
+============================================================
+[breakdown] train_naive
+============================================================
+naive majority classes: {'int_ext': 'INT', 'tod': 'DAY', 'shot': 'close'}
+============================================================
+[breakdown] train_classical
+============================================================
+boundary: alpha=1e-05 thr=0.8 val F1@1=0.824 (48s)
+boundary text-only ablation: alpha=1e-06 thr=0.8 val F1@1=0.7228 (97s)
+int_ext: val macro-F1=0.5827 (174s)
+tod: val macro-F1=0.651 (174s)
+shot: val macro-F1=0.4914 (174s)
+done in 217s
+model                boundary_f1_exact    boundary_f1_within_1        int_ext_macro_f1    time_of_day_macro_f1           shot_macro_f1
+naive                           0.0146                  0.0172                  0.2536                  0.3663                  0.2831
+naive_structure                  0.1582                  0.3602                  0.2536                  0.3663                  0.2831
+classical                       0.8165                  0.8240                  0.5827                  0.6510                  0.4914
+classical_text_only                  0.7018                  0.7228                  0.5827                  0.6510                  0.4914
+model                boundary_f1_exact    boundary_f1_within_1        int_ext_macro_f1    time_of_day_macro_f1           shot_macro_f1
+naive                           0.0195                  0.0215                  0.2537                  0.3673                  0.2989
+naive_structure                  0.1744                  0.3689                  0.2537                  0.3673                  0.2989
+classical                       0.8185                  0.8233                  0.5823                  0.6586                  0.4969
+classical_text_only                  0.7205                  0.7347                  0.5823                  0.6586                  0.4969
+exit 0

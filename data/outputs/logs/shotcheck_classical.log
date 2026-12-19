@@ -1,0 +1,25 @@
+============================================================
+[shotcheck] train_classical
+============================================================
+C=0.001 val macro-F1 0.4236  acc 0.4217  converged True  29.24s
+C=0.003 val macro-F1 0.4151  acc 0.4116  converged True  34.79s
+C=0.01  val macro-F1 0.4023  acc 0.3996  converged True  42.07s
+C=0.03  val macro-F1 0.3877  acc 0.3876  converged True  62.12s
+best C=0.001, val macro-F1 0.4236 -> /Users/shreyamendi/almighty-steven/data/outputs/shotcheck_classical_tuning.json
+vlm_qwen3vl: no test predictions yet, run vlm_reference.main('vlm_qwen3vl') on Colab
+vlm_shotvl: no test predictions yet, run vlm_reference.main('vlm_shotvl') on Colab
+
+test: 514 frames, 118 films
+model                  macroF1-5  acc-5 macroF1-3  acc-3       params   ms/img
+naive                     0.1978 0.1984    0.3311 0.3502            5  0.00059
+classical                 0.5066 0.5000    0.6143 0.6498        12241   44.426
+-> /Users/shreyamendi/almighty-steven/data/outputs/shotcheck_test_summary.json
+vlm_qwen3vl: no shotbench predictions yet, run vlm_reference.main('vlm_qwen3vl') on Colab
+vlm_shotvl: no shotbench predictions yet, run vlm_reference.main('vlm_shotvl') on Colab
+
+shotbench: 477 frames, 477 films
+model                  macroF1-5  acc-5 macroF1-3  acc-3       params   ms/img
+naive                     0.1928 0.1971    0.3081 0.3459            5  0.00075
+classical                 0.3118 0.3208    0.4857 0.5346        12241   57.018
+-> /Users/shreyamendi/almighty-steven/data/outputs/shotcheck_shotbench_summary.json
+exit 0

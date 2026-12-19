@@ -1,0 +1,29 @@
+{
+  "train": {
+    "units": 2303073,
+    "slug_like": 3615,
+    "slug_like_at_boundary": 393,
+    "transition": 242,
+    "camera": 1419,
+    "ptb_left": 605,
+    "revision_marks": 0
+  },
+  "val": {
+    "units": 264136,
+    "slug_like": 371,
+    "slug_like_at_boundary": 88,
+    "transition": 21,
+    "camera": 98,
+    "ptb_left": 63,
+    "revision_marks": 0
+  },
+  "test": {
+    "units": 262929,
+    "slug_like": 351,
+    "slug_like_at_boundary": 50,
+    "transition": 41,
+    "camera": 159,
+    "ptb_left": 126,
+    "revision_marks": 0
+  }
+}

@@ -1,0 +1,360 @@
+{
+  "model": "classical",
+  "split": "test",
+  "boundary": {
+    "false_positive": [
+      {
+        "film": "Titanic_1997",
+        "i": 2,
+        "p_boundary": 0.999,
+        "context": [
+          "  BLACKNESS",
+          "  Then two faint lights appear, close together... growing brighter. They resolve into two DEEP SUBMERSIBLES, free-falling toward us like express elevators. One is ahead of the other, and passes close en",
+          "> on one of the falling submersibles, called MIR ONE, right up to its circular viewport to see the occupants. INSIDE, it is a cramped seven foot sphere, crammed with equipment. ANATOLY MIKAILAVICH, the ",
+          "  A pale, dead-flat lunar landscape. It gets brighter, lit from above, as MIR ONE enters FRAME and drops to the seafloor in a downblast from its thrusters. It hits bottom after its two hour free-fall wi"
+        ]
+      },
+      {
+        "film": "Her_2013",
+        "i": 1082,
+        "p_boundary": 0.999,
+        "context": [
+          "  SAMANTHA: \"I am.\"",
+          "  MONTAGE",
+          "> Montage of Theodore and Samantha's life together: - Theodore walking to work (Day) - At home, hanging out on the balcony (Dusk) - Viewing an outdoor art installation of a 747 balanced on it's nose (Da",
+          "  Theodore and Paul are walking along a bluff in Catalina, overlooking the ocean."
+        ]
+      },
+      {
+        "film": "Taxi Driver_1976",
+        "i": 3,
+        "p_boundary": 0.999,
+        "context": [
+          "  END CREDITS",
+          "  TRAVIS BICKLE, age 26, lean, hard, the consummate loner. On the surface he appears good-looking, even handsome; he has a quiet steady look and a disarming smile which flashes from nowhere, lighting up",
+          "> sign above driveway reads, \"Taxi Enter Here\". Yellow cabs scuttle in and out. It is WINTER, snow is piled on the curbs, the wind is howling. INSIDE GARAGE are parked row upon row of multi-colored taxi",
+          "  Lettering on ajar door reads: PERSONAL OFFICE Marvis Cab Company Blue and White Cab Co. Acme Taxi Dependable Taxi Services JRB Cab Company Speedo Taxi Service SOUND of office busywork: shuffling, typi"
+        ]
+      },
+      {
+        "film": "John Wick_2014",
+        "i": 214,
+        "p_boundary": 0.999,
+        "context": [
+          "  a pair of police cars round the corner- -and overhead, the helicopter banks, its sights set on the Mustang.",
+          "  BEGIN S BETWEEN INTERIORS AND EXTERIORS OF THE VEHICLES",
+          "> John leads the cops further and further into the city...... with traffic growing heavier with every block...... and yet John maintains his speed- -driving down narrow service alleys with reckless aban",
+          "  END S"
+        ]
+      },
+      {
+        "film": "Taxi Driver_1976",
+        "i": 743,
+        "p_boundary": 0.999,
+        "context": [
+          "  HIPPIE HOOKER: \"Hey cabbie! You comin' or goin'?\"",
+          "  TRAVIS quickly turns his face away from her in a combination of shock, embarrassment and revulsion. He is the child caught with his hand in the cookie jar. The very presence of this crassly, openly se",
+          "> A HOT JUNE DAY. TRAVIS ' taxi, the \"Off Duty\" sign on, is parked against the curb somewhere in HARLEM. WHITE COPS, SECRET SERVICE MEN and REPORTERS, punctuate the otherwise BLACK CROWDS which walk to ",
+          "  A BLOCK AWAY, PALANTINE stands on a platform outside his uptown campaign headquarters. On the platform sit an array of BLACK DIGNITARIES. Nearby we recognize the SECRET SERVICE MAN TRAVIS spoke to at "
+        ]
+      },
+      {
+        "film": "Titanic_1997",
+        "i": 1563,
+        "p_boundary": 0.999,
+        "context": [
+          "  They leave him, walking forward along the deck. Hartley puts his violin to his chin and bows the first notes of \"Nearer My God to Thee\". One by one the band memebers turn, hearing the lonely melody. W",
+          "  THE HYMN PLAYS OVER THE FOLLOWING SEQUENCE",
+          "> 237 A seaman pulls off his lifebelt and catches up to Captain Smith as he walks to the bridge. He proffers it, but Smith seems to stare through him. Without a word he turns and goes onto the bridge. H",
+          "  242 IN A we see a wave travel up the boat deck as the bridge house sinks into the water. 243 ON THE PORT SIDE Collapsible B is picked up by water. Working frantically, the men try to detach it from th"
+        ]
+      },
+      {
+        "film": "Taxi Driver_1976",
+        "i": 1040,
+        "p_boundary": 0.999,
+        "context": [
+          "  past red flashing lights, running POLICEMEN and parked police cars -- to the ongoing nightlife of the Lower East Side, curious but basically unconcerned, looking then heading its own way.",
+          "  It is EARLY FALL. The trees are losing their leaves.",
+          "> SLOW across INT. APARTMENT. Room appears pretty much the same, although there is a new portable TV and an inexpensive easy chair. VISUAL: TRACK begins at table and works across the room to the mattres",
+          "  IRIS' FATHER: \"Dear Mr. Bickle, I ca n't say how happy Mrs. Steensma and I were to hear that you are well and recuperating. We tried to visit you at the hospital when we were in New York to pick up Ir"
+        ]
+      },
+      {
+        "film": "Taxi Driver_1976",
+        "i": 629,
+        "p_boundary": 0.998,
+        "context": [
+          "  TRAVIS: \"Damn, damn.\"",
+          "  TRAVIS bends over in the chair and places his head in his hands, despairing of himself.",
+          "> About 1 a.m. TRAVIS pulls his cab behind a line of empty taxis parked outside the Bellmore Cafeteria, a cabbie hangout on Park Avenue South. He locks his cab and walks past the line of taxis. He sides",
+          "  WIZARD: \"You know Eddie, he's the new hippie kid in our group, long hair...\""
+        ]
+      }
+    ],
+    "false_negative": [
+      {
+        "film": "Indiana Jones and the Last Crusade_1989",
+        "i": 746,
+        "p_boundary": 0.001,
+        "context": [
+          "  HENRY: \"What?\"",
+          "  BRODY: \"But do n't you see? The pen is mightier than the sword.\"",
+          "> BRODY: \"Look what you didl\"",
+          "  HENRY: \"It's war.\""
+        ]
+      },
+      {
+        "film": "Knives Out_2019",
+        "i": 1421,
+        "p_boundary": 0.001,
+        "context": [
+          "  Marta holding Fran on the floor, her dying words",
+          "  FRAN: \"you... did this...\"",
+          "> MARTA: \"She didn't say \"you did this,\" she wasn't talking about me, she said\"",
+          "  Exact same moment but this time we hear"
+        ]
+      },
+      {
+        "film": "Austin Powers: International Man of Mystery_1997",
+        "i": 456,
+        "p_boundary": 0.001,
+        "context": [
+          "  Austin breaks free of the charm bracelet/garotte, grabs Patty O'Brien's head, and pulls it between his legs so that it hovers above the toilet bowl.",
+          "  AUSTIN: \"Who does Number Two work for?\"",
+          "> TEXAN: \"That's right! Show that turd who's boss!\"",
+          "  AUSTIN: \"Who does Number Two work for?\""
+        ]
+      },
+      {
+        "film": "Indiana Jones and the Last Crusade_1989",
+        "i": 341,
+        "p_boundary": 0.001,
+        "context": [
+          "  INDY: \"What do you know about this place?\"",
+          "  ELSA: \"I know the Brunwalds are famous art collectors.\"",
+          "> ELSA: \"What are you going to do?\"",
+          "  INDY: \"Do n't know. Think of something. He glances up to the beret ELSA is wearing. She reaches up and adjusts it.\""
+        ]
+      },
+      {
+        "film": "The Internship_2013",
+        "i": 224,
+        "p_boundary": 0.001,
+        "context": [
+          "  Joe sits at a desktop PC with a chunky monitor and big block processor. It's probably only five years old but it looks completely ancient. His browser's open to GOOGLE. Joe types: \"sales jobs ohio\" in",
+          "  JOE: \"No.\"",
+          "> JOE: \"No.\"",
+          "  HTML."
+        ]
+      },
+      {
+        "film": "500 Days of Summer_2009",
+        "i": 920,
+        "p_boundary": 0.001,
+        "context": [
+          "  TOM: \"No, I will. That's fine.\"",
+          "  SUMMER: \"Ok. A few more silent beats. Something's in the air.\"",
+          "> TOM: \"Hey. He goes to hug her. He hugs her. It's unclear if she hugs back.\"",
+          "  TOM: \"Hey Sum, it's just a movie.\""
+        ]
+      },
+      {
+        "film": "The Theory of Everything_2014",
+        "i": 419,
+        "p_boundary": 0.001,
+        "context": [
+          "  More knocks.",
+          "  JANE: \"STEPHEN? Let me in. Please. Please let me in.\"",
+          "> STEPHEN: \"Go away!\"",
+          "  JANE: \"Are you going to talk about this or not?\""
+        ]
+      },
+      {
+        "film": "Real Genius_1985",
+        "i": 1386,
+        "p_boundary": 0.001,
+        "context": [
+          "  MITCH: \"Not yet. Have you been touching yourself?\"",
+          "  KENT: \"Yes. I mean, no.\"",
+          "> MITCH: \"Good, Kent. Dad, my father, you know, God, wants to show you something.\"",
+          "  KENT: \"Why? I mean, what?\""
+        ]
+      }
+    ]
+  },
+  "int_ext": [
+    {
+      "confusion": "EXT -> INT",
+      "count": 2404,
+      "examples": [
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 53,
+          "text": "Neil has packed several boxes of personal files into the trunk of his BMW. He places the final box in-it's stuffed with drawings from the kids. and some photographs. THE PHOTOGRAPH ON TOP A picture of a group picnic-featuring Neil with Jennifer and Phillip. NEIL stares sadly at the picture for an ex"
+        },
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 98,
+          "text": "ON Neil-using his one good hand, he grasps the bottle of holy water and uncorks it with his teeth. He presses it to his forehead and closes his eyes. NEIL: \"Please God. For the children. For Nancy.\" He looks down at Freddy's remains. NEIL: \"Ashes to ashes.\" He flicks a stream of holy water onto the "
+        },
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 100,
+          "text": "NEIL: \"Dust to dust.\" He flicks a second stream of water."
+        }
+      ]
+    },
+    {
+      "confusion": "INT -> EXT",
+      "count": 2043,
+      "examples": [
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 32,
+          "text": "Joey is sitting by the window in the dark, wide awake. Passing time. A movement catches his eye, he glances out the window. JOEY'S THE BELL TOWER It stands stories above the rest of the massive, rambling hospital, the apex of all the wings of the building. TILT UP to the archway at the top of the be"
+        },
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 72,
+          "text": "THOMPSON: \"What the hell are we doing here?\" Neil reaches over, shuts off the ignition, and takes the key. There is a pint bottle of whiskey juting from Thompson's jacket pocket. Neil snatches the bottle before Thompson can react. THOMPSON: \"Hey!\" NEIL: \"It wo n't be long.\" Neil gets out of the car."
+        },
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 91,
+          "text": "Freddy flinches in pain-he looks up in fear, suddenly aware that somebody's disturbed his bones. His fear is slowly replaced by an evil, cunning grin. He vanishes-Kincaid finds himself struggling and choking in mid-air. He drops to the ground, gasping for breath."
+        }
+      ]
+    },
+    {
+      "confusion": "INT -> INT/EXT",
+      "count": 280,
+      "examples": [
+        {
+          "film": "Armored_2009",
+          "scene": 21,
+          "text": "The ACT moves through a nice part of town. Ty looks at well dressed PEOPLE with a mixture of desperation and resentment. Cochrane glances at Baines. They know how Ty feels. COCHRANE: \"It doesn't get any easier.\" TY: \"What?\" COCHRANE: \"Knowing you are risking your neck for ten dollars an hour to prot"
+        },
+        {
+          "film": "Armored_2009",
+          "scene": 58,
+          "text": "Cochrane comes around beside ACT 12's window. COCHRANE: \"The radio won't work here. It's a dead zone.\" Ty slots a key into the ignition. The engine booms to life. Cochrane's eyes go wide. COCHRANE: \"Get the truck!\" Ty peels out. Baines jumps behind the wheel of ACT 17. Cochrane and the others pile i"
+        },
+        {
+          "film": "Armored_2009",
+          "scene": 61,
+          "text": "Ty frantically scans the dash. Spots a switch for the SIREN. He slams the switch. An ear splitting SIREN explodes from the truck."
+        }
+      ]
+    }
+  ],
+  "time_of_day": [
+    {
+      "confusion": "DAY -> NIGHT",
+      "count": 4271,
+      "examples": [
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 38,
+          "text": "Group is in session. The kids seem sullen, fragile, disconnected. without hope. Neil looks beaten-down, less self-assured than usual-Phillip's death has shaken him. NEIL: \"I want to talk about what happened last night. Let's get all our feelings out in the open.\" The kids hold silent for a long mome"
+        },
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 47,
+          "text": "Nancy closes the door and faces the remaining kids: Kristen, Kincaid, Will, Taryn, and Joey. Neil sits by with a clipboard on his knee. Dr. Simms is conspicuously absent. NEIL: \"Okay. Straigh talk only in here.\" TARYN: \"Is this Group?\" NEIL: \"Well, unofficially.\" WILL: \"Pretty soon there won't be en"
+        },
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 57,
+          "text": "Nancy sits at Joey's bedside, gazing at the boy-so still, so frail. She speaks in a whisper, but her voice is fierce. NANCY: \"Let him go, you bastard.\" ON JOEY Short slashes suddenly begin to criss-cross his smooth chest. NANCY reacts in horror. Neil enters B.G. NANCY: \"Neil.\" He comes to her side a"
+        }
+      ]
+    },
+    {
+      "confusion": "NIGHT -> DAY",
+      "count": 3530,
+      "examples": [
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 16,
+          "text": "Nancy sits in a thin, high-tech reading chair, engrossed in Kristen's medical file. The paper mache Elm Street House sits on a table nearby. NANCY Shee is starting to nod off as she reads."
+        },
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 52,
+          "text": "TIGHT ON JOEY lying in a coma, hooked up to monitoring devices and a respirator. ANGLE WIDENS SLOWLY as we BACK, revealing a team of TECHNICIANS and NUEROSURGEONS surrounding the bed. CONTINUE DOLLYING BACK until we find ourselves IN THE HALLWAY outside the room. Neil and Nancy hover by the door, si"
+        },
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "scene": 53,
+          "text": "Neil has packed several boxes of personal files into the trunk of his BMW. He places the final box in-it's stuffed with drawings from the kids. and some photographs. THE PHOTOGRAPH ON TOP A picture of a group picnic-featuring Neil with Jennifer and Phillip. NEIL stares sadly at the picture for an ex"
+        }
+      ]
+    }
+  ],
+  "shot": [
+    {
+      "confusion": "close -> wide",
+      "count": 136,
+      "examples": [
+        {
+          "film": "A Nightmare on Elm Street 3: Dream Warriors_1987",
+          "i": 1047,
+          "text": "Three caskets are surrounded by a large number of MOURNERS. CLOSER Kristen, Joey, and Kincaid watch tearfully. Neil, wearing a neck brace, puts his arm around the kids as the caskets are lowered. NEIL He notices movement on the hilltop. NEIL'S The nun stands on the crest of the hill. She turns and w"
+        },
+        {
+          "film": "Hellbound: Hellraiser II_1988",
+          "i": 709,
+          "text": "on the GIRLS ' faces as the door closes in front of them. KIRSTY lets out a breath. Then they hear the rattling sound behind them. They swing round and the camera pulls out to take in the room. It is like the TORTURE ROOM in HELLRAISER. The walls are black, the floor slimy, and the room filled with "
+        },
+        {
+          "film": "Tin Cup_1996",
+          "i": 800,
+          "text": "And David Simms hits an effortless seven iron out toward the desert, onto the lonely highway. and the ball bounces and bounces and bounces, for About three miles, forever. It's probably still going. TIN CUP The hustler's been hustled. MOLLY She shrugs and smiles."
+        }
+      ]
+    },
+    {
+      "confusion": "medium -> close",
+      "count": 83,
+      "examples": [
+        {
+          "film": "Charade_1963",
+          "i": 83,
+          "text": "THE TAXI REGGIE looks at SYLVIE, surprised."
+        },
+        {
+          "film": "Charade_1963",
+          "i": 167,
+          "text": "He reaches into the desk drawer and pulls out a passport which he hands to her. PASSPORT The cover indicates that it is Swiss. REGGIE's hand opens it to a picture of a man-the man we saw in GRANDPIERRE's photo. Under it is the name: \"CHARLES LAMPERT.\" REGGIE AND GRANDPIERRE"
+        },
+        {
+          "film": "Charade_1963",
+          "i": 170,
+          "text": "He hands her another passport. SECOND PASSPORT The cover is American. When it is opened, we see the identical picture, but the name under it reads: \"CHARLES VOSS.\" REGGIE AND GRANDPIERRE"
+        }
+      ]
+    },
+    {
+      "confusion": "wide -> close",
+      "count": 43,
+      "examples": [
+        {
+          "film": "The Martian_2015",
+          "i": 1377,
+          "text": "\u201c People all over the world, \u2018 round the world y \u2019 all, join hands... \u201d THE WHOLE ROOM as the team stares back at us in eager anticipation."
+        },
+        {
+          "film": "A Star Is Born_2018",
+          "i": 1203,
+          "text": "Ally looks up at him with tears in her eyes. THE BILLBOARD Two dwarfed figures on the balcony going back into the room..."
+        },
+        {
+          "film": "A Star Is Born_2018",
+          "i": 1627,
+          "text": "I know but... And we go"
+        }
+      ]
+    }
+  ]
+}

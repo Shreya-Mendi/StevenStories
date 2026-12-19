@@ -1,0 +1,27 @@
+{
+  "stage": "shotcheck",
+  "model": "vlm_shotvl",
+  "split": "shotbench_original_4_option",
+  "n": {
+    "questions": 485
+  },
+  "metrics": {
+    "accuracy_pct": 68.2,
+    "published_pct": 81.2,
+    "n": 485,
+    "unparsed": 66
+  },
+  "config": {},
+  "seed": null,
+  "seconds": null,
+  "git_commit": null,
+  "code_sha256": "a1f53a38d4b04f4dac8e02279106e9880ae61c4317bdcc19391a211e79ce8cb7",
+  "code_files": [
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/vlm_reference.py"
+  ],
+  "python": "3.13.18",
+  "created": "2026-12-10T05:45:42+0000",
+  "model_id": "Vchitect/ShotVL-7B",
+  "max_side": 768
+}

@@ -1,0 +1,1278 @@
+{
+  "version": "1.0",
+  "frozen_date": "2026-10-15",
+  "description": "Frozen 50-shot eval set for the Track C image and video bake-offs. One original mystery, 'The Stopped Clocks of Saltmere': 10 scenes x 5 shots, a recurring cast of four with fixed looks (character consistency is scored across shots that share a character). Shot scale uses the MovieShots classes ECS, CS, MS, FS, LS (10 shots each); coarse maps ECS and CS to close, MS to medium, FS and LS to wide. The first seven camera moves (static, dolly_in, dolly_out, dolly_left, dolly_right, jib_up, jib_down) match LTX-2's official camera LoRAs; pans and tilts are prompted only. Beats hold story action only, no camera words. Do not edit after the freeze: make a new version instead.",
+  "title": "The Stopped Clocks of Saltmere",
+  "logline": "When a clock collector is found dead in his tower with every clock stopped at 11:40, an inspector must work out who stopped them, and when.",
+  "vocabulary": {
+    "scale": [
+      "ECS",
+      "CS",
+      "MS",
+      "FS",
+      "LS"
+    ],
+    "coarse": {
+      "ECS": "close",
+      "CS": "close",
+      "MS": "medium",
+      "FS": "wide",
+      "LS": "wide"
+    },
+    "angle": [
+      "eye_level",
+      "low",
+      "high",
+      "overhead",
+      "dutch"
+    ],
+    "lens": [
+      "24mm",
+      "35mm",
+      "50mm",
+      "85mm",
+      "135mm"
+    ],
+    "camera_move": [
+      "static",
+      "dolly_in",
+      "dolly_out",
+      "dolly_left",
+      "dolly_right",
+      "jib_up",
+      "jib_down",
+      "pan_left",
+      "pan_right",
+      "tilt_up",
+      "tilt_down"
+    ],
+    "grammar": [
+      "establishing",
+      "coverage",
+      "reaction",
+      "insert",
+      "clue",
+      "red_herring",
+      "interrogation_shot",
+      "interrogation_reverse",
+      "reveal"
+    ]
+  },
+  "characters": {
+    "MARA": {
+      "name": "Mara Okafor",
+      "title": "Inspector",
+      "role": "detective",
+      "gender": "female",
+      "recurring": true,
+      "description": "a Black woman in her late 40s with close-cropped grey hair, round tortoiseshell glasses, and a long mustard-yellow wool coat over a charcoal turtleneck",
+      "anime_tags": [
+        "mature female",
+        "dark skin",
+        "dark-skinned female",
+        "very short hair",
+        "grey hair",
+        "round eyewear",
+        "brown-framed eyewear",
+        "yellow coat",
+        "long coat",
+        "black turtleneck"
+      ],
+      "tag_noun": "the inspector in the yellow coat"
+    },
+    "JUNO": {
+      "name": "Juno Park",
+      "title": "",
+      "role": "night ferry clerk and witness",
+      "gender": "female",
+      "recurring": true,
+      "description": "a Korean woman in her early 20s with a chin-length black bob and blunt bangs, a bright red rubber raincoat, and a white knit beanie",
+      "anime_tags": [
+        "black hair",
+        "bob cut",
+        "blunt bangs",
+        "brown eyes",
+        "red raincoat",
+        "beanie",
+        "white headwear"
+      ],
+      "tag_noun": "the girl in the red raincoat"
+    },
+    "THEO": {
+      "name": "Theo Lindqvist",
+      "title": "",
+      "role": "the victim's nephew, the red herring",
+      "gender": "male",
+      "recurring": true,
+      "description": "a lanky man in his mid 20s with shaggy copper-red hair and freckles, an oversized navy fisherman's sweater with a frayed collar, and a silver ring on his thumb",
+      "anime_tags": [
+        "red hair",
+        "messy hair",
+        "freckles",
+        "green eyes",
+        "blue sweater",
+        "aran sweater",
+        "thumb ring"
+      ],
+      "tag_noun": "the red-haired young man"
+    },
+    "INES": {
+      "name": "Ines Varela",
+      "title": "Dr.",
+      "role": "clockmaker, the culprit",
+      "gender": "female",
+      "recurring": true,
+      "description": "a woman in her mid 60s with olive skin and silver hair in a tight bun, a tailored bottle-green velvet blazer, and black leather gloves",
+      "anime_tags": [
+        "old woman",
+        "grey hair",
+        "hair bun",
+        "single hair bun",
+        "green jacket",
+        "blazer",
+        "black gloves"
+      ],
+      "tag_noun": "the silver-haired clockmaker"
+    },
+    "ARTHUR": {
+      "name": "Arthur Penhale",
+      "title": "",
+      "role": "the victim, a clock collector",
+      "gender": "male",
+      "recurring": false,
+      "description": "an elderly man with a white beard in a brown wool cardigan",
+      "anime_tags": [
+        "old man",
+        "white hair",
+        "beard",
+        "brown cardigan"
+      ],
+      "tag_noun": "the old man"
+    }
+  },
+  "scenes": [
+    {
+      "scene_id": "S01",
+      "heading": "EXT. SALTMERE HARBOR - NIGHT",
+      "title": "The tower goes dark",
+      "int_ext": "EXT",
+      "time_of_day": "NIGHT",
+      "setting": "a small stone fishing harbor below a sea cliff, an old clock tower on the clifftop, in a storm",
+      "setting_tags": [
+        "harbor",
+        "boat",
+        "pier",
+        "cliff",
+        "clock tower",
+        "rain",
+        "storm"
+      ],
+      "summary": "During a storm, night ferry clerk Juno Park sees the clock tower lamp go dark at 11:40 and runs up."
+    },
+    {
+      "scene_id": "S02",
+      "heading": "INT. CLOCK TOWER WORKSHOP - NIGHT",
+      "title": "The stopped clocks",
+      "int_ext": "INT",
+      "time_of_day": "NIGHT",
+      "setting": "a cramped clock repair workshop at the top of a stone tower, its walls covered in antique clocks",
+      "setting_tags": [
+        "workshop",
+        "clock",
+        "gears",
+        "workbench",
+        "stone wall"
+      ],
+      "summary": "Inspector Mara Okafor finds clock collector Arthur Penhale dead at his bench, every clock stopped at 11:40."
+    },
+    {
+      "scene_id": "S03",
+      "heading": "INT. CLOCK TOWER WORKSHOP - NIGHT",
+      "title": "Two things on the floor",
+      "int_ext": "INT",
+      "time_of_day": "NIGHT",
+      "setting": "a cramped clock repair workshop at the top of a stone tower, its walls covered in antique clocks",
+      "setting_tags": [
+        "workshop",
+        "clock",
+        "gears",
+        "workbench",
+        "stone wall"
+      ],
+      "summary": "Mara finds an IOU from Arthur's nephew Theo just inside the door, and a hidden clockwork timer marked with a swallow that switched the lamp off."
+    },
+    {
+      "scene_id": "S04",
+      "heading": "INT. SALTMERE POLICE STATION, INTERVIEW ROOM - DAY",
+      "title": "The nephew",
+      "int_ext": "INT",
+      "time_of_day": "DAY",
+      "setting": "a bare police interview room with pale green walls, a metal table and two chairs",
+      "setting_tags": [
+        "table",
+        "chair",
+        "ceiling light",
+        "office"
+      ],
+      "summary": "Mara questions Theo Lindqvist, who owed Arthur money and says he knocked at 11:30 but nobody answered."
+    },
+    {
+      "scene_id": "S05",
+      "heading": "EXT. FERRY PIER - DAY",
+      "title": "The ferry log",
+      "int_ext": "EXT",
+      "time_of_day": "DAY",
+      "setting": "a long wooden pier with a small ferry office and a waiting ferry under a grey sky",
+      "setting_tags": [
+        "pier",
+        "ferry",
+        "ocean",
+        "seagull",
+        "cloudy sky"
+      ],
+      "summary": "Juno's ferry log shows Theo boarded the last ferry at 11:42, so he was on the water when the clocks stopped."
+    },
+    {
+      "scene_id": "S06",
+      "heading": "INT. VARELA CLOCK SHOP - DAY",
+      "title": "The clockmaker",
+      "int_ext": "INT",
+      "time_of_day": "DAY",
+      "setting": "a narrow antique clock shop crowded with ticking clocks on wooden shelves",
+      "setting_tags": [
+        "shop",
+        "clock",
+        "shelf",
+        "sunlight",
+        "window"
+      ],
+      "summary": "Clockmaker Ines Varela calls Arthur an old friend and says she was at the harbor concert from eleven to midnight. Her shop's maker's mark is a small swallow."
+    },
+    {
+      "scene_id": "S07",
+      "heading": "INT. CLOCK TOWER WORKSHOP - NIGHT",
+      "title": "Ninety minutes",
+      "int_ext": "INT",
+      "time_of_day": "NIGHT",
+      "setting": "a cramped clock repair workshop at the top of a stone tower, its walls covered in antique clocks",
+      "setting_tags": [
+        "workshop",
+        "clock",
+        "gears",
+        "workbench",
+        "stone wall"
+      ],
+      "summary": "Mara rewinds the timer and shows it runs exactly ninety minutes, so it was set at 10:10, Arthur died before the concert, and the 11:40 on the clocks was staged."
+    },
+    {
+      "scene_id": "S08",
+      "heading": "EXT. CLIFF PATH - NIGHT",
+      "title": "A lantern on the path",
+      "int_ext": "EXT",
+      "time_of_day": "NIGHT",
+      "setting": "a zigzag stone path climbing a sea cliff to the dark clock tower",
+      "setting_tags": [
+        "cliff",
+        "stairs",
+        "night sky",
+        "moon",
+        "lantern",
+        "ocean"
+      ],
+      "summary": "Ines climbs to the tower to take back the timer while Mara and Juno wait behind a wall."
+    },
+    {
+      "scene_id": "S09",
+      "heading": "INT. CLOCK TOWER LAMP ROOM - NIGHT",
+      "title": "The swallow",
+      "int_ext": "INT",
+      "time_of_day": "NIGHT",
+      "setting": "the round lamp room at the top of the clock tower, a great brass lamp housing in the center",
+      "setting_tags": [
+        "lamp",
+        "brass",
+        "round room",
+        "stone wall"
+      ],
+      "summary": "Mara confronts Ines with the timer. The swallow on it matches the swallow on Ines's tools, and Ines gives up."
+    },
+    {
+      "scene_id": "S10",
+      "heading": "EXT. SALTMERE HARBOR - DAWN",
+      "title": "Running again",
+      "int_ext": "EXT",
+      "time_of_day": "DAY",
+      "setting": "the small stone fishing harbor at dawn, mist on the water, the clock tower on the cliff behind",
+      "setting_tags": [
+        "harbor",
+        "sunrise",
+        "pier",
+        "ferry",
+        "fog"
+      ],
+      "summary": "At dawn Ines is led away, Theo is free, and the ferry office clock is running again."
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01_01",
+      "scene_id": "S01",
+      "beat": "Rain lashes Saltmere harbor while the lamp in the old clock tower on the cliff burns above the moored fishing boats.",
+      "characters": [],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "high",
+      "lens": "24mm",
+      "lighting": "stormy night, cold blue moonlight, one warm lamp glowing in the distant tower, lightning on the horizon",
+      "composition": "tower on the upper right third, harbor lights leading the eye along the bottom of the frame",
+      "camera_move": "jib_down",
+      "mood": "ominous",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S01_02",
+      "scene_id": "S01",
+      "beat": "Juno Park stands at the ferry office window, wiping the fogged glass to watch the tower.",
+      "characters": [
+        "JUNO"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "50mm",
+      "lighting": "warm desk lamp behind her, cold blue window light on her face",
+      "composition": "frame within a frame, window mullions around her",
+      "camera_move": "dolly_in",
+      "mood": "watchful",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S01_03",
+      "scene_id": "S01",
+      "beat": "The ferry office wall clock ticks over to eleven forty.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "135mm",
+      "lighting": "warm tungsten lamp light, hard shadows",
+      "composition": "clock hands centered and filling the frame",
+      "camera_move": "static",
+      "mood": "foreboding",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "insert"
+    },
+    {
+      "id": "S01_04",
+      "scene_id": "S01",
+      "beat": "Juno gasps as the tower lamp on the cliff suddenly goes dark.",
+      "characters": [
+        "JUNO"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "low",
+      "lens": "85mm",
+      "lighting": "the warm glow on her face cuts out, leaving a cold blue rim light",
+      "composition": "face on the left third, black window on the right",
+      "camera_move": "static",
+      "mood": "shock",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "reaction"
+    },
+    {
+      "id": "S01_05",
+      "scene_id": "S01",
+      "beat": "Juno runs out of the ferry office onto the rain-soaked pier, pulling up her hood.",
+      "characters": [
+        "JUNO"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "35mm",
+      "lighting": "sodium streetlight pools on wet planks, backlit rain streaks",
+      "composition": "figure moving left to right, pier boards as leading lines",
+      "camera_move": "pan_right",
+      "mood": "urgent",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S02_01",
+      "scene_id": "S02",
+      "beat": "A wall of a hundred silent clocks surrounds Arthur Penhale, slumped motionless over his workbench.",
+      "characters": [
+        "ARTHUR"
+      ],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "24mm",
+      "lighting": "low-key, a single brass work lamp, deep shadows between the clocks",
+      "composition": "workbench centered, clock wall filling the background",
+      "camera_move": "dolly_right",
+      "mood": "eerie stillness",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S02_02",
+      "scene_id": "S02",
+      "beat": "Inspector Mara Okafor steps through the doorway, shaking rain from her coat.",
+      "characters": [
+        "MARA"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "low",
+      "lens": "35mm",
+      "lighting": "blue torchlight from the stairwell behind her, warm lamp spill on her front",
+      "composition": "doorway framing her in the center",
+      "camera_move": "dolly_out",
+      "mood": "resolute",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S02_03",
+      "scene_id": "S02",
+      "beat": "The hands of every clock on the wall point to eleven forty.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "135mm",
+      "lighting": "raking lamp light across glass clock faces",
+      "composition": "rows of identical clock faces repeating across the frame",
+      "camera_move": "dolly_left",
+      "mood": "uncanny",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "clue"
+    },
+    {
+      "id": "S02_04",
+      "scene_id": "S02",
+      "beat": "Mara crouches beside the workbench and studies Arthur's still hand resting on a pocket watch.",
+      "characters": [
+        "MARA",
+        "ARTHUR"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "high",
+      "lens": "50mm",
+      "lighting": "warm work lamp from above, hard shadows",
+      "composition": "Mara on the left third, the bench on a diagonal",
+      "camera_move": "tilt_down",
+      "mood": "focused",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S02_05",
+      "scene_id": "S02",
+      "beat": "Juno hovers in the doorway, pale and dripping, clutching her hood.",
+      "characters": [
+        "JUNO"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "85mm",
+      "lighting": "cold blue stairwell light, wet highlights on her skin",
+      "composition": "face on the right third, dark doorframe edges",
+      "camera_move": "static",
+      "mood": "shaken",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "reaction"
+    },
+    {
+      "id": "S03_01",
+      "scene_id": "S03",
+      "beat": "Mara and Juno search the workshop floor while rain hammers the skylight.",
+      "characters": [
+        "MARA",
+        "JUNO"
+      ],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "overhead",
+      "lens": "24mm",
+      "lighting": "flashlight beams cutting through darkness, blue skylight glow",
+      "composition": "two small figures among the benches and clock cases",
+      "camera_move": "jib_up",
+      "mood": "methodical",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S03_02",
+      "scene_id": "S03",
+      "beat": "Mara sweeps her flashlight along the floorboards toward the door.",
+      "characters": [
+        "MARA"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "35mm",
+      "lighting": "a single flashlight beam, deep black surroundings",
+      "composition": "the beam as a leading line toward the door",
+      "camera_move": "pan_left",
+      "mood": "suspenseful",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S03_03",
+      "scene_id": "S03",
+      "beat": "A folded IOU signed by Theo Lindqvist lies on the floorboards just inside the door.",
+      "characters": [],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "high",
+      "lens": "85mm",
+      "lighting": "hard flashlight pool on the paper",
+      "composition": "paper centered in the light, darkness all around",
+      "camera_move": "tilt_down",
+      "mood": "suspicious",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "red_herring"
+    },
+    {
+      "id": "S03_04",
+      "scene_id": "S03",
+      "beat": "A small brass clockwork timer engraved with a tiny swallow sits hidden behind the lamp switch.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "135mm",
+      "lighting": "flashlight glinting off brass",
+      "composition": "swallow engraving centered, everything else soft",
+      "camera_move": "dolly_in",
+      "mood": "revelatory",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "clue"
+    },
+    {
+      "id": "S03_05",
+      "scene_id": "S03",
+      "beat": "Mara holds up the timer as Juno leans in, both realizing the lamp was switched off by clockwork.",
+      "characters": [
+        "MARA",
+        "JUNO"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "dutch",
+      "lens": "50mm",
+      "lighting": "warm lamp from below, sharp shadows",
+      "composition": "two-shot with the timer between their faces",
+      "camera_move": "static",
+      "mood": "uneasy discovery",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "reaction"
+    },
+    {
+      "id": "S04_01",
+      "scene_id": "S04",
+      "beat": "Theo Lindqvist sits alone at a metal table in a bare interview room as Mara enters with a folder.",
+      "characters": [
+        "THEO",
+        "MARA"
+      ],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "high",
+      "lens": "24mm",
+      "lighting": "flat fluorescent overhead light, pale green walls",
+      "composition": "table centered in a symmetrical room",
+      "camera_move": "static",
+      "mood": "clinical tension",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S04_02",
+      "scene_id": "S04",
+      "beat": "Theo insists he only knocked on the tower door at half past eleven and left when nobody answered.",
+      "characters": [
+        "THEO",
+        "MARA"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "85mm",
+      "lighting": "hard fluorescent top light, shadowed eye sockets",
+      "composition": "over-the-shoulder from behind Mara, Theo on the right third",
+      "camera_move": "static",
+      "mood": "defensive",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "interrogation_shot"
+    },
+    {
+      "id": "S04_03",
+      "scene_id": "S04",
+      "beat": "Mara slides the folded IOU across the table and waits for Theo to explain.",
+      "characters": [
+        "MARA",
+        "THEO"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "85mm",
+      "lighting": "hard fluorescent top light, shadowed eye sockets",
+      "composition": "reverse over-the-shoulder from behind Theo, Mara on the left third",
+      "camera_move": "static",
+      "mood": "pressing",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "interrogation_reverse"
+    },
+    {
+      "id": "S04_04",
+      "scene_id": "S04",
+      "beat": "Theo admits he owed his uncle money and swears the door never opened.",
+      "characters": [
+        "THEO"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "85mm",
+      "lighting": "fluorescent top light, sweat glistening on his forehead",
+      "composition": "face centered, background soft",
+      "camera_move": "dolly_in",
+      "mood": "desperate",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S04_05",
+      "scene_id": "S04",
+      "beat": "Theo twists the silver ring on his thumb under the table.",
+      "characters": [
+        "THEO"
+      ],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "high",
+      "lens": "135mm",
+      "lighting": "dim shadow under the table, a cold edge of light",
+      "composition": "hands filling the frame",
+      "camera_move": "static",
+      "mood": "nervous",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "insert"
+    },
+    {
+      "id": "S05_01",
+      "scene_id": "S05",
+      "beat": "The morning ferry idles at the end of the long pier while gulls wheel above it.",
+      "characters": [],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "24mm",
+      "lighting": "flat overcast daylight",
+      "composition": "horizon on the lower third, the pier as a leading line",
+      "camera_move": "pan_left",
+      "mood": "bleak calm",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S05_02",
+      "scene_id": "S05",
+      "beat": "Mara and Juno walk along the pier toward the ferry office.",
+      "characters": [
+        "MARA",
+        "JUNO"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "35mm",
+      "lighting": "overcast daylight, soft shadows",
+      "composition": "two figures moving left to right on the rule of thirds",
+      "camera_move": "dolly_right",
+      "mood": "brisk",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S05_03",
+      "scene_id": "S05",
+      "beat": "Juno opens the ferry logbook on the counter and runs her finger down the night's entries.",
+      "characters": [
+        "JUNO"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "high",
+      "lens": "50mm",
+      "lighting": "soft window daylight",
+      "composition": "Juno centered, the logbook in the foreground",
+      "camera_move": "tilt_down",
+      "mood": "diligent",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S05_04",
+      "scene_id": "S05",
+      "beat": "A smudged stamp reading 11:42 sits beside Theo Lindqvist's signature for the last ferry.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "overhead",
+      "lens": "135mm",
+      "lighting": "soft daylight raking across the paper",
+      "composition": "stamp and signature centered",
+      "camera_move": "static",
+      "mood": "decisive",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "clue"
+    },
+    {
+      "id": "S05_05",
+      "scene_id": "S05",
+      "beat": "Mara looks up from the logbook, realizing Theo was out on the water when the clocks stopped.",
+      "characters": [
+        "MARA"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "low",
+      "lens": "85mm",
+      "lighting": "cool overcast light, soft and even",
+      "composition": "face on the left third, the ferry soft behind her",
+      "camera_move": "dolly_in",
+      "mood": "dawning realization",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "reaction"
+    },
+    {
+      "id": "S06_01",
+      "scene_id": "S06",
+      "beat": "Sunlight falls through the front window of a narrow shop full of ticking clocks as Mara steps inside.",
+      "characters": [
+        "MARA"
+      ],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "35mm",
+      "lighting": "warm afternoon sunlight through the window, dust in the air",
+      "composition": "deep corridor of shelves with a centered vanishing point",
+      "camera_move": "dolly_left",
+      "mood": "deceptively cozy",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S06_02",
+      "scene_id": "S06",
+      "beat": "Dr. Ines Varela rises from behind her counter, smoothing her velvet blazer, to greet the inspector.",
+      "characters": [
+        "INES"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "35mm",
+      "lighting": "warm sunlight from the side, brass glints",
+      "composition": "Ines centered behind the counter, clocks framing her",
+      "camera_move": "tilt_up",
+      "mood": "gracious",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S06_03",
+      "scene_id": "S06",
+      "beat": "Ines and Mara talk across the counter as Ines calls Arthur her oldest friend.",
+      "characters": [
+        "INES",
+        "MARA"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "50mm",
+      "lighting": "warm side light",
+      "composition": "two-shot in profile across the counter",
+      "camera_move": "pan_right",
+      "mood": "polite tension",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S06_04",
+      "scene_id": "S06",
+      "beat": "Ines smiles and says she spent the whole evening at the harbor concert, from eleven until midnight.",
+      "characters": [
+        "INES"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "low",
+      "lens": "85mm",
+      "lighting": "soft warm key light, gentle shadow",
+      "composition": "face on the right third, a pendulum soft behind her",
+      "camera_move": "static",
+      "mood": "too composed",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S06_05",
+      "scene_id": "S06",
+      "beat": "A tiny engraved swallow, the shop's maker's mark, gleams on the face of a carriage clock.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "135mm",
+      "lighting": "a sunbeam glinting on brass",
+      "composition": "swallow mark centered",
+      "camera_move": "tilt_up",
+      "mood": "quietly significant",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "clue"
+    },
+    {
+      "id": "S07_01",
+      "scene_id": "S07",
+      "beat": "Mara and Juno return to the dark workshop with the brass timer and a pocket watch.",
+      "characters": [
+        "MARA",
+        "JUNO"
+      ],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "low",
+      "lens": "24mm",
+      "lighting": "a single lantern throwing long shadows up the clock wall",
+      "composition": "small figures at the bottom, the clock wall towering above them",
+      "camera_move": "jib_down",
+      "mood": "determined",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S07_02",
+      "scene_id": "S07",
+      "beat": "Mara winds the timer all the way and clips it back behind the lamp switch.",
+      "characters": [
+        "MARA"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "50mm",
+      "lighting": "hard warm lantern light from the side",
+      "composition": "Mara on the left third, the lamp switch on the right",
+      "camera_move": "dolly_left",
+      "mood": "precise",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S07_03",
+      "scene_id": "S07",
+      "beat": "Mara and Juno sit on the stairs and wait in silence beside the ticking timer.",
+      "characters": [
+        "MARA",
+        "JUNO"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "high",
+      "lens": "24mm",
+      "lighting": "lantern turned low, pockets of darkness",
+      "composition": "figures on the lower left third, empty dark space above",
+      "camera_move": "jib_up",
+      "mood": "patient suspense",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S07_04",
+      "scene_id": "S07",
+      "beat": "The pocket watch shows exactly ninety minutes have passed as the timer clicks.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "135mm",
+      "lighting": "lantern light on the watch glass",
+      "composition": "watch face filling the frame",
+      "camera_move": "static",
+      "mood": "taut",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "insert"
+    },
+    {
+      "id": "S07_05",
+      "scene_id": "S07",
+      "beat": "The lamp snaps dark and Mara smiles in the sudden blackness.",
+      "characters": [
+        "MARA"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "dutch",
+      "lens": "85mm",
+      "lighting": "near darkness, a faint blue moonlight edge on her face",
+      "composition": "face centered, swallowed by shadow",
+      "camera_move": "dolly_in",
+      "mood": "vindicated",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "reaction"
+    },
+    {
+      "id": "S08_01",
+      "scene_id": "S08",
+      "beat": "A lone lantern climbs the zigzag cliff path toward the dark clock tower.",
+      "characters": [
+        "INES"
+      ],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "high",
+      "lens": "24mm",
+      "lighting": "moonlight on wet rock, one warm lantern point",
+      "composition": "the path zigzagging up to the tower in the top third",
+      "camera_move": "jib_up",
+      "mood": "creeping dread",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S08_02",
+      "scene_id": "S08",
+      "beat": "Ines climbs the last steps of the path with her lantern raised, glancing back toward the harbor.",
+      "characters": [
+        "INES"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "low",
+      "lens": "35mm",
+      "lighting": "warm lantern light on her face from below, cold moonlight rim",
+      "composition": "figure centered against the night sky",
+      "camera_move": "tilt_up",
+      "mood": "furtive",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S08_03",
+      "scene_id": "S08",
+      "beat": "Mara and Juno crouch behind a stone wall at the top of the path, watching her pass.",
+      "characters": [
+        "MARA",
+        "JUNO"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "50mm",
+      "lighting": "moonlight, faces in shadow",
+      "composition": "figures in the left foreground, the lantern in the right background",
+      "camera_move": "dolly_out",
+      "mood": "hushed",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S08_04",
+      "scene_id": "S08",
+      "beat": "Ines pauses at the tower door and slips an old key from her coat pocket.",
+      "characters": [
+        "INES"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "high",
+      "lens": "85mm",
+      "lighting": "lantern light from below, hard shadows",
+      "composition": "face and key in the center, door planks behind",
+      "camera_move": "static",
+      "mood": "secretive",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S08_05",
+      "scene_id": "S08",
+      "beat": "An old brass key turns in the tower door lock.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "135mm",
+      "lighting": "lantern glint on brass, deep black around it",
+      "composition": "key and lock centered",
+      "camera_move": "static",
+      "mood": "point of no return",
+      "time_of_day": "NIGHT",
+      "int_ext": "EXT",
+      "grammar": "insert"
+    },
+    {
+      "id": "S09_01",
+      "scene_id": "S09",
+      "beat": "Inside the lamp room, Ines kneels at the lamp switch, prying at the empty space where the timer was hidden.",
+      "characters": [
+        "INES"
+      ],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "low",
+      "lens": "24mm",
+      "lighting": "her lantern the only light, huge shadows on the walls",
+      "composition": "Ines small at bottom center, the lamp housing towering above",
+      "camera_move": "static",
+      "mood": "claustrophobic",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S09_02",
+      "scene_id": "S09",
+      "beat": "Mara steps out of the shadows holding up the brass timer.",
+      "characters": [
+        "MARA"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "50mm",
+      "lighting": "lantern side light catching half her face",
+      "composition": "Mara emerging from the dark right side of the frame",
+      "camera_move": "pan_left",
+      "mood": "confrontational",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S09_03",
+      "scene_id": "S09",
+      "beat": "Side by side under the lantern, the swallow on the timer and the swallow on Ines's brass screwdriver are identical.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "135mm",
+      "lighting": "lantern light glinting on both engravings",
+      "composition": "the two swallows side by side in the center",
+      "camera_move": "dolly_right",
+      "mood": "damning",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "reveal"
+    },
+    {
+      "id": "S09_04",
+      "scene_id": "S09",
+      "beat": "Ines's composure breaks as she understands the inspector knows she stopped the clocks herself.",
+      "characters": [
+        "INES"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "85mm",
+      "lighting": "hard lantern light from below, sweat on her brow",
+      "composition": "face centered and tight, shadow eating the edges",
+      "camera_move": "dolly_in",
+      "mood": "unmasked",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "reveal"
+    },
+    {
+      "id": "S09_05",
+      "scene_id": "S09",
+      "beat": "Juno and two constables fill the doorway as Ines slowly rises with her gloved hands open.",
+      "characters": [
+        "INES",
+        "JUNO"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "dutch",
+      "lens": "35mm",
+      "lighting": "flashlights flooding in from the stairwell behind them",
+      "composition": "Ines in the foreground, figures in the doorway behind",
+      "camera_move": "dolly_out",
+      "mood": "surrender",
+      "time_of_day": "NIGHT",
+      "int_ext": "INT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S10_01",
+      "scene_id": "S10",
+      "beat": "Dawn breaks over Saltmere harbor as a police car waits at the foot of the cliff.",
+      "characters": [],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "high",
+      "lens": "24mm",
+      "lighting": "soft pink dawn light, mist on the water",
+      "composition": "harbor in the lower half, clearing sky above",
+      "camera_move": "jib_down",
+      "mood": "release",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "establishing"
+    },
+    {
+      "id": "S10_02",
+      "scene_id": "S10",
+      "beat": "Mara leads Ines down the pier toward the waiting car.",
+      "characters": [
+        "MARA",
+        "INES"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "low",
+      "lens": "35mm",
+      "lighting": "low golden sunrise backlight, long shadows on the planks",
+      "composition": "two figures walking toward the right third",
+      "camera_move": "pan_left",
+      "mood": "somber",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S10_03",
+      "scene_id": "S10",
+      "beat": "Theo, free to go, stands on the ferry deck and nods to Juno on the pier.",
+      "characters": [
+        "THEO",
+        "JUNO"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "50mm",
+      "lighting": "warm sunrise side light",
+      "composition": "Theo on the left third, Juno on the right third",
+      "camera_move": "pan_right",
+      "mood": "quiet relief",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "coverage"
+    },
+    {
+      "id": "S10_04",
+      "scene_id": "S10",
+      "beat": "Juno smiles for the first time since the storm.",
+      "characters": [
+        "JUNO"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "85mm",
+      "lighting": "soft warm sunrise on her face",
+      "composition": "face on the right third, the harbor soft behind her",
+      "camera_move": "static",
+      "mood": "hopeful",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "reaction"
+    },
+    {
+      "id": "S10_05",
+      "scene_id": "S10",
+      "beat": "The ferry office clock ticks past seven in the morning, running again.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "135mm",
+      "lighting": "morning sunlight across the clock face",
+      "composition": "clock hands centered and filling the frame",
+      "camera_move": "tilt_up",
+      "mood": "renewal",
+      "time_of_day": "DAY",
+      "int_ext": "EXT",
+      "grammar": "insert"
+    }
+  ],
+  "video_subset": [
+    "S01_01",
+    "S01_03",
+    "S01_04",
+    "S02_01",
+    "S02_02",
+    "S02_03",
+    "S03_03",
+    "S03_04",
+    "S04_02",
+    "S04_04",
+    "S05_02",
+    "S06_03",
+    "S06_05",
+    "S07_01",
+    "S07_02",
+    "S07_03",
+    "S08_01",
+    "S09_02",
+    "S09_04",
+    "S09_05"
+  ]
+}

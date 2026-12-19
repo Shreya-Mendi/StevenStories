@@ -1,0 +1,139 @@
+{
+  "stage": "shotcheck",
+  "model": "resnet50_features",
+  "split": "shotbench",
+  "n": {
+    "frames": 477,
+    "films": 477
+  },
+  "metrics": {
+    "scale5": {
+      "n": 477,
+      "accuracy": 0.501,
+      "macro_f1": 0.4973,
+      "per_class_f1": {
+        "ECS": 0.7162,
+        "CS": 0.7171,
+        "MS": 0.4916,
+        "FS": 0.202,
+        "LS": 0.3596
+      },
+      "confusion": [
+        [
+          53,
+          5,
+          3,
+          3,
+          1
+        ],
+        [
+          25,
+          90,
+          15,
+          1,
+          4
+        ],
+        [
+          5,
+          16,
+          44,
+          4,
+          0
+        ],
+        [
+          0,
+          3,
+          44,
+          20,
+          1
+        ],
+        [
+          0,
+          2,
+          4,
+          102,
+          32
+        ]
+      ],
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS"
+      ],
+      "n_unparsed": 0
+    },
+    "scale3": {
+      "n": 477,
+      "accuracy": 0.7799,
+      "macro_f1": 0.7278,
+      "per_class_f1": {
+        "close": 0.8672,
+        "medium": 0.4916,
+        "wide": 0.8245
+      },
+      "confusion": [
+        [
+          173,
+          18,
+          9
+        ],
+        [
+          21,
+          44,
+          4
+        ],
+        [
+          5,
+          48,
+          155
+        ]
+      ],
+      "labels": [
+        "close",
+        "medium",
+        "wide"
+      ],
+      "n_unparsed": 0
+    }
+  },
+  "config": {
+    "freeze": "features",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 15,
+    "patience": 3,
+    "batch_size": 64,
+    "image_size": [
+      224,
+      384
+    ],
+    "num_workers": 8,
+    "pretrained": true,
+    "seed": 0,
+    "max_train": null
+  },
+  "seed": 0,
+  "seconds": null,
+  "git_commit": null,
+  "code_sha256": "aa5be20b6806193e48b1c05e986780a1e5d6f35eb5359a9eb08ef76685793795",
+  "code_files": [
+    "scripts/shotcheck/evaluate.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_deep_learning.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-10T01:02:53-0500",
+  "params": {
+    "total": 23518277,
+    "trainable": 10245
+  },
+  "ms_per_image": 6.754,
+  "timing_device": "NVIDIA A100-SXM4-40GB",
+  "checkpoint_sha256": "21ae4091a198493539db79071383cc566f1b7c8452b99ff6139261d1f1da5d50",
+  "model_id": null
+}

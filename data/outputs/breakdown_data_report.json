@@ -1,0 +1,165 @@
+{
+  "source": "rohitsaxena/MovieSum",
+  "splits": {
+    "train": {
+      "films": 1800
+    },
+    "val": {
+      "films": 200
+    },
+    "test": {
+      "films": 200
+    }
+  },
+  "parse_failures": {
+    "count": 0,
+    "examples": []
+  },
+  "split_overlap_imdb_ids": {
+    "train_val": 0,
+    "train_test": 3,
+    "val_test": 0
+  },
+  "element_tag_counts": {
+    "dialogue": 1960267,
+    "character": 1857195,
+    "scene_description": 998283,
+    "parenthetical": 335128,
+    "stage_direction": 285685
+  },
+  "first_element_tag_in_scene": {
+    "stage_direction": 285669,
+    "character": 1900,
+    "scene_description": 792
+  },
+  "scenes_total": 289124,
+  "scenes_per_film": {
+    "mean": 131.4,
+    "median": 126.0,
+    "min": 1,
+    "max": 646
+  },
+  "elements_per_scene": {
+    "mean": 18.8,
+    "median": 7.0,
+    "min": 0,
+    "max": 4858
+  },
+  "words_per_scene": {
+    "mean": 186.4,
+    "median": 93.0,
+    "min": 0,
+    "max": 40181
+  },
+  "scenes_over_2000_words": 804,
+  "films_under_20_scenes": {
+    "count": 107,
+    "examples": [
+      {
+        "split": "train",
+        "film": "Kubo and the Two Strings_2016",
+        "scenes": 13
+      },
+      {
+        "split": "train",
+        "film": "All the King's Men_2006",
+        "scenes": 1
+      },
+      {
+        "split": "train",
+        "film": "Jingle All the Way_1996",
+        "scenes": 6
+      },
+      {
+        "split": "train",
+        "film": "The Third Man_1949",
+        "scenes": 6
+      },
+      {
+        "split": "train",
+        "film": "Evil Dead_2013",
+        "scenes": 1
+      },
+      {
+        "split": "train",
+        "film": "Heist_2001",
+        "scenes": 14
+      },
+      {
+        "split": "train",
+        "film": "Barton Fink_1991",
+        "scenes": 13
+      },
+      {
+        "split": "train",
+        "film": "Orgy of the Dead_1965",
+        "scenes": 11
+      }
+    ]
+  },
+  "films_by_decade": {
+    "1930s": 14,
+    "1940s": 28,
+    "1950s": 23,
+    "1960s": 31,
+    "1970s": 71,
+    "1980s": 197,
+    "1990s": 418,
+    "2000s": 501,
+    "2010s": 693,
+    "2020s": 224
+  },
+  "slugline": {
+    "scenes_with_slug_as_first_element": 274325,
+    "share_of_scenes": 0.9488,
+    "slug_lines_found_mid_scene": 16
+  },
+  "int_ext_counts": {
+    "INT": 167644,
+    "EXT": 102648,
+    "INT/EXT": 4033
+  },
+  "time_of_day_counts": {
+    "DAY": 109948,
+    "NIGHT": 78398,
+    "NONE": 44762,
+    "CARRY": 41217
+  },
+  "camera_direction_lines": {
+    "close": 12724,
+    "pov": 10346,
+    "angle_on": 7394,
+    "pan": 3878,
+    "insert": 1910,
+    "wide": 1336,
+    "medium": 1202,
+    "push_dolly": 1183,
+    "crane_aerial": 819,
+    "tracking": 710,
+    "two_shot": 642,
+    "extreme_close": 264,
+    "over_shoulder": 25
+  },
+  "camera_direction_films_with_any": {
+    "pov": 1429,
+    "close": 1252,
+    "pan": 866,
+    "angle_on": 697,
+    "insert": 481,
+    "push_dolly": 415,
+    "wide": 381,
+    "crane_aerial": 377,
+    "tracking": 258,
+    "extreme_close": 150,
+    "two_shot": 117,
+    "medium": 63,
+    "over_shoulder": 23
+  },
+  "camera_direction_lines_total": 42433,
+  "text_artifacts": {
+    "action_elements": 1283968,
+    "action_with_ptb_artifacts": 411533,
+    "dialogue_elements": 1960267,
+    "dialogue_with_ptb_artifacts": 6225
+  }
+}

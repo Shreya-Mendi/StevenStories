@@ -1,0 +1,156 @@
+{
+  "min_scenes": 20,
+  "max_words": 1500,
+  "fragment_rate_max": 0.02,
+  "prev_tail_words": 120,
+  "tokenizer": "Qwen/Qwen3-8B",
+  "splits": {
+    "train": {
+      "films": 1669,
+      "acclaimed_films": 446,
+      "oscar_craft_films": 254,
+      "films_removed": {
+        "under_min_scenes": 90,
+        "cut_or_non_english_text": 30,
+        "overlap_with_val_or_test": 3,
+        "duplicate_imdb_id": 8
+      },
+      "conversion": {
+        "xml_scenes": 226421,
+        "master_headings": 227087,
+        "secondary_merged": 1430,
+        "empty_headings": 287,
+        "headings_tagged_as_character": 3935,
+        "ext_attached": 18188,
+        "ext_dropped": 24608,
+        "cue_repeated_after_action": 2498,
+        "cue_without_dialogue": 2722,
+        "long_cue_to_action": 1524,
+        "dialogue_without_any_cue": 1422,
+        "films_any_heading": 17
+      },
+      "scenes": 228321,
+      "targets": 225736,
+      "acclaimed_targets": 64319,
+      "dropped": {
+        "no_heading": 1234,
+        "too_long": 878,
+        "empty": 473
+      },
+      "roundtrip_ok_rate": 0.99998,
+      "words_per_target": {
+        "p10": 16,
+        "p50": 82,
+        "p90": 390,
+        "p99": 955,
+        "max": 1500
+      },
+      "tokens_per_target": {
+        "p10": 35,
+        "p50": 131,
+        "p90": 586,
+        "p99": 1421,
+        "max": 2602
+      },
+      "target_tokens_total": 54142521,
+      "acclaimed_target_tokens_total": 15253786
+    },
+    "val": {
+      "films": 191,
+      "acclaimed_films": 40,
+      "oscar_craft_films": 21,
+      "films_removed": {
+        "under_min_scenes": 7,
+        "cut_or_non_english_text": 2
+      },
+      "conversion": {
+        "xml_scenes": 25652,
+        "master_headings": 25754,
+        "secondary_merged": 396,
+        "empty_headings": 67,
+        "headings_tagged_as_character": 686,
+        "ext_attached": 2052,
+        "ext_dropped": 2889,
+        "cue_repeated_after_action": 381,
+        "cue_without_dialogue": 237,
+        "long_cue_to_action": 132,
+        "dialogue_without_any_cue": 171,
+        "films_any_heading": 1
+      },
+      "scenes": 25900,
+      "targets": 25622,
+      "acclaimed_targets": 5809,
+      "dropped": {
+        "no_heading": 146,
+        "too_long": 96,
+        "empty": 36
+      },
+      "roundtrip_ok_rate": 1.0,
+      "words_per_target": {
+        "p10": 17,
+        "p50": 84,
+        "p90": 392,
+        "p99": 938,
+        "max": 1486
+      },
+      "tokens_per_target": {
+        "p10": 35,
+        "p50": 135,
+        "p90": 595,
+        "p99": 1402,
+        "max": 3283
+      },
+      "target_tokens_total": 6252114,
+      "acclaimed_target_tokens_total": 1431667
+    },
+    "test": {
+      "films": 190,
+      "acclaimed_films": 73,
+      "oscar_craft_films": 46,
+      "films_removed": {
+        "under_min_scenes": 6,
+        "cut_or_non_english_text": 3,
+        "duplicate_imdb_id": 1
+      },
+      "conversion": {
+        "xml_scenes": 29355,
+        "master_headings": 29245,
+        "secondary_merged": 381,
+        "empty_headings": 5,
+        "headings_tagged_as_character": 369,
+        "ext_attached": 3847,
+        "ext_dropped": 5053,
+        "cue_repeated_after_action": 106,
+        "cue_without_dialogue": 211,
+        "long_cue_to_action": 106,
+        "dialogue_without_any_cue": 61,
+        "films_any_heading": 1
+      },
+      "scenes": 29373,
+      "targets": 29140,
+      "acclaimed_targets": 11196,
+      "dropped": {
+        "no_heading": 128,
+        "too_long": 56,
+        "empty": 49
+      },
+      "roundtrip_ok_rate": 1.0,
+      "words_per_target": {
+        "p10": 15,
+        "p50": 74,
+        "p90": 358,
+        "p99": 881,
+        "max": 1478
+      },
+      "tokens_per_target": {
+        "p10": 33,
+        "p50": 118,
+        "p90": 535,
+        "p99": 1306,
+        "max": 2404
+      },
+      "target_tokens_total": 6342195,
+      "acclaimed_target_tokens_total": 2487549
+    }
+  }
+}

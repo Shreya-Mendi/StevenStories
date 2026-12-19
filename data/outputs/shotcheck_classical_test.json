@@ -1,0 +1,126 @@
+{
+  "stage": "shotcheck",
+  "model": "classical",
+  "split": "test",
+  "n": {
+    "frames": 514,
+    "films": 118
+  },
+  "metrics": {
+    "scale5": {
+      "n": 514,
+      "accuracy": 0.5,
+      "macro_f1": 0.5066,
+      "per_class_f1": {
+        "ECS": 0.5164,
+        "CS": 0.4388,
+        "MS": 0.4381,
+        "FS": 0.4923,
+        "LS": 0.6474
+      },
+      "confusion": [
+        [
+          55,
+          36,
+          6,
+          8,
+          6
+        ],
+        [
+          19,
+          52,
+          25,
+          13,
+          7
+        ],
+        [
+          15,
+          18,
+          46,
+          20,
+          9
+        ],
+        [
+          7,
+          11,
+          18,
+          48,
+          10
+        ],
+        [
+          6,
+          4,
+          7,
+          12,
+          56
+        ]
+      ],
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS"
+      ],
+      "n_unparsed": 0
+    },
+    "scale3": {
+      "n": 514,
+      "accuracy": 0.6498,
+      "macro_f1": 0.6143,
+      "per_class_f1": {
+        "close": 0.72,
+        "medium": 0.4381,
+        "wide": 0.6848
+      },
+      "confusion": [
+        [
+          162,
+          31,
+          34
+        ],
+        [
+          33,
+          46,
+          29
+        ],
+        [
+          28,
+          25,
+          126
+        ]
+      ],
+      "labels": [
+        "close",
+        "medium",
+        "wide"
+      ],
+      "n_unparsed": 0
+    }
+  },
+  "config": {
+    "C": 0.001
+  },
+  "seed": 0,
+  "seconds": null,
+  "git_commit": null,
+  "code_sha256": "64956d64802fd6f64402a3dd3145e6c94cd955d0cdcab2340a022f487638ddc6",
+  "code_files": [
+    "scripts/shotcheck/evaluate.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-10T01:02:47-0500",
+  "params": {
+    "total": 12241
+  },
+  "ms_per_image": 42.793,
+  "timing_device": "cpu, one image at a time incl. loading",
+  "checkpoint_sha256": null,
+  "model_id": null
+}

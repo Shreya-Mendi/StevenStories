@@ -1,0 +1,145 @@
+{
+  "image_sizes_sampled": {
+    "trailershotscale 1920x1080": 473,
+    "trailershotscale 1280x720": 366,
+    "shotbench 1920x800": 52,
+    "shotbench 1920x804": 35,
+    "shotbench 1920x1080": 24,
+    "shotbench 1920x802": 20,
+    "shotbench 1920x1038": 20,
+    "trailershotscale 1920x816": 16,
+    "trailershotscale 1920x1038": 14,
+    "shotbench 1920x960": 14,
+    "shotbench 1800x1080": 9,
+    "shotbench 1920x1036": 9
+  },
+  "bars_trimmed_share_trailershotscale": 0.3407,
+  "bars_trimmed_share_shotbench": 0.0147,
+  "shotbench_near_duplicates_in_trailer": {
+    "threshold_bits": 6,
+    "count": 31,
+    "items": [
+      {
+        "shotbench": "shotbench/extracted/image/9D47PKL4.jpg",
+        "trailer": "trailershotscale/images/tt2241116_shot_0048_0.jpg",
+        "split": "train",
+        "bits": 6
+      },
+      {
+        "shotbench": "shotbench/extracted/image/HKMRJB4R.jpg",
+        "trailer": "trailershotscale/images/tt2083383_shot_0062_0.jpg",
+        "split": "train",
+        "bits": 6
+      },
+      {
+        "shotbench": "shotbench/extracted/image/8DIJSAT6.jpg",
+        "trailer": "trailershotscale/images/tt2062966_shot_0017_1.jpg",
+        "split": "train",
+        "bits": 6
+      },
+      {
+        "shotbench": "shotbench/extracted/image/022J0ZH6.jpg",
+        "trailer": "trailershotscale/images/tt2274752_shot_0015_3.jpg",
+        "split": "val/test",
+        "bits": 6
+      },
+      {
+        "shotbench": "shotbench/extracted/image/H15R0V4G.jpg",
+        "trailer": "trailershotscale/images/tt2069955_shot_0003_1.jpg",
+        "split": "train",
+        "bits": 6
+      },
+      {
+        "shotbench": "shotbench/extracted/image/2MABN3KU.jpg",
+        "trailer": "trailershotscale/images/tt2224383_shot_0004_3.jpg",
+        "split": "train",
+        "bits": 5
+      },
+      {
+        "shotbench": "shotbench/extracted/image/ITLU8RV6.jpg",
+        "trailer": "trailershotscale/images/tt2025667_shot_0011_2.jpg",
+        "split": "train",
+        "bits": 1
+      },
+      {
+        "shotbench": "shotbench/extracted/image/40M7V4PI.jpg",
+        "trailer": "trailershotscale/images/tt2084989_shot_0008_4.jpg",
+        "split": "train",
+        "bits": 4
+      },
+      {
+        "shotbench": "shotbench/extracted/image/E8BZZGDX.jpg",
+        "trailer": "trailershotscale/images/tt2241116_shot_0013_4.jpg",
+        "split": "train",
+        "bits": 4
+      },
+      {
+        "shotbench": "shotbench/extracted/image/411JYPU9.jpg",
+        "trailer": "trailershotscale/images/tt2005374_shot_0011_0.jpg",
+        "split": "train",
+        "bits": 3
+      },
+      {
+        "shotbench": "shotbench/extracted/image/Z1B6ALL2.JPG",
+        "trailer": "trailershotscale/images/tt2062966_shot_0017_2.jpg",
+        "split": "train",
+        "bits": 6
+      },
+      {
+        "shotbench": "shotbench/extracted/image/GVXCXE4D.jpg",
+        "trailer": "trailershotscale/images/tt2050633_shot_0022_2.jpg",
+        "split": "train",
+        "bits": 5
+      },
+      {
+        "shotbench": "shotbench/extracted/image/8F4J1R6H.jpg",
+        "trailer": "trailershotscale/images/tt2181282_shot_0009_3.jpg",
+        "split": "train",
+        "bits": 5
+      },
+      {
+        "shotbench": "shotbench/extracted/image/OYHTR637.jpg",
+        "trailer": "trailershotscale/images/tt2066986_shot_0052_1.jpg",
+        "split": "train",
+        "bits": 1
+      },
+      {
+        "shotbench": "shotbench/extracted/image/6SGVZJEJ.jpg",
+        "trailer": "trailershotscale/images/tt2147597_shot_0015_5.jpg",
+        "split": "train",
+        "bits": 5
+      },
+      {
+        "shotbench": "shotbench/extracted/image/20E8JV3B.jpg",
+        "trailer": "trailershotscale/images/tt2245151_shot_0025_3.jpg",
+        "split": "val/test",
+        "bits": 5
+      },
+      {
+        "shotbench": "shotbench/extracted/image/BFEY47YV.jpg",
+        "trailer": "trailershotscale/images/tt2274752_shot_0015_3.jpg",
+        "split": "val/test",
+        "bits": 1
+      },
+      {
+        "shotbench": "shotbench/extracted/image/J2156T8X.jpg",
+        "trailer": "trailershotscale/images/tt2106411_shot_0001_4.jpg",
+        "split": "train",
+        "bits": 6
+      },
+      {
+        "shotbench": "shotbench/extracted/image/2W3GFZ1Y.jpg",
+        "trailer": "trailershotscale/images/tt2081194_shot_0030_2.jpg",
+        "split": "train",
+        "bits": 6
+      },
+      {
+        "shotbench": "shotbench/extracted/image/LC10QMB6.jpg",
+        "trailer": "trailershotscale/images/tt2167056_shot_0026_2.jpg",
+        "split": "train",
+        "bits": 6
+      }
+    ]
+  },
+  "contact_sheet": "data/outputs/figures/shotcheck_samples.jpg"
+}

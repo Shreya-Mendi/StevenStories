@@ -1,0 +1,123 @@
+{
+  "stage": "shotcheck",
+  "model": "vlm_qwen3vl",
+  "split": "shotbench",
+  "n": {
+    "frames": 477,
+    "films": 477
+  },
+  "metrics": {
+    "scale5": {
+      "n": 477,
+      "accuracy": 0.5597,
+      "macro_f1": 0.4259,
+      "per_class_f1": {
+        "ECS": 0.4719,
+        "CS": 0.6598,
+        "MS": 0.1351,
+        "FS": 0.0278,
+        "LS": 0.8346
+      },
+      "confusion": [
+        [
+          21,
+          42,
+          0,
+          0,
+          2
+        ],
+        [
+          3,
+          129,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          58,
+          10,
+          0,
+          1
+        ],
+        [
+          0,
+          22,
+          40,
+          1,
+          5
+        ],
+        [
+          0,
+          5,
+          26,
+          3,
+          106
+        ]
+      ],
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS"
+      ],
+      "n_unparsed": 0
+    },
+    "scale3": {
+      "n": 477,
+      "accuracy": 0.6709,
+      "macro_f1": 0.5511,
+      "per_class_f1": {
+        "close": 0.8125,
+        "medium": 0.1351,
+        "wide": 0.7055
+      },
+      "confusion": [
+        [
+          195,
+          3,
+          2
+        ],
+        [
+          58,
+          10,
+          1
+        ],
+        [
+          27,
+          66,
+          115
+        ]
+      ],
+      "labels": [
+        "close",
+        "medium",
+        "wide"
+      ],
+      "n_unparsed": 0
+    }
+  },
+  "config": {},
+  "seed": null,
+  "seconds": null,
+  "git_commit": null,
+  "code_sha256": "ee769071c12127a031bb39ea1f99f54963449f82b5e39dd6536d81b9eb5fd53e",
+  "code_files": [
+    "scripts/shotcheck/evaluate.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/vlm_reference.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-10T01:02:53-0500",
+  "params": {
+    "total": 8767123696
+  },
+  "ms_per_image": 204.326,
+  "timing_device": "cuda:0",
+  "checkpoint_sha256": null,
+  "model_id": "Qwen/Qwen3-VL-8B-Instruct"
+}

@@ -1,0 +1,126 @@
+{
+  "stage": "shotcheck",
+  "model": "classical",
+  "split": "shotbench",
+  "n": {
+    "frames": 477,
+    "films": 477
+  },
+  "metrics": {
+    "scale5": {
+      "n": 477,
+      "accuracy": 0.3208,
+      "macro_f1": 0.3118,
+      "per_class_f1": {
+        "ECS": 0.3046,
+        "CS": 0.3966,
+        "MS": 0.2408,
+        "FS": 0.1882,
+        "LS": 0.4286
+      },
+      "confusion": [
+        [
+          23,
+          19,
+          9,
+          9,
+          5
+        ],
+        [
+          28,
+          46,
+          36,
+          16,
+          9
+        ],
+        [
+          14,
+          15,
+          23,
+          14,
+          3
+        ],
+        [
+          7,
+          7,
+          30,
+          16,
+          8
+        ],
+        [
+          14,
+          10,
+          24,
+          47,
+          45
+        ]
+      ],
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS"
+      ],
+      "n_unparsed": 0
+    },
+    "scale3": {
+      "n": 477,
+      "accuracy": 0.5346,
+      "macro_f1": 0.4857,
+      "per_class_f1": {
+        "close": 0.6057,
+        "medium": 0.2408,
+        "wide": 0.6105
+      },
+      "confusion": [
+        [
+          116,
+          45,
+          39
+        ],
+        [
+          29,
+          23,
+          17
+        ],
+        [
+          38,
+          54,
+          116
+        ]
+      ],
+      "labels": [
+        "close",
+        "medium",
+        "wide"
+      ],
+      "n_unparsed": 0
+    }
+  },
+  "config": {
+    "C": 0.001
+  },
+  "seed": 0,
+  "seconds": null,
+  "git_commit": null,
+  "code_sha256": "64956d64802fd6f64402a3dd3145e6c94cd955d0cdcab2340a022f487638ddc6",
+  "code_files": [
+    "scripts/shotcheck/evaluate.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-10T01:02:53-0500",
+  "params": {
+    "total": 12241
+  },
+  "ms_per_image": 54.445,
+  "timing_device": "cpu, one image at a time incl. loading",
+  "checkpoint_sha256": null,
+  "model_id": null
+}

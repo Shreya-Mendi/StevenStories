@@ -1,0 +1,191 @@
+{
+  "stage": "shotcheck",
+  "model": "resnet50_partial",
+  "split": "val",
+  "n": {
+    "train_frames": 13596,
+    "val_frames": 498
+  },
+  "metrics": {
+    "best_val_macro_f1": 0.8175,
+    "val": {
+      "scale5": {
+        "n": 498,
+        "accuracy": 0.8133,
+        "macro_f1": 0.8175,
+        "per_class_f1": {
+          "ECS": 0.8245,
+          "CS": 0.7333,
+          "MS": 0.7831,
+          "FS": 0.8458,
+          "LS": 0.9007
+        },
+        "confusion": [
+          [
+            101,
+            16,
+            3,
+            0,
+            1
+          ],
+          [
+            19,
+            77,
+            8,
+            2,
+            0
+          ],
+          [
+            3,
+            10,
+            74,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            85,
+            6
+          ],
+          [
+            1,
+            1,
+            0,
+            6,
+            68
+          ]
+        ],
+        "labels": [
+          "ECS",
+          "CS",
+          "MS",
+          "FS",
+          "LS"
+        ],
+        "n_unparsed": 0
+      },
+      "scale3": {
+        "n": 498,
+        "accuracy": 0.9076,
+        "macro_f1": 0.8856,
+        "per_class_f1": {
+          "close": 0.9363,
+          "medium": 0.7831,
+          "wide": 0.9375
+        },
+        "confusion": [
+          [
+            213,
+            11,
+            3
+          ],
+          [
+            13,
+            74,
+            9
+          ],
+          [
+            2,
+            8,
+            165
+          ]
+        ],
+        "labels": [
+          "close",
+          "medium",
+          "wide"
+        ],
+        "n_unparsed": 0
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "lr": 0.0001,
+        "train_loss": 0.4328,
+        "val_macro_f1": 0.8092,
+        "val_accuracy": 0.8052,
+        "seconds": 210.1
+      },
+      {
+        "epoch": 2,
+        "lr": 9.890738003669029e-05,
+        "train_loss": 0.095,
+        "val_macro_f1": 0.8049,
+        "val_accuracy": 0.8012,
+        "seconds": 207.8
+      },
+      {
+        "epoch": 3,
+        "lr": 9.567727288213005e-05,
+        "train_loss": 0.0398,
+        "val_macro_f1": 0.8175,
+        "val_accuracy": 0.8133,
+        "seconds": 209.0
+      },
+      {
+        "epoch": 4,
+        "lr": 9.045084971874738e-05,
+        "train_loss": 0.0214,
+        "val_macro_f1": 0.7954,
+        "val_accuracy": 0.7912,
+        "seconds": 211.6
+      },
+      {
+        "epoch": 5,
+        "lr": 8.345653031794292e-05,
+        "train_loss": 0.0152,
+        "val_macro_f1": 0.7937,
+        "val_accuracy": 0.7912,
+        "seconds": 213.8
+      },
+      {
+        "epoch": 6,
+        "lr": 7.500000000000001e-05,
+        "train_loss": 0.0138,
+        "val_macro_f1": 0.7868,
+        "val_accuracy": 0.7831,
+        "seconds": 210.2
+      }
+    ]
+  },
+  "config": {
+    "freeze": "partial",
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "epochs": 15,
+    "patience": 3,
+    "batch_size": 64,
+    "image_size": [
+      224,
+      384
+    ],
+    "num_workers": 8,
+    "pretrained": true,
+    "seed": 0,
+    "max_train": null
+  },
+  "seed": 0,
+  "seconds": 1276.03,
+  "git_commit": null,
+  "code_sha256": "52866111976e4c4147052c882fe2a6c6a1d7178a1579303ada6bbeca781be197",
+  "code_files": [
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_deep_learning.py"
+  ],
+  "python": "3.13.18",
+  "created": "2026-12-10T05:26:32+0000",
+  "checkpoint_sha256": "f661b13914eda00e21ac777da21ba01f32f2ae93103c698b95c1612f30e0ff6e",
+  "params": {
+    "total": 23518277,
+    "trainable": 14974981
+  },
+  "ms_per_image_forward": 6.649,
+  "device": "NVIDIA A100-SXM4-40GB",
+  "checkpoint": "models/shotcheck_resnet50_partial.pt"
+}

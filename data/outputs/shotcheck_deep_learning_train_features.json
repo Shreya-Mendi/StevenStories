@@ -1,0 +1,199 @@
+{
+  "stage": "shotcheck",
+  "model": "resnet50_features",
+  "split": "val",
+  "n": {
+    "train_frames": 13596,
+    "val_frames": 498
+  },
+  "metrics": {
+    "best_val_macro_f1": 0.7849,
+    "val": {
+      "scale5": {
+        "n": 498,
+        "accuracy": 0.7811,
+        "macro_f1": 0.7849,
+        "per_class_f1": {
+          "ECS": 0.8031,
+          "CS": 0.6667,
+          "MS": 0.733,
+          "FS": 0.8342,
+          "LS": 0.8875
+        },
+        "confusion": [
+          [
+            102,
+            14,
+            2,
+            1,
+            2
+          ],
+          [
+            24,
+            68,
+            13,
+            1,
+            0
+          ],
+          [
+            3,
+            16,
+            70,
+            6,
+            1
+          ],
+          [
+            2,
+            0,
+            9,
+            78,
+            10
+          ],
+          [
+            2,
+            0,
+            1,
+            2,
+            71
+          ]
+        ],
+        "labels": [
+          "ECS",
+          "CS",
+          "MS",
+          "FS",
+          "LS"
+        ],
+        "n_unparsed": 0
+      },
+      "scale3": {
+        "n": 498,
+        "accuracy": 0.8815,
+        "macro_f1": 0.8564,
+        "per_class_f1": {
+          "close": 0.9083,
+          "medium": 0.733,
+          "wide": 0.928
+        },
+        "confusion": [
+          [
+            208,
+            15,
+            4
+          ],
+          [
+            19,
+            70,
+            7
+          ],
+          [
+            4,
+            10,
+            161
+          ]
+        ],
+        "labels": [
+          "close",
+          "medium",
+          "wide"
+        ],
+        "n_unparsed": 0
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "lr": 0.001,
+        "train_loss": 0.6249,
+        "val_macro_f1": 0.7843,
+        "val_accuracy": 0.7811,
+        "seconds": 207.1
+      },
+      {
+        "epoch": 2,
+        "lr": 0.0009890738003669028,
+        "train_loss": 0.3901,
+        "val_macro_f1": 0.7814,
+        "val_accuracy": 0.7771,
+        "seconds": 211.4
+      },
+      {
+        "epoch": 3,
+        "lr": 0.0009567727288213003,
+        "train_loss": 0.3326,
+        "val_macro_f1": 0.7701,
+        "val_accuracy": 0.7671,
+        "seconds": 210.0
+      },
+      {
+        "epoch": 4,
+        "lr": 0.0009045084971874737,
+        "train_loss": 0.2904,
+        "val_macro_f1": 0.7849,
+        "val_accuracy": 0.7811,
+        "seconds": 211.7
+      },
+      {
+        "epoch": 5,
+        "lr": 0.0008345653031794292,
+        "train_loss": 0.264,
+        "val_macro_f1": 0.773,
+        "val_accuracy": 0.7711,
+        "seconds": 210.0
+      },
+      {
+        "epoch": 6,
+        "lr": 0.00075,
+        "train_loss": 0.251,
+        "val_macro_f1": 0.7758,
+        "val_accuracy": 0.7731,
+        "seconds": 208.0
+      },
+      {
+        "epoch": 7,
+        "lr": 0.0006545084971874737,
+        "train_loss": 0.2287,
+        "val_macro_f1": 0.784,
+        "val_accuracy": 0.7791,
+        "seconds": 210.1
+      }
+    ]
+  },
+  "config": {
+    "freeze": "features",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 15,
+    "patience": 3,
+    "batch_size": 64,
+    "image_size": [
+      224,
+      384
+    ],
+    "num_workers": 8,
+    "pretrained": true,
+    "seed": 0,
+    "max_train": null
+  },
+  "seed": 0,
+  "seconds": 1481.78,
+  "git_commit": null,
+  "code_sha256": "52866111976e4c4147052c882fe2a6c6a1d7178a1579303ada6bbeca781be197",
+  "code_files": [
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_deep_learning.py"
+  ],
+  "python": "3.13.18",
+  "created": "2026-12-10T05:05:12+0000",
+  "checkpoint_sha256": "21ae4091a198493539db79071383cc566f1b7c8452b99ff6139261d1f1da5d50",
+  "params": {
+    "total": 23518277,
+    "trainable": 10245
+  },
+  "ms_per_image_forward": 6.512,
+  "device": "NVIDIA A100-SXM4-40GB",
+  "checkpoint": "models/shotcheck_resnet50_features.pt"
+}

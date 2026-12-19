@@ -1,0 +1,9 @@
+============================================================
+[breakdown] train_classical
+============================================================
+boundary: alpha=1e-05 thr=0.85 val F1@1=0.8239 (48s)
+int_ext: val macro-F1=0.5839 (127s)
+tod: val macro-F1=0.6466 (127s)
+shot: val macro-F1=0.4869 (127s)
+done in 146s
+exit 0

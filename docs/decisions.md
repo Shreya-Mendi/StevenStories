@@ -1,0 +1,596 @@
+# Decisions
+
+Newest at the bottom. Each entry: date, decision, who made it, why, and the run or file behind it
+once there is one.
+
+## 2026-10-15
+
+- **Four weeks, not two.** Shreya. Four modeled stages with three models each is ~12 models solo.
+  Uses the two spare weeks on the board.
+- **Colab A100 for training.** Shreya. Same setup as her AIPI 540 projects.
+- **Built as an AIPI 540 project, student persona.** Shreya. Naive, classical and deep learning per
+  modeled stage, one focused experiment, five mispredictions per stage, paper, real app.
+- **Interview and write get no model tiers.** Claude proposed, Shreya did not object. No labeled
+  data for either. Revisit if she wants them tiered.
+- **Repo layout follows PAEwall and HIT-UAV** (`setup.py` with per-step flags, `scripts/`, `main.py`
+  app), replacing `cli.py` from SETUP-KIT.md. One `scripts/<stage>/` folder per modeled stage.
+- **Shot vocabulary follows MovieShots labels** so the CV model can grade the generator. Pending a
+  dataset access check.
+- **Demo is a real web app, not GitHub Pages contact sheets.** The rubric says a basic app will not
+  do.
+- **`context/` is git-ignored.** It holds copies of Shreya's personal working rules and memory notes,
+  which must not land in a public repo.
+
+- **Stills DL tier adds a cinematic shot LoRA trained on real film frames.** Shreya. Before this,
+  only breakdown and shotcheck touched real film data; the generator learned nothing from film.
+  Source is public-domain color films only (Wikipedia PD list + archive.org PD license fields),
+  because CineScale's research agreement forbids derivative works. Colorized re-uploads excluded.
+
+- **Superseded the same day: newer open models instead of the public-domain film LoRA.** Shreya:
+  "use newer data", "the newer models are pretty good at these", open-weight only. 2025-26 open
+  image and video models already render modern cinematography and anime; training on 1937-1964 film
+  would pull them backwards. `docs/films.md` kept as a fallback.
+- **Base models picked by bake-off, per style.** Three open models on the same frozen 50-shot eval
+  set; best scorer wins. Her "3 models compared, verified, chose" rule applied to model choice.
+- **Two render styles: live-action and anime.** Shreya. Animagine XL 4.0 joins the image bake-off as
+  the anime specialist; each style can pick a different winner.
+- **Prompts written in cinematographer language; writing gets mystery craft.** Shreya. New Track A
+  parts: shot planner, prompt compiler, and a write-stage bake-off of three open LLMs.
+- **Three tracks (NLP, CV, generative) developed in parallel, integrated in week 4.** Shreya.
+
+- **Bake-off lineup, from official model cards.** Images: FLUX.2 [klein] 9B (non-commercial,
+  ~29 GB VRAM), Qwen-Image-2.1 (Shreya picked it over Qwen-Image + Edit-2511: newer, up to 10
+  reference images, research license fits), Z-Image Turbo (Apache), Animagine XL 4.0 anime control.
+  Video: Wan2.2-TI2V-5B (Apache), HunyuanVideo-1.5 I2V 480p (excludes EU/UK/South Korea), LTX-2 19B
+  with official dolly/jib camera LoRAs (only dedicated camera control in the set; no pan or tilt).
+  Wan2.2-I2V-A14B dropped: card needs 80 GB even with offload. A100 has no FP8 compute, so FP8 files
+  only save memory. Downloads exceed 150 GB in total, so Colab runs one model per session.
+- **Breakdown dataset rules (from the data look).** Remove the 3 train films whose IMDb id is also in
+  test. Drop films with under 20 parsed scenes from every split. Detokenize action text. No
+  `stage_direction` text reaches model input (every one is a heading, intercut, shot heading or
+  transition). Camera words stripped from input; close/medium/wide shot labels kept as weak labels.
+- **Dataset built; two parser problems found by the leak audit and fixed.** (1) MovieSum tags some
+  scene headings as `<character>`; these now start a new scene (recovered 4,211 train / 686 val /
+  413 test boundaries). (2) Our own cleaning trimmed sentence-final periods; fixed, test corrected.
+  Result: train 1,719 films / 234,820 scenes, val 193 / 26,598, test 196 / 30,331
+  (`data/outputs/breakdown_dataset_stats.json`). Known residual noise: heading-like text inside
+  0.16% of train units, 0.017% at boundaries (`data/outputs/breakdown_leak_audit.json`). Test has
+  only 112 medium and 85 wide shot labels, so shot macro-F1 will be noisy.
+
+- **Breakdown baselines, test split (196 films, 262,827 units, 30,328 scenes).** Files:
+  `data/outputs/breakdown_comparison_test.json` and `breakdown_{model}_test.json`.
+
+  | Model | Boundary F1 exact | Boundary F1 within 1 | INT/EXT macro-F1 | DAY/NIGHT macro-F1 | Shot macro-F1 |
+  |---|---|---|---|---|---|
+  | naive (cue words) | 0.0195 | 0.0215 | 0.2537 | 0.3673 | 0.2989 |
+  | naive_structure (action after dialogue) | 0.1744 | 0.3689 | 0.2537 | 0.3673 | 0.2989 |
+  | classical (TF-IDF + LogReg + cohesion) | 0.8185 | 0.8233 | 0.5823 | 0.6586 | 0.4969 |
+  | classical_text_only (ablation) | 0.7205 | 0.7347 | same | same | same |
+
+  The first classical run scored 0.818 and looked too good, so it was audited: lowercase transitions
+  ("Cut to:", "OMITTED", "dissolve") leaked boundary cues. They touched ~1.4% of boundaries, so the fix
+  barely moved the number (0.8182 to 0.8185); the score is mostly real signal on screenplays. The
+  text-only ablation shows screenplay format (line type, line length) is worth ~0.09 F1. Weak spots:
+  INT/EXT class F1 0.108 (1.7% of scenes), medium shot F1 0.229 (n=112). Open question: whether this
+  transfers to story prose, which has no screenplay format. Needs the prose test.
+
+- **Stills eval set frozen: `data/examples/eval_shots.json`** (Claude-drafted fixture, for Shreya to
+  review). Original mystery "The Stopped Clocks of Saltmere", 10 scenes x 5 shots, a recurring cast
+  of 4 with fixed visual descriptions, 10 shots per scale (ECS/CS/MS/FS/LS), all 11 camera moves
+  (static 15, others 3 to 6), all four INT/EXT x DAY/NIGHT pairs. `video_subset` = 20 shots, 4 per
+  scale, every move. Choices made while building it: the naive prompt opens with "A photo of:" or
+  "An anime image of:" so styles differ; CLIPScore is scored against the beat for every tier;
+  character consistency uses CS/MS/FS shots only and reports an unrelated-pairs floor (whole-frame
+  CLIP also rewards a shared setting); each shot's seed depends only on its id.
+
+- **Shotcheck built against synthetic data; assumptions to check when CineScale arrives.**
+  - Frame path pattern `{film}/{seconds:06d}.jpg` is a guess; `time` assumed to be seconds; CSV
+    delimiter sniffed. Up to 1% missing frames tolerated, more fails with a listing of what exists.
+  - MLS mapped to FS (Full Shot). CineScale does not define MLS; film usage is "knees up", between
+    MovieShots MS and FS. Check on real frames. Note CineScale's own "FS" (code 0) means Foreground
+    Shot and is dropped.
+  - Black bars trimmed only when present on both opposite sides at similar size.
+  - Shotcheck macro-F1 averages over classes present in gold or predictions (breakdown uses a fixed
+    label list; same result whenever every class appears in test).
+  - No scale-changing augmentation (no crops or zoom): cropping changes the shot-scale label.
+  - VLM reference row: `Qwen/Qwen3-VL-8B-Instruct` (Apache 2.0, card checked 2026-10-15), needs
+    transformers >= 4.57; its batched call has not run yet. The final evaluate runs on the Mac, since
+    a scikit-learn version mismatch can break loading the classical model on Colab.
+
+- **Animate built; camera-move grader passes its instrument check.** Graded classes are static,
+  in, out, left, right, up, down: 2D optical flow cannot tell a pan from a lateral dolly (no
+  parallax model), so those merge. Thresholds (translate 0.0252 of frame, zoom 0.0266) tuned on 84
+  synthetic Ken Burns clips, 100% on 84 held-out clips of a different size and length
+  (`data/outputs/animate_grader_check.json`). Caveat: Ken Burns scores near 100% by construction;
+  subject motion in model clips is the real test. The classical tier (flow interpolation) failed at
+  first (1/11: Farneback returns ~0 flow on a 125 px keyframe gap); fixed by global SIFT + RANSAC
+  alignment before Farneback refinement (11/11). Clips: 73 frames (~3 s) at 832x480. Wan's diffusers
+  image-to-video class, LTX-2 LoRA loading through diffusers and LTX-2 fitting in 40 GB are
+  inferred, not verified; the first Colab run checks them.
+- **Incident: an agent downloaded `openai/clip-vit-base-patch32` (1.21 GB) into the Mac's Hugging
+  Face cache during a test.** Cause: torch was installed mid-build after the agents were told it was
+  absent, so an importorskip test ran for real. The test is now opt-in (`ALMIGHTY_MODEL_TESTS=1`).
+- **Full suite 2026-10-15: 84 passed, 3 skipped** (two need diffusers, which is Colab only; one
+  downloads model weights and is opt-in).
+
+## 2026-10-16
+
+- **CineScale dropped for trailerShotScale + ShotBench.** Shreya: the CineScale form gave no data
+  (a Mailchimp list; the frames are sent on request). Replacements, both on Hugging Face, no form:
+  - Train / val / test: `emanuelebezzecchi/trailerShotScale`. 20,266 frames, 3,378 shots, 785 films'
+    trailers, exactly the MovieShots classes. **No license or source on its card.** Its codes match
+    MovieShots (Rao et al., ECCV 2020), so it is treated as research-use and MovieShots is credited;
+    this goes in the ethics statement.
+  - Cross-dataset test: `Vchitect/ShotBench` (Apache 2.0), shot-size questions only: 485 frames from
+    200+ films, mostly Oscar-nominated for cinematography, 7 classes mapped to 5 (Medium Close Up to
+    CS, Medium Wide to FS: an assumption). 8 answers spanning two of our classes dropped as
+    ambiguous, 477 kept.
+- **ShotVL-7B added as a reference row and the default grader for Track C** (Shreya's idea).
+  `Vchitect/ShotVL-7B`, Apache 2.0, Qwen2.5-VL-7B fine-tuned on ShotQA; card reports shot-size 81.2 on
+  ShotBench vs 69.1 for its base. Both VLMs get the same ShotBench-style 7-option question.
+  Instrument check before trusting it: replicate the 81.2 on ShotBench's original 4-option questions.
+- **Data look findings and rules** (`data/outputs/shotcheck_data_report.json`,
+  `shotcheck_black_frames.json`, `figures/shotcheck_samples.jpg`):
+  - 6 near-identical frames per shot, so splits are by film (IMDb id), train keeps all 6 frames, val
+    and test keep one middle frame per shot (n counts independent shots).
+  - 34% of trailer frames have letterbox bars baked into 16:9 vs 1.5% of ShotBench frames; bars are
+    trimmed before every model so "has bars" cannot stand in for "wider shot".
+  - 3.6% of train frames are near-black fades that still carry a label; dropped (99th-percentile gray
+    under 20). Val/test take the middle visible frame. ShotBench left as labeled.
+  - Near-duplicate check (dHash, <= 6 bits) flagged 31 ShotBench frames; the 8 closest were checked
+    by eye and none are the same picture (dark, flat frames fool the hash). No evidence of leakage,
+    not proof of none.
+
+- **Shotcheck baselines** (`data/outputs/shotcheck_{test,shotbench}_summary.json`). Classical C sweep
+  on val: first grid 0.01 / 0.1 / 1 (0.402 / 0.378 / 0.354; C=10 stopped after 10+ min), second grid
+  0.001 / 0.003 / 0.01 / 0.03 (0.424 / 0.415 / 0.402 / 0.388). Best C=0.001 sits at the grid edge
+  again: heavy regularization helps, so HOG features carry only a weak signal. Test, 5-class
+  macro-F1: naive 0.198, classical 0.507. ShotBench: naive 0.193, classical 0.312 (cross-dataset drop).
+  3-class: classical 0.614 test, 0.486 ShotBench.
+
+- **First A100 run audited; drivers rebuilt (Shreya approved fixes 1-8).** What happened: the tab
+  lost its runtime connection, the queued cells were lost, and a second Run all skipped the cells
+  still marked pending (ResNet gate and sweep, VLM grading, shotcheck evaluate); `files.download` was
+  blocked, so no result left the runtime before it disconnected. The breakdown stage did run end to
+  end there (test boundary F1 0.888 vs classical 0.823, read off the notebook) but its checkpoint and
+  predictions were not saved, so those numbers are not citable. Fix: `scripts/colab_run.py` runs each
+  stage as one cell, saves every step's outputs to Drive with a `.done` marker (resume after any
+  disconnect), writes `run_log.txt` and `last_error.txt` to Drive, deletes frames only when every step
+  that reads them is done. Proven end to end on a CPU first, including a resume on a fresh machine
+  (`tests/test_colab_drivers.py`). Also: `processor_kwargs` warning fixed in `vlm_reference.py`.
+
+- **Results store: private Hugging Face repo `ShreyaMendi/almighty-steven-runs`, not Drive.** Shreya:
+  no Drive space; zip and download each stage, push to HF; repo name and write token confirmed. Each
+  step pushes its outputs, `.done` marker and run log in one commit under `runs/a100/<stage>/`; the
+  setup cell checks the token owner and write access before any training. Repo stays private: the
+  weights were trained on CC BY-NC (MovieSum) and unlicensed (trailerShotScale) data.
+
+## 2026-12-09: writer stage
+
+- **Writer becomes a modeled stage: a shooting-script writer fine-tuned on acclaimed screenplays**
+  (Shreya's go on the plan in `docs/writer_plan.md`). Multi-genre, not mystery-only: the mystery
+  focus came from reading her Oct 15 line too narrowly. Seedance was dropped: no open weights for
+  1.0 / 2.0 / 2.5 as of early Dec 2026, so it can be neither run locally nor fine-tuned.
+- **"Acclaimed"** = an Oscar nomination or win for original screenplay, adapted screenplay or
+  cinematography (Wikidata), or IMDb >= 7.5 with >= 100k votes (`scripts/writer/acclaimed.py`):
+  train 500 / val 42 / test 77 films; Oscar-only 288 / 21 / 48 (`data/outputs/writer_acclaimed_counts.json`).
+- **Writer data rules** (data look over 619 acclaimed films, 84,995 raw scenes; code in
+  `scripts/writer/fountain.py`; counts below are from the full build over all splits,
+  `data/outputs/writer_dataset_stats.json`): a master scene starts at a heading with INT or EXT in it,
+  and shot or secondary headings stay inside the scene as a capitalised line (2,207 merged); 4,990
+  headings tagged as `<character>` open scenes; cue extensions split into parentheticals go back on
+  the cue (24,087 attached: V.O., O.S., O.C.; 32,550 CONT'D and MORE dropped as page-break debris);
+  camera directions and transitions are kept, unlike the breakdown input. Targets with no heading,
+  no text or over 1,500 words are dropped. Scene cards are built by rules, never by a language model.
+  The writer has its own detokenize wrapper: the shared one misses caps contractions and a lone space
+  before ! or ?, and fixing it there would change the already-built breakdown dataset. OCR junk before
+  headings and cue names is stripped (a leading `!` made Fountain read whole speeches as action).
+- **Heading fallback:** a film with fewer than 20 INT/EXT headings is re-read with any heading opening
+  a scene, except camera shots, transitions and bare "SCENE n" labels (JFK, Shrek, The Battle of
+  Algiers write no INT/EXT). 19 films recovered. About 20 acclaimed films stay lost: MovieSum's own XML
+  has 1 to 6 `<scene>` tags for the whole script (Misery, The Princess Bride, Tar).
+- **English only, and no cut text (Shreya: "we can focus on english language only").** Reading 5 random
+  training scenes found 2 with words cut at the page margin ("Ethan heads toward a servic"). Filter
+  (`scripts/writer/quality.py`): share of lowercase words that are not English words but are the start
+  of one. Clean scripts 0.3% to 0.9%, cut scripts 2.5% to 2.8% (Mission: Impossible - Fallout,
+  Parasite), non-English 14% to 24% (Anatomy of a Fall, Dangal). Films at or above 2% are dropped (35).
+  Checked: the only films under 2% with an unknown-word rate above 6% are English (slang, OCR noise).
+- **Final writer dataset:** train 1,669 films (446 acclaimed, 254 with an Oscar craft nomination),
+  225,736 target scenes (64,319 acclaimed); val 191 films (40 acclaimed), 25,622 scenes; test 190 films
+  (73 acclaimed), 29,140 scenes (11,196 acclaimed). Fountain round trip: 100% on val and test, 99.998%
+  on train. Token budget (Qwen3 tokenizer, `data/outputs/writer_data_report.json`): the acclaimed
+  subset is 84.4M tokens per epoch, and the 827-token story summary is about two thirds of every
+  example, so one full epoch is too long for a Colab session; the training plan has to subsample or
+  shorten the context.
+- **Video research (2026-12-09):** no open Wan 2.5+ or HunyuanVideo 2; LTX-2.5 22B (Jul 2026) adds
+  reference-sheet (IC-LoRA-Ingredients) and Blender-layout (IC-LoRA-Layout-To-Render) conditioning;
+  MiniMax-H3's license excludes the US. Proposed bake-off: LTX-2.5, Wan2.1-VACE-14B,
+  HunyuanVideo-1.5 I2V. Awaiting Shreya's go. The Colab runtime this session is an A100 **40GB**.
+
+## 2026-12-10: writer packing, genres, video lineup (Shreya: "go on all three, A for the writer")
+
+- **Packed writer examples** (`scripts/writer/pack.py`): one chat per pack, the story header (genre,
+  main characters, plot summary) once, then up to 4 consecutive card -> scene turns; loss on the scenes
+  only. Packs never cross a dropped scene and stop above 4,096 tokens. Acclaimed train: 16,612 packs
+  (15,455 with 4 scenes), 37.5M tokens per epoch instead of 84.4M, target share 41% instead of 18%
+  (`data/outputs/writer_pack_stats.json`; Qwen3 tokenizer, ~5 tokens per chat message assumed).
+- **Genres** (`scripts/writer/genres.py`, Wikidata P136): 2,195 of 2,200 films have a genre, 2,187 map
+  to one of 19 coarse genres (drama 1,267, comedy 806, action 611, thriller 564, crime 456, horror 379,
+  ...; western 35, sports 29, animation 11). Counts in `data/outputs/writer_genre_counts.json`.
+- **Video bake-off lineup:** LTX-2.5 22B, Wan2.1-VACE-14B, HunyuanVideo-1.5 I2V 480p (keyframe-only
+  control). `scripts/animate/models.py` still lists the October lineup; it changes in the video
+  bake-off build, which gets its own plan (diffusers support, fit on a 40 GB A100, download sizes).
+
+## 2026-12-10: writer training build (Shreya: "go on, push data to hf, keep all three, gate sets budget")
+
+- Base-model candidates stay at three: Qwen3.5-9B, Gemma 4 12B, Qwen3.6-27B (4-bit QLoRA for the 27B).
+  The gate's measured tokens per second sets how many packs each full run trains on.
+- Loss covers each scene plus the end-of-turn token right after it, so the model learns to stop;
+  scenes are found in the rendered chat by text search, so the same code serves Qwen and Gemma
+  templates (`scripts/writer/chat_data.py`). Checked on 200 seeded val packs with the Qwen3 template:
+  real token counts are 1.006x the pack.py estimate (target tokens 0.975x), none longer than 4,608.
+- Retrieval tier shows at most 900 words of example scenes (~1,500 tokens, inferred).
+- Writer data goes to the private repo under `data/writer/` with a sha256 manifest (8 files, 323.5 MB
+  incl. genres.csv); Colab refuses any file whose hash differs (`scripts/writer/manifest.py`).
+
+## 2026-12-10: shotcheck A100 results and the ShotVL answer fix
+
+- A100 run (A100-SXM4-40GB, 81 min) finished every shotcheck step. Test macro-F1 (5-class), n=514:
+  naive 0.198, HOG+SVM 0.507, ResNet-50 frozen 0.831 / partial 0.837 / **full 0.857**, Qwen3-VL-8B
+  0.500, ShotVL-7B 0.548. ShotBench frames, n=477: ResNet full 0.559, ShotVL 0.711. Full fine-tuning
+  was selected on val (0.845). The ResNet drops ~0.30 macro-F1 from our test to ShotBench: the
+  cross-dataset gap flagged earlier is real (`data/outputs/shotcheck_*_summary.json`).
+- Where that gap sits (prediction CSVs): the ResNet calls ShotBench's "Wide" FS (56 of 68), "Medium Wide"
+  MS (42 of 68) and "Extreme Wide" FS (44 of 70), while ECS / CS / MS keep F1 0.78 / 0.82 / 0.60 (ShotVL
+  0.77 / 0.73 / 0.58). A one-step shift at the wide end: our trailer labels draw the full/long boundary
+  wider than ShotBench (inferred). The mapping (`SHOTBENCH_TO_SCALE5`, fixed 2026-10-16) is NOT changed
+  after seeing these results; this goes into the error analysis instead. On 3 classes the ResNet
+  matches ShotVL on ShotBench (0.787 vs 0.784).
+- Results were copied in from the downloaded zip (checkpoint hashes match the training logs); the two
+  summaries were rebuilt on the Mac by `evaluate` so the naive and HOG+SVM rows sit next to the A100 rows.
+  The zip is archived in `dist/a100/` (git-ignored).
+- ShotVL replication: 68.2% vs 81.2% published (n=485). 66 answers unparsed: 42 empty, 24 explanations
+  that named no option (9 cut off by the 64-token limit). On the 419 readable answers ShotVL scores
+  79.0%, so the model and image handling work; the gap is answer reading.
+- Fix (Shreya's go): answer limit 64 -> 256 tokens; every run now reports answers that hit the limit and
+  saves the raw tokens of empty answers. **ShotBench's own prompt and answer extraction are not copied**
+  (Shreya): the replication's job is to show the model and image pipeline work, which the 79.0% on
+  readable answers already shows; our grading prompt is our own either way. The report states the gap
+  and its cause instead of closing it. Rerun replication, ShotVL grading and evaluate on the A100.
+
+## 2026-12-10: ResNet focused experiment and step versioning (Shreya: "yes build it into the next upload")
+
+- Why: full fine-tuning peaked at epoch 1 (val 0.845) and overfit; its cosine schedule spanned 15
+  epochs, so the LR was still 90% of peak when early stopping ended the run (2.71e-5 of 3e-5 at
+  epoch 4); one LR served both the random head and the pretrained backbone; and 13,596 train frames
+  are only 2,315 shots (2,195 with 6 near-identical frames).
+- Design (`scripts/shotcheck/optimize.py`, picked on val at every step): AdamW with discriminative LRs
+  (head 1e-3, backbone 1e-5 / 3e-5 / 1e-4), warmup + cosine over 5 epochs stepped per batch; the best
+  backbone LR with one random frame per shot (15 short epochs, ~2.5 full epochs of steps); SGD +
+  Nesterov momentum + one-cycle at backbone 3e-3 / 1e-2 (head 10x) on the better data setting, the
+  course's Adam comparison (two max LRs only, not a full SGD sweep); the winner again with seed 1.
+  ~1.5-2 h of A100 (inferred). New options default to the old behaviour, so existing checkpoints load.
+- The app keeps the current resnet50_full until Shreya decides; `shotcheck_dl_experiment.json` records
+  whether the winner beats it on val.
+- Colab steps that change are renamed instead of deleting their markers: VLM steps carry the answer
+  limit (`replication_t256`, `grade_vlm_*_t256`; Qwen3-VL is regraded too, so both VLM rows use the same
+  settings) and evaluate is `evaluate_r2`. The old markers stay in the store as history. CPU smoke of
+  both drivers passes with the 17 shotcheck steps (7.8 min).
+- 2026-12-10 ~06:50 UTC the Colab runtime disconnected during breakdown `full` (started 06:36). Gate
+  and the 4 sweeps are in the store; rerunning the breakdown cell resumes at `full`.
+
+## 2026-12-10: writer bake-off, generation, judge and Colab driver (Shreya: "continue building the scripts")
+
+Built `scripts/writer/{generate,bakeoff,judge,stage}.py`, `run_writer` in `scripts/colab_run.py` and
+`notebooks/writer_train.ipynb`. Assumptions decided inside the approved plan:
+- **Evaluation cards** (`generate.eval_cards`): scenes from acclaimed films that have a scene before them
+  (the training context always has one), at most 5 per film, stratified by the card's length bucket,
+  seed 0. Bake-off: 60 val cards. Test: 300 cards. Every tier writes for the same cards.
+- **Decoding:** temperature 0.7, top-p 0.9, seeded per batch (greedy loops on long creative text).
+  `MAX_NEW_TOKENS = 1536` covers the val p99 scene (1,424 tokens; p50 131, max 3,283); scenes that hit it
+  are counted. Prompts are left-padded and length-sorted. Checked on a tiny Qwen3.5 (hybrid linear
+  attention): left-padded prefill logits match single-prompt logits to 1e-7, greedy batched output
+  equals one-at-a-time output; `batch_check` repeats this on each real candidate.
+- **Format scoring** strips a leading empty think block and a markdown code fence from every tier the
+  same way; any other text before the heading stays a format error.
+- **Judge:** the A/B answer is read from the next-token logits (`logits_to_keep=1`, so a 262k-vocab
+  judge does not build ~5 GB of logits per batch), never parsed from text (the ShotVL lesson). Both
+  scenes are cut to 600 words so length alone cannot give the real one away. Loaded in 4-bit. If the
+  instrument check fails, the judge tiers are skipped and no fool rate is reported.
+- **One writer model per session:** the winner is loaded once with one LoRA adapter, and each step
+  resets it to the fresh adapter or loads a trained one. The gate, sweep and both arms start from the
+  same adapter, and the naive tier is the base model computed by the same code (B = 0). Saves a reload
+  per step (~10 loads, minutes each for the 4-bit 27B).
+- **Resuming:** arms push a checkpoint to the repo every 50 steps; a checkpoint whose config or step
+  count differs from the current run is refused; a finished arm deletes its checkpoint.
+- **Environment:** the writer gets its own notebook and install line (transformers >= 5.20 for
+  `qwen3_5` / `gemma4_unified`, peft 0.22.0, accelerate 1.16.0, bitsandbytes 0.50.2,
+  flash-linear-attention 0.6.1), so the shotcheck rerun keeps the environment its numbers came from.
+  transformers uses `fla` for Qwen3.5's gated delta rule when installed; `causal-conv1d` is skipped (source
+  only, compiles CUDA at install; its op is a small conv1d with a plain-torch fallback). The driver
+  fails before any download if a package is missing.
+- **Disk:** weights measured on the Hub: Qwen3.5-9B 19.3 GB, Gemma 4 12B 24.0 GB, Qwen3.6-27B 55.6 GB,
+  judge Gemma 4 31B 62.5 GB (none gated). The losing candidates' weights are deleted after `pick`
+  unless one of them is the judge.
+- CPU smoke (`python -m scripts.colab_run --smoke-writer`, also in `tests/test_colab_drivers.py`): real
+  data from 7 films (packs <= 1,900 tokens), real Qwen tokenizer, a tiny random Qwen3 for every model;
+  all 19 steps run in ~1.7 min and a fresh-machine rerun restores 28 files and skips every step.
+
+## 2026-12-17: anime shot-size data, curated and labeled by us (Shreya: "Let's curate the anime dataset ourselves", "option b", "go ahead without me")
+
+- **Why our own set:** the live-action ResNet has almost no animation to learn from (Wikidata: 607 of
+  782 trailer films matched, 2 with an animation genre). The only labeled anime shot-scale set found,
+  AniFeature (CineScale), needs a research-use agreement that forbids redistribution and derivative
+  work, and has 3 classes. Building our own keeps the 5 live-action classes and our own terms.
+- **Source: Sakugabooru2025** (huggingface.co/datasets/trojblue/sakugabooru2025, MIT compilation;
+  the anime belongs to its studios, so frames stay private, research-only, never in a public repo or
+  Space). Google Images was ruled out: scraping it breaks Google's terms, results are mostly fan art
+  and posters rather than film frames, and a search for "close-up" picks images by the label we
+  predict.
+- **Clip rules** (`anime_catalog.py`, 240,242 posts read): video, Safe rating, a series tag, no
+  sketch / western / Chinese / CGI / live-action / title tags, and at least one tag that says a
+  character is on screen. The character rule came from the data: the first 71 frames, before the
+  rule, were about one third effects with no character (no shot size to read); after it, about 3
+  in 48. Series tags seen on one post form one franchise (union-find), at most 12 clips each.
+  Result: 3,293 clips, 726 franchises, posts from 2014-2024.
+- **Disk:** the Mac had ~15 GB free (97% full). Tars are never stored: `anime_frames.py` streams each
+  tar over HTTP range reads, reads only headers plus the chosen clips (~26 GB over the network,
+  estimated from tar sizes), keeps one 640 px JPEG per clip and deletes the clip. No tar-size limit
+  (a 3 GB limit cost ~8 GB less transfer but kept only 2014-2019 posts).
+- **Frame:** middle frame of the clip's longest shot. Cuts = HSV-histogram correlation under 0.6
+  between consecutive 64x36 thumbnails; runs under 6 frames (impact flashes, smears) are not shots.
+  Black (p99 < 20, the trailer rule) and flat (gray std < 6) frames are dropped.
+- **Dedup and split** (`anime_dataset.py`): dHash within 6 bits = one picture, lower post id kept,
+  across franchises. Split by franchise, seeded, 70/15/15 of franchises (the trailer fractions).
+- **Labels, option B:** Shreya labels the test split blind on a local page (`anime_label_app.py`, keys
+  1-5, D drop, U unsure). Claude labels every split from the same guide (`docs/anime_label_guide.md`)
+  plus 10 live-action reference frames (2 per class). The references were picked by Claude by eye
+  from seeded candidates, because random trailerShotScale frames carried label noise (a waist-up
+  "CS", a bridge with no person as "FS"). Cohen's kappa on the test split decides whether Claude's
+  train/val labels are used: 0.7 on 5 classes. Test numbers always use her labels.
+- **Claude settings:** claude-opus-5-5 (the skill default; Haiku 5.5 is 40x cheaper per token and is
+  her call after the pilot), effort low, JSON schema output, prompt cache on the shared prefix.
+  A 50-frame pilot through the normal API measures real cost before the half-price batch. No API
+  call has been made; no credentials are on the machine.
+- **Labels kept at 5 classes;** anime stills are graded on the 3 coarse classes (close / medium / wide)
+  as planned, and the 5-class numbers are reported too.
+- **Run result** (`data/outputs/anime_frames_report.json`): 3,293 clips tried, 3,283 kept, 3 dropped
+  black, 7 flat, 0 missing from their tar, 25.85 GB streamed in 8,189 s on 8 worker processes. Frames
+  take 155 MB on disk; the temp clip folder ended empty. Median clip: 511 frames, 6 shots.
+- **dHash alone was wrong for anime.** The first split run dropped 52 frames as duplicates. A contact
+  sheet showed every flagged pair (204 pairs within 6 bits) was two different shots from different
+  shows; the highest 32x32 grayscale correlation among them was 0.84. Cause: an 8x8 difference hash
+  of a frame with a bright centered subject reads "rising left half, falling right half" whatever
+  the picture. Fix: a hash match must also correlate >= 0.9 on 32x32 grayscale thumbnails (a
+  re-encode of one frame is ~0.98+, inferred). Result: 204 hash matches rejected, 0 duplicates, all
+  726 franchises kept. The same hash rule made the "31 ShotBench frames in trailerShotScale" count
+  in `shotcheck_data_report.json`; its 20 stored pairs correlate 0.00-0.71, so that count is likely
+  all false matches. Flagged as its own task, not changed here.
+- **Splits** (`data/outputs/anime_dataset_stats.json`): train 2,346 / val 472 / test 465 frames over
+  508 / 109 / 109 franchises, no franchise in two splits, largest franchise share <= 2.6% of a split.
+  Aspect ratios: 16:9 2,220, 4:3 723, wider than 1.85 the rest.
+- **Test split by eye:** the first 48 frames in labeling order hold all five classes; ~5 of 48 are
+  drop cases (a title card, a page of text, effects with no character), so ~420 of 465 labeled
+  frames expected (inferred).
+- **Small fixes:** the label page moved to port 8540 (8765 is taken by another local service on this
+  Mac); the guide's wrapped lines now render as one paragraph; `anime_frames.py` raises when
+  `cv2.imwrite` returns False instead of logging an unsaved frame as kept. 24 tests pass.
+- **Pilot 1** (Shreya ran it, `anime_claude_pilot_claude-opus-5-5_ex2_reffull.json`): Opus 5.5,
+  effort low, 50 test frames, 50/50 end_turn, $0.42, 28 s. Labels CS 17, MS 15, FS 8, ECS 4, LS 3,
+  DROP 3; confident on 25/50; 47 output tokens per frame on average. The shared prefix was 20.8k
+  tokens because the 10 references went in at 1280-1920 px (~2k tokens each), ~73% of the $0.0084
+  per frame. The $13.85 batch projection assumed every batch request hits the cache, which batches
+  do not promise; at zero hits it is ~$135 (inferred).
+- **References shrunk to 640 px** (her go): same size as the frames being labeled. Prefix expected
+  ~4k tokens (inferred, 640x360 is ~300 tokens). Each pilot run now writes its own files named
+  `<model>_ex<n>_ref<side>`, so runs never mix; pilot 1's files were renamed to `..._reffull`.
+  25 tests pass.
+- **Opus 5.5 only, budget $100-150 for all anime labeling** (Shreya, 2026-12-17: "we stick with opus
+  for now, no fable"). Fable 5.2 was offered for a bigger-model pilot and declined; not in the code.
+- **Pilot 2** (`anime_claude_pilot_claude-opus-5-5_ex2_ref640.json`): same 50 frames, 640 px references.
+  Prefix 4,389 tokens (was 20.8k), $0.00353 per frame (was $0.00844), $0.177 for the pilot, 21.5 s.
+  All 50 labels identical to pilot 1 (0 changed); confident on 26/50 (was 25). So the shrink cost no
+  labels, only money. Same labels twice shows Claude is consistent, not that it is right; that
+  needs her blind labels. Full run, 3,283 frames: $5.80 as a batch with cache hits (script
+  projection), ~$11.6 through the normal API, ~$33-40 as a batch with no cache hits (inferred). All
+  under her $100-150 cap, so no code-side budget guard; the hard cap is a Console spend limit.
+- **Guide rule added while labeling** (her question "what if its just an arm?"): "No face in frame":
+  a body part filling the frame is ECS; a headless body is judged by how much of it shows (waist MS,
+  knees or feet FS). Both pilots ran on the old guide (sha256 prefix 1be93683); their files now carry
+  `_g1be93683`. Run names include the guide version (now gaae454c1), so the rerun after her guide
+  questions writes new files. Claude must be rerun on the final guide before agreement is computed,
+  so both labelers follow the same written rules. 26 tests pass.
+- **2026-12-18, first agreement read** (her 78 blind test labels, the first 78 frames of the test
+  split in order; she dropped 6 and marked 3 unsure). Claude was rerun on the current guide
+  (gaae454c1) over the same 78 frames at effort low: $0.266. Scored with the new
+  `anime_labels.py --score` (data/outputs/anime_label_agreement_pilot_claude-opus-5-5_low_ex2_ref640_gaae454c1.json):
+  71 frames neither dropped, kappa_5 0.601 (bootstrap 95% range 0.454 to 0.734), linear-weighted
+  kappa_5 0.718 (0.600 to 0.821), kappa_3 0.686, 50 exact / 19 one class apart / 2 two or more.
+  Removing her unsure frames barely moves it (0.610). **Fails the 0.7 gate.** The gate stays
+  unweighted kappa_5 as set before any labels were seen; weighted kappa is reported next to it, not
+  swapped in after the fact.
+- **Effort experiment (her go: "yes make both edits and run medium").** Same 78 frames, everything
+  fixed but effort low -> medium: $0.432, mean output 45.1 -> 151.5 tokens, all 78 end_turn.
+  kappa_5 0.567 (0.421 to 0.705), weighted 0.660, kappa_3 0.643, 48 / 19 / 4. No gain: the change is
+  inside the bootstrap range, and if anything it went down. Low and medium give the same label on
+  69 of 78 frames, so Claude is self-consistent and its disagreement with her is systematic (a
+  different boundary convention), not noise that more thinking removes. Effort stays low. This is a
+  candidate for the rubric's focused experiment.
+- **Code changes behind those two runs.** `anime_claude_labels.py` takes `--effort` (default low) and
+  run names are now `<model>_<effort>_ex..`; the three earlier pilot files were renamed to carry
+  `_low_` (all three recorded effort low; file contents untouched, so their JSON `run` field keeps
+  the old name). `--submit` records effort and run name in claude_batches.json. `anime_labels.py`
+  adds linear-weighted kappa, a seeded 2,000-resample bootstrap range on both kappas, the
+  classes-apart count, and `--score PILOT_CSV`, which builds no splits and prints no confusion matrix
+  (the JSON holds it) so the printout cannot steer her remaining test labels. The key for these runs
+  came from a git-ignored, mode-600 `.env` she wrote herself; Claude never read its value. Full
+  suite: 163 passed, 3 skipped (30 in test_anime.py).
+- **2026-12-18, Claude's labels used despite the failed gate (Shreya: "we can use claudes labels,
+  theyre good", then "take claude's labels on all of them, go ahead with the batch").** She reviewed
+  the 25 test frames where her blind label and Claude's (low, gaae454c1) differ. Largest pattern: 8
+  frames cut at the shoulders or upper chest, which she called MS and Claude CS; the guide's CS row
+  ("head and shoulders down to about the chest") sides with Claude. Claude's own read (not
+  independent: same model as the labeler) was guide supports Claude 19, her 1 (#13, chest only),
+  ambiguous 5. She took Claude's label on all 25. Recorded in
+  `data/processed/anime/labels_shreya_revisions.csv` (blind label, new label, source run, review
+  number); `labels_shreya.csv` keeps her 78 blind rows untouched. `anime_labels.py` builds the test
+  split from the revised labels and computes agreement only from the blind ones, so the reported
+  agreement stays kappa_5 0.601. **Consequence to state in the paper:** on these 78 frames the final
+  test labels equal Claude's labels exactly (CS 22, MS 22, FS 16, LS 9, ECS 5, DROP 4), so they are
+  Claude labels verified by a human, not independent human labels. The independent measure is the
+  blind agreement. Train/val will be built with `--force` (gate overridden by her review).
+- **Full batch submitted 2026-12-18 04:25** on the same guide and settings as the accepted pilot
+  (claude-opus-5-5, effort low, 2 references per class at 640 px, gaae454c1): 4 batches, 3,283
+  frames, ids in `claude_batches.json`. Cost projection from the pilot ~$5.6 if the cached prefix is
+  hit, up to ~$33 if not (inferred). The guide clarifications discussed (CS/MS line, thigh cuts,
+  credits over a readable character) were not made first, so the batch uses exactly the rules she
+  accepted; they only matter if she labels more test frames.
+- **Batch collected and splits built, 2026-12-18.** All 4 batches ended, 3,283 of 3,283 succeeded
+  (all end_turn), **$5.22** (collect's count from the returned usage; mean cache read 4,508.6 tokens
+  per frame, so the shared prefix was hit almost everywhere). Labels: CS 863, MS 788, FS 781, LS 458,
+  ECS 275, DROP 118. On the 78 test frames the batch matches the accepted pilot on 77. Agreement of
+  the batch labels with her blind labels (data/outputs/anime_label_agreement.json, the number to
+  cite since these are the labels trained on): kappa_5 0.586 (bootstrap 0.437 to 0.722), weighted
+  0.699, kappa_3 0.666, 49 / 19 / 3. `anime_labels.py --force` (trusted false, forced true) wrote
+  data/processed/shotcheck/anime_{train,val,test}.csv: train 2,262 frames / 499 franchises, val 452
+  / 102, test 74 / 44, no franchise in two splits. Test is her revised labels (25 revisions), so
+  small: ~74 frames.
+
+## 2026-12-18: anime grader, ResNet on the anime splits (Shreya: "go straight to the anime resnet plan", "go in")
+
+Plan she approved: rows naive, classical, live-action ResNet zero-shot (plus AdaBN), and the
+ResNet fine-tuned from the live-action checkpoint; selection on val, test once; focused experiment
+live-action init vs ImageNet init on nested train slices (ImageNet weights download approved).
+Code: `scripts/shotcheck/anime_grader.py`, options added to `train_deep_learning.py` (defaults
+unchanged), tests in `tests/test_anime_grader.py`. Full suite after the change: 173 passed, 4
+skipped (the 4th is the anime checkpoint smoke test, which skips until the model exists).
+
+- **Mac, not the A100.** Timed on the M4 GPU at batch 32, 224 x 384, one training step per image:
+  features 21.1 ms, partial 28.9 ms, full 78.3 ms; full used 6.7 GB of the 16 GB shared memory.
+  Frames are studio-owned and research only; on the Mac they never leave the machine. Recipe
+  changes from the A100 run: batch 32 (was 64) and fp32 (bf16 autocast is CUDA-only here).
+- **Anime files carry an `anime` prefix** (`models/shotcheck_anime_resnet50_*.pt`,
+  `data/outputs/shotcheck_anime_*.json`), because `evaluate.py` globs `shotcheck_resnet50_*.pt` and
+  would otherwise add anime models to the live-action tables.
+- **Warm start keeps the live-action 5-class head** (same classes, same meaning). LRs per freeze
+  mode are the live-action ones (features 1e-3, partial 1e-4, full 3e-5); then 3x below and above
+  on the winning mode.
+- **Black-bar trimming checked on anime first:** it changes 34 of 2,788 frames (1.2%), mostly real
+  letterboxes, so the loader stays as it is.
+- **Data look** (`shotcheck_anime_look.json`, sheet in `data/processed/anime/sheets/`): 4:3 frames
+  are 25.5% of train; Claude's confident flag is lowest on FS (0.435), MS (0.445) and ECS (0.444),
+  highest on CS (0.681). ECS mixes eye close-ups with object details (feet, a building wall); LS
+  holds some frames with no readable character (a starfield, smoke).
+- **Classical C grid extended and converged-only rule.** First grid (0.0003 to 0.1) peaked on its
+  top edge (0.1, val macro-F1 0.3739), so it was extended to 1.0. C=1.0 led by 0.002 (0.3760) but
+  its solver did not converge in 5,000 iterations (393 s). Rule: pick the best converged fit, ties
+  to the smaller C. The curve is flat (0.350 to 0.376 over a 3,000x range of C), so the edge is not
+  hiding a better model. Kept: C=0.3, val macro-F1 0.3742 (3-class 0.4932); naive val 0.1855
+  (`shotcheck_anime_baselines.json`).
+- **Zero-shot** (`shotcheck_anime_zeroshot.json`, anime val, n=452): the live-action ResNet (full,
+  0.857 on its own test) gets macro-F1 0.3994 (3-class 0.6949). It calls 87 of 130 close-ups ECS
+  and predicts ECS on 184 of 452 frames: flat-shaded anime faces read as closer than they are. With
+  AdaBN (BatchNorm statistics recomputed on anime train images, no labels, no weight changes) it
+  gets 0.5479 (3-class 0.7368), CS->ECS drops from 87 to 39. A large part of the shift is in the
+  low-level image statistics.
+- **Freeze sweep from the live-action checkpoint** (`shotcheck_anime_sweep.json`, val n=452): features
+  0.6343 (epoch 4 of 7), partial 0.7362 (epoch 5 of 8), full 0.7584 (epoch 7 of 10). Full wins.
+  Partial shows the overfitting signature: train loss 0.27 -> 0.13 after epoch 5 while val falls
+  to 0.70. Full vs partial is 0.022, close to what one seed can move; the seed step measures that.
+  Epochs on the Mac took 197 to 534 s in full mode (benchmark ~177 s of training per epoch); the
+  slow ones line up with heavy swap use (19.4 of 20.5 GB), from other apps and from my own 16
+  data-loader workers (next entry), not the GPU.
+- **Run stalled and was restarted with 4 workers.** The first LR run (full, 1e-5) finished epoch 4
+  (val 0.6898) at ~16:31 and then made no progress for 42 min: the process sat in uninterruptible
+  page waits, swap reached 19.8 of 20.5 GB, Mac on battery. My change to keep the val loader's
+  workers alive meant 16 worker processes with torch loaded (8 train + 8 val). I stopped the run
+  (only my processes), reverted that change, set the anime workers to 4, and resumed; the driver
+  skips finished steps and runs, so only the partial 1e-5 run was redone. Worker count changes which
+  worker draws which augmentation, so runs are not bit-identical to an 8-worker run; MPS is not
+  deterministic anyway and the seed step measures run-to-run noise.
+- **Memory, second fix.** With 4 workers, epochs still swung from 150 s to 1,832 s. Footprints by
+  `top`: my training process 11 GB (the val pass at batch 64 and training each keep cached GPU
+  buffers), Docker Desktop's VM 7.1 GB plus 12 GB compressed. Docker is hers, so I asked rather than
+  touched it. On my side, `train()` now empties the MPS cache after each val pass (Mac only, no
+  effect on results). Applied at a run boundary: the 1e-5 run finished, the driver was stopped
+  right after its result was saved, then resumed.
+- **LR run at 1e-5** (full, from live-action): val 0.7374 at epoch 9 of 12, below 3e-5 (0.7584). It
+  learns more slowly (0.6397 after epoch 1 vs 0.6892 at 3e-5) and peaks lower.
+- **LR run at 9e-5**: val 0.7716 at epoch 8 of 11 (train loss 0.074), the best so far; with the
+  cache fix every epoch took 114 to 118 s. It won, but 9e-5 is the top of the grid, the same edge
+  problem as C. Rule added: if the best LR is the lowest or highest tried, one more 3x step that
+  way, at most twice (`MAX_LR_EXTEND`, tested). The driver was stopped about a minute into the seed
+  run (nothing of it saved), and the LR step was rerun; finished runs are reused, not retrained.
+- **LR run at 2.7e-4**: val 0.7452 at epoch 6 of 9, swinging between 0.699 and 0.745 from epoch to
+  epoch, the instability of too large a step on a pretrained backbone. 9e-5 is now inside the grid.
+  **Selected model: full fine-tuning from the live-action checkpoint, LR 9e-5, val macro-F1 0.7716**
+  (`shotcheck_anime_selection.json`, checkpoint `models/shotcheck_anime_resnet50_full_la_lr9e-05.pt`).
+  LR curve on val: 1e-5 0.7374, 3e-5 0.7584, 9e-5 0.7716, 2.7e-4 0.7452.
+- **Seed check** (`shotcheck_anime_seed.json`): the selected run with seed 1 gets 0.7562, seed 0
+  0.7716, spread 0.0154. So 9e-5 vs 3e-5 (0.013 apart) is inside one seed's noise and should not be
+  claimed as a real difference; full vs partial (0.035 with the selected run, 0.022 at the same LR)
+  and every fine-tuned run vs zero-shot (0.18 or more) are well outside it.
+- **Test, read once** (`shotcheck_anime_test_summary.json`; anime test 74 frames from 44
+  franchises; blind columns on the 71 frames Shreya gave a class). Macro-F1 on 5 classes, then 3:
+  naive 0.1276 / 0.2927; classical 0.2382 / 0.4053; zero-shot 0.2923 / 0.6352; zero-shot + AdaBN
+  0.5026 / 0.6982; fine-tuned features 0.5405 / 0.6408, partial 0.5916 / 0.7454, full 3e-5
+  0.6711 / 0.7868, **selected (full 9e-5) 0.7124 / 0.8309, accuracy 0.7432 / 0.8378**. Same order
+  as on val. Against her blind labels the selected model gets 0.5691 (accuracy 0.6056); her own
+  blind labels against the final labels get 0.6816 (accuracy 0.7042), the human reference.
+  With 74 frames, gaps under ~0.1 between rows are not meaningful (inferred, binomial).
+- **The Mac reproduces the A100.** The live-action model on the live-action test (n=514) on MPS:
+  macro-F1 0.8574, accuracy 0.856, 3-class 0.9149, identical to the A100 run.
+- **Anime fine-tuning costs live-action 0.135.** The selected anime model on the live-action test:
+  0.7225 (3-class 0.8832) vs 0.8574 for the live-action model. Catastrophic forgetting, so the app
+  keeps two graders and routes by mode.
+- **Errors** (`shotcheck_anime_errors.json`, notes in `data/processed/anime/misprediction_notes.csv`):
+  19 of 74 wrong; 16 are one class off, 2 two classes, 1 four (a frame she marked DROP). 4 errors
+  match her blind label, 2 are frames she would drop, 7 disappear at 3 classes, 6 are ECS
+  predictions. The 5 written up: effects overlay (135939), anime head proportions (272441),
+  horizontal pose (26042), seated-figure label convention (258603), no readable subject (245691).
+- **Experiment, live-action start** (val macro-F1 by train frames, nested stratified slices, same
+  recipe as the selected run at LR 9e-5): 251 0.6973, 500 0.7232, 1,000 0.7565, 2,262 0.7716 (the
+  selected run, reused). ImageNet start at 251: 0.6299. The ImageNet runs use full mode's grid LR
+  (3e-5) as planned, not a tuned one; noted as a caveat for the comparison.
+- **Weights download** (approved in the plan): torchvision `resnet50-11ad3fa6.pth` from
+  download.pytorch.org, 102,540,417 bytes, sha256 prefix 11ad3fa6 matching the published name.
+- **Paused on battery.** From ~22:30 the Mac was on battery with swap near full and epochs took 17
+  to 28 min. A script of mine stops the chain at the next run boundary if still on battery and
+  resumes the experiment step once on AC power; finished runs are reused.
+  Paused 23:41 to 01:56; the experiment finished at 03:08 (`[experiment] finished in 4295 s`).
+- **Experiment result** (`shotcheck_anime_experiment.json`, val n=452, full mode, 8 runs):
+
+  | Train frames | Live-action start (9e-5) | ImageNet start (3e-5) | Gap |
+  |---|---|---|---|
+  | 251 | 0.6973 | 0.6299 | +0.067 |
+  | 500 | 0.7232 | 0.7136 | +0.010 |
+  | 1,000 | 0.7565 | 0.7307 | +0.026 |
+  | 2,262 | 0.7716 | 0.7409 | +0.031 |
+
+  The live-action start is ahead at every size. Only the 251-frame gap is clearly bigger than the
+  seed noise (0.015, from one seed pair, so itself rough); the others are 1 to 2x it and do not
+  shrink steadily, so they should be read as a small, consistent edge, not a measured curve. Part of
+  the gap at larger n is the LR: at the same LR (3e-5) on all 2,262 frames the live-action start
+  gets 0.7584 against 0.7409, a gap of 0.018. Claim for the paper: warm-starting from the
+  live-action grader matters most when anime labels are scarce (+0.067 at 251 frames, about 11% of
+  the train split) and gives a small edge after that.
+
+## 2026-12-19: plan v2 adopted, first commit (Shreya: "use Shreya-Mendi with my github noreply email and continue the full product dev")
+
+- **P0 done.** `docs/plan_v2_draft.md` is now `docs/plan.md`; the October plan is `docs/plan_v1.md`.
+  The shotcheck status line and the no-commits risk line were updated; nothing else changed.
+- **Commit identity**, this repo only: `Shreya-Mendi`, GitHub noreply address with her public user
+  id (looked up from api.github.com). Global git config untouched.
+- **Branches.** No commit on `main`: the root commit is on `develop` (the rule is never to commit
+  straight to `main`; `main` gets created from a reviewed `develop` later). Everything except the 45
+  anime-only files is on `develop`; those files are one commit on `feature/shotcheck-anime`. The two
+  shared files with anime edits (`train_deep_learning.py`, `decisions.md`) are on `develop` as they
+  are: the training code only gained generic options (domain prefix, warm start, AdaBN) and imports
+  nothing anime-only. No remote exists, so nothing can be pushed.
+- **Left out of git:** `data/outputs/figures/shotcheck_samples.jpg`, a contact sheet of unlicensed
+  trailer frames. It stays on disk and is now in `.gitignore`, so it never lands in history if the
+  repo goes public.
+
+## Open
+
+- Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.

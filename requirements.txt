@@ -1,0 +1,19 @@
+# Core: data, classical models, tests. Stage-specific packages (torch, transformers, diffusers,
+# mlx-lm, edge-tts, fastapi) get added when their stage starts.
+numpy>=2.1
+pandas>=2.2
+scikit-learn>=1.5
+pydantic>=2.8
+tqdm>=4.66
+requests>=2.32
+pytest>=8.3
+huggingface_hub>=0.26
+pyarrow>=17.0
+opencv-python-headless>=4.10
+scikit-image>=0.24
+pillow>=10.4
+matplotlib>=3.9
+# Deep learning: GPU training runs on Colab; installed locally only for the CPU mini-fit tests.
+torch>=2.4
+torchvision>=0.19
+transformers>=4.57

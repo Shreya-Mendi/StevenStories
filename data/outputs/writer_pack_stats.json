@@ -1,0 +1,98 @@
+{
+  "pack_scenes": 4,
+  "max_pack_tokens": 4096,
+  "tokenizer": "Qwen/Qwen3-8B",
+  "message_overhead_tokens_assumed": 5,
+  "splits": {
+    "train": {
+      "all": {
+        "packs": 58146,
+        "scenes": 225736,
+        "scenes_per_pack": {
+          "1": 934,
+          "2": 1193,
+          "3": 1660,
+          "4": 54359
+        },
+        "tokens_per_pack_p50": 2098,
+        "tokens_per_pack_p99": 4087,
+        "tokens_per_epoch": 129497711,
+        "target_share": 0.4268
+      },
+      "acclaimed": {
+        "packs": 16612,
+        "scenes": 64319,
+        "scenes_per_pack": {
+          "1": 290,
+          "2": 392,
+          "3": 475,
+          "4": 15455
+        },
+        "tokens_per_pack_p50": 2122,
+        "tokens_per_pack_p99": 4097,
+        "tokens_per_epoch": 37540246,
+        "target_share": 0.4149
+      }
+    },
+    "val": {
+      "all": {
+        "packs": 6592,
+        "scenes": 25622,
+        "scenes_per_pack": {
+          "1": 107,
+          "2": 135,
+          "3": 155,
+          "4": 6195
+        },
+        "tokens_per_pack_p50": 2067,
+        "tokens_per_pack_p99": 4105,
+        "tokens_per_epoch": 14550729,
+        "target_share": 0.4385
+      },
+      "acclaimed": {
+        "packs": 1489,
+        "scenes": 5809,
+        "scenes_per_pack": {
+          "1": 24,
+          "2": 20,
+          "3": 35,
+          "4": 1410
+        },
+        "tokens_per_pack_p50": 2123,
+        "tokens_per_pack_p99": 4093,
+        "tokens_per_epoch": 3377628,
+        "target_share": 0.4325
+      }
+    },
+    "test": {
+      "all": {
+        "packs": 7449,
+        "scenes": 29140,
+        "scenes_per_pack": {
+          "1": 98,
+          "2": 106,
+          "3": 150,
+          "4": 7095
+        },
+        "tokens_per_pack_p50": 1999,
+        "tokens_per_pack_p99": 4058,
+        "tokens_per_epoch": 16064440,
+        "target_share": 0.4039
+      },
+      "acclaimed": {
+        "packs": 2868,
+        "scenes": 11196,
+        "scenes_per_pack": {
+          "1": 41,
+          "2": 45,
+          "3": 63,
+          "4": 2719
+        },
+        "tokens_per_pack_p50": 2042,
+        "tokens_per_pack_p99": 4057,
+        "tokens_per_epoch": 6346515,
+        "target_share": 0.4008
+      }
+    }
+  }
+}

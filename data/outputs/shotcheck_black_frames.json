@@ -1,0 +1,47 @@
+{
+  "train": {
+    "frames": 14098,
+    "near_black": 502,
+    "share": 0.0356,
+    "by_label": {
+      "LS": 144,
+      "ECS": 113,
+      "FS": 110,
+      "CS": 71,
+      "MS": 64
+    },
+    "shots_all_frames_black": 35,
+    "shots_any_frame_black": 154
+  },
+  "val": {
+    "frames": 503,
+    "near_black": 6,
+    "share": 0.0119,
+    "by_label": {
+      "FS": 2,
+      "LS": 2,
+      "MS": 1,
+      "CS": 1
+    }
+  },
+  "test": {
+    "frames": 525,
+    "near_black": 20,
+    "share": 0.0381,
+    "by_label": {
+      "FS": 6,
+      "ECS": 4,
+      "LS": 4,
+      "CS": 3,
+      "MS": 3
+    }
+  },
+  "shotbench": {
+    "frames": 477,
+    "near_black": 1,
+    "share": 0.0021,
+    "by_label": {
+      "LS": 1
+    }
+  }
+}

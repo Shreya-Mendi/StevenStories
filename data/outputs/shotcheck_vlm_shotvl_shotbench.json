@@ -1,0 +1,123 @@
+{
+  "stage": "shotcheck",
+  "model": "vlm_shotvl",
+  "split": "shotbench",
+  "n": {
+    "frames": 477,
+    "films": 477
+  },
+  "metrics": {
+    "scale5": {
+      "n": 477,
+      "accuracy": 0.7275,
+      "macro_f1": 0.711,
+      "per_class_f1": {
+        "ECS": 0.766,
+        "CS": 0.7347,
+        "MS": 0.5846,
+        "FS": 0.637,
+        "LS": 0.8328
+      },
+      "confusion": [
+        [
+          54,
+          7,
+          1,
+          0,
+          1
+        ],
+        [
+          18,
+          90,
+          11,
+          2,
+          11
+        ],
+        [
+          3,
+          13,
+          38,
+          10,
+          5
+        ],
+        [
+          0,
+          0,
+          11,
+          43,
+          14
+        ],
+        [
+          1,
+          0,
+          0,
+          12,
+          122
+        ]
+      ],
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS"
+      ],
+      "n_unparsed": 10
+    },
+    "scale3": {
+      "n": 477,
+      "accuracy": 0.8344,
+      "macro_f1": 0.7843,
+      "per_class_f1": {
+        "close": 0.8756,
+        "medium": 0.5846,
+        "wide": 0.8925
+      },
+      "confusion": [
+        [
+          169,
+          12,
+          14
+        ],
+        [
+          16,
+          38,
+          15
+        ],
+        [
+          1,
+          11,
+          191
+        ]
+      ],
+      "labels": [
+        "close",
+        "medium",
+        "wide"
+      ],
+      "n_unparsed": 10
+    }
+  },
+  "config": {},
+  "seed": null,
+  "seconds": null,
+  "git_commit": null,
+  "code_sha256": "ee769071c12127a031bb39ea1f99f54963449f82b5e39dd6536d81b9eb5fd53e",
+  "code_files": [
+    "scripts/shotcheck/evaluate.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/vlm_reference.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-10T01:02:53-0500",
+  "params": {
+    "total": 8292166656
+  },
+  "ms_per_image": 472.543,
+  "timing_device": "cuda:0",
+  "checkpoint_sha256": null,
+  "model_id": "Vchitect/ShotVL-7B"
+}

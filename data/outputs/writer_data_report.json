@@ -1,0 +1,205 @@
+{
+  "train": {
+    "all": {
+      "n": 225736,
+      "int_ext": {
+        "INT": 0.6056,
+        "EXT": 0.3726,
+        "INT/EXT": 0.0167,
+        "null": 0.005
+      },
+      "time_of_day": {
+        "DAY": 0.4866,
+        "NIGHT": 0.3506,
+        "none": 0.1628
+      },
+      "length": {
+        "short": 0.4066,
+        "medium": 0.4004,
+        "long": 0.193
+      },
+      "n_speakers": {
+        "0": 0.3295,
+        "2": 0.2534,
+        "1": 0.1787,
+        "3": 0.1159,
+        "5": 0.0664,
+        "4": 0.0562
+      },
+      "no_dialogue": 0.3306,
+      "mean_dialogue_share": 0.2779,
+      "targets_with_camera_direction": 0.1135
+    },
+    "acclaimed": {
+      "n": 64319,
+      "int_ext": {
+        "INT": 0.5979,
+        "EXT": 0.3774,
+        "INT/EXT": 0.017,
+        "null": 0.0078
+      },
+      "time_of_day": {
+        "DAY": 0.4997,
+        "NIGHT": 0.3332,
+        "none": 0.167
+      },
+      "length": {
+        "short": 0.4163,
+        "medium": 0.3951,
+        "long": 0.1886
+      },
+      "n_speakers": {
+        "0": 0.3282,
+        "2": 0.249,
+        "1": 0.1901,
+        "3": 0.1162,
+        "5": 0.0634,
+        "4": 0.0531
+      },
+      "no_dialogue": 0.3293,
+      "mean_dialogue_share": 0.2883,
+      "targets_with_camera_direction": 0.1164
+    },
+    "budget_all": {
+      "examples": 225736,
+      "summary_tokens_p50": 827,
+      "card_tokens_p50": 105,
+      "example_tokens_p50": 1217,
+      "example_tokens_p99": 2605,
+      "tokens_per_epoch": 286834037,
+      "target_tokens_per_epoch": 54142521
+    },
+    "budget_acclaimed": {
+      "examples": 64319,
+      "summary_tokens_p50": 827,
+      "card_tokens_p50": 105,
+      "example_tokens_p50": 1245,
+      "example_tokens_p99": 2633,
+      "tokens_per_epoch": 84405163,
+      "target_tokens_per_epoch": 15253786
+    }
+  },
+  "val": {
+    "all": {
+      "n": 25622,
+      "int_ext": {
+        "INT": 0.6115,
+        "EXT": 0.3642,
+        "INT/EXT": 0.0207,
+        "null": 0.0036
+      },
+      "time_of_day": {
+        "DAY": 0.4808,
+        "NIGHT": 0.3538,
+        "none": 0.1654
+      },
+      "length": {
+        "short": 0.4031,
+        "medium": 0.4013,
+        "long": 0.1957
+      },
+      "n_speakers": {
+        "0": 0.3173,
+        "2": 0.2588,
+        "1": 0.1751,
+        "3": 0.1227,
+        "5": 0.0652,
+        "4": 0.0609
+      },
+      "no_dialogue": 0.3188,
+      "mean_dialogue_share": 0.2828,
+      "targets_with_camera_direction": 0.1006
+    },
+    "acclaimed": {
+      "n": 5809,
+      "int_ext": {
+        "INT": 0.614,
+        "EXT": 0.36,
+        "INT/EXT": 0.026
+      },
+      "time_of_day": {
+        "DAY": 0.5164,
+        "NIGHT": 0.3952,
+        "none": 0.0883
+      },
+      "length": {
+        "short": 0.4219,
+        "medium": 0.3841,
+        "long": 0.194
+      },
+      "n_speakers": {
+        "0": 0.3188,
+        "2": 0.2582,
+        "1": 0.1799,
+        "3": 0.1203,
+        "5": 0.0673,
+        "4": 0.0554
+      },
+      "no_dialogue": 0.3195,
+      "mean_dialogue_share": 0.2853,
+      "targets_with_camera_direction": 0.1393
+    }
+  },
+  "test": {
+    "all": {
+      "n": 29140,
+      "int_ext": {
+        "INT": 0.6173,
+        "EXT": 0.3643,
+        "INT/EXT": 0.0164,
+        "null": 0.0019
+      },
+      "time_of_day": {
+        "DAY": 0.4547,
+        "NIGHT": 0.3313,
+        "none": 0.214
+      },
+      "length": {
+        "short": 0.4337,
+        "medium": 0.3987,
+        "long": 0.1676
+      },
+      "n_speakers": {
+        "0": 0.3602,
+        "2": 0.2508,
+        "1": 0.1906,
+        "3": 0.1043,
+        "4": 0.0472,
+        "5": 0.0469
+      },
+      "no_dialogue": 0.3609,
+      "mean_dialogue_share": 0.2629,
+      "targets_with_camera_direction": 0.0939
+    },
+    "acclaimed": {
+      "n": 11196,
+      "int_ext": {
+        "INT": 0.6023,
+        "EXT": 0.3746,
+        "INT/EXT": 0.0181,
+        "null": 0.005
+      },
+      "time_of_day": {
+        "DAY": 0.4856,
+        "NIGHT": 0.3125,
+        "none": 0.2019
+      },
+      "length": {
+        "short": 0.4261,
+        "medium": 0.4026,
+        "long": 0.1712
+      },
+      "n_speakers": {
+        "0": 0.3463,
+        "2": 0.2567,
+        "1": 0.2047,
+        "3": 0.1023,
+        "4": 0.0473,
+        "5": 0.0427
+      },
+      "no_dialogue": 0.3466,
+      "mean_dialogue_share": 0.2733,
+      "targets_with_camera_direction": 0.1018
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "films": 2200,
+  "with_wikidata_genre": 2195,
+  "with_coarse_genre": 2187,
+  "coarse_counts": {
+    "drama": 1267,
+    "comedy": 806,
+    "action": 611,
+    "thriller": 564,
+    "crime": 456,
+    "horror": 379,
+    "romance": 355,
+    "science fiction": 335,
+    "fantasy": 270,
+    "adventure": 263,
+    "biography": 213,
+    "mystery": 211,
+    "family": 157,
+    "history": 98,
+    "war": 93,
+    "musical": 92,
+    "western": 35,
+    "sports": 29,
+    "animation": 11
+  },
+  "top_unmapped_labels": {
+    "LGBTQ-related film": 126,
+    "teen film": 107,
+    "buddy film": 76,
+    "independent film": 44,
+    "Christmas film": 40,
+    "flashback film": 27,
+    "erotic film": 23,
+    "sport film": 21,
+    "trial film": 21,
+    "hood film": 20,
+    "road movie": 19,
+    "treasure hunt film": 18,
+    "survival film": 18,
+    "medieval film": 15,
+    "supernatural film": 15
+  }
+}

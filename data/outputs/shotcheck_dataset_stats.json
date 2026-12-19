@@ -1,0 +1,117 @@
+{
+  "seed": 0,
+  "fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "black_p99": 20,
+  "trailer_black_frames_dropped": 737,
+  "splits": {
+    "train": {
+      "frames": 13596,
+      "films": 546,
+      "shots": 2315,
+      "label5": {
+        "CS": 2965,
+        "ECS": 2791,
+        "MS": 3188,
+        "FS": 2686,
+        "LS": 1966
+      },
+      "label3": {
+        "close": 5756,
+        "medium": 3188,
+        "wide": 4652
+      }
+    },
+    "val": {
+      "frames": 498,
+      "films": 118,
+      "shots": 498,
+      "label5": {
+        "MS": 96,
+        "FS": 99,
+        "CS": 106,
+        "ECS": 121,
+        "LS": 76
+      },
+      "label3": {
+        "medium": 96,
+        "wide": 175,
+        "close": 227
+      }
+    },
+    "test": {
+      "frames": 514,
+      "films": 118,
+      "shots": 514,
+      "label5": {
+        "MS": 108,
+        "LS": 85,
+        "FS": 94,
+        "ECS": 111,
+        "CS": 116
+      },
+      "label3": {
+        "medium": 108,
+        "wide": 179,
+        "close": 227
+      }
+    },
+    "shotbench": {
+      "frames": 477,
+      "films": 477,
+      "shots": 477,
+      "label5": {
+        "FS": 68,
+        "LS": 140,
+        "CS": 135,
+        "ECS": 65,
+        "MS": 69
+      },
+      "label3": {
+        "wide": 208,
+        "close": 200,
+        "medium": 69
+      }
+    }
+  },
+  "shotbench_dropped_ambiguous": {
+    "count": 8,
+    "items": [
+      {
+        "path": "image/7V4Z7UKC.jpg",
+        "answer": "Close Up, Extreme Close Up"
+      },
+      {
+        "path": "image/JPVT39IB.jpg",
+        "answer": "Medium, Medium Wide"
+      },
+      {
+        "path": "image/KF46OKYD.jpg",
+        "answer": "Medium, Medium Close Up"
+      },
+      {
+        "path": "image/PEDLC5XR.jpg",
+        "answer": "Medium Wide, Wide"
+      },
+      {
+        "path": "image/QPBM2B9R.jpg",
+        "answer": "Medium, Medium Wide"
+      },
+      {
+        "path": "image/Z1PZOQXN.jpg",
+        "answer": "Medium Wide, Wide"
+      },
+      {
+        "path": "image/6KBVV7Z5.jpg",
+        "answer": "Close Up, Extreme Close Up"
+      },
+      {
+        "path": "image/VXPAIVGQ.jpg",
+        "answer": "Close Up, Extreme Close Up"
+      }
+    ]
+  }
+}

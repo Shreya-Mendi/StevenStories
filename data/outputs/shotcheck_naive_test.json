@@ -1,0 +1,130 @@
+{
+  "stage": "shotcheck",
+  "model": "naive",
+  "split": "test",
+  "n": {
+    "frames": 514,
+    "films": 118
+  },
+  "metrics": {
+    "scale5": {
+      "n": 514,
+      "accuracy": 0.1984,
+      "macro_f1": 0.1978,
+      "per_class_f1": {
+        "ECS": 0.1517,
+        "CS": 0.2308,
+        "MS": 0.2137,
+        "FS": 0.2069,
+        "LS": 0.186
+      },
+      "confusion": [
+        [
+          16,
+          16,
+          24,
+          29,
+          26
+        ],
+        [
+          28,
+          24,
+          30,
+          18,
+          16
+        ],
+        [
+          26,
+          21,
+          25,
+          22,
+          14
+        ],
+        [
+          11,
+          19,
+          28,
+          21,
+          15
+        ],
+        [
+          19,
+          12,
+          19,
+          19,
+          16
+        ]
+      ],
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS"
+      ],
+      "n_unparsed": 0
+    },
+    "scale3": {
+      "n": 514,
+      "accuracy": 0.3502,
+      "macro_f1": 0.3311,
+      "per_class_f1": {
+        "close": 0.401,
+        "medium": 0.2137,
+        "wide": 0.3787
+      },
+      "confusion": [
+        [
+          84,
+          54,
+          89
+        ],
+        [
+          47,
+          25,
+          36
+        ],
+        [
+          61,
+          47,
+          71
+        ]
+      ],
+      "labels": [
+        "close",
+        "medium",
+        "wide"
+      ],
+      "n_unparsed": 0
+    }
+  },
+  "config": {
+    "priors": {
+      "ECS": 0.20528096498970286,
+      "CS": 0.2180788467196234,
+      "MS": 0.23448072962636068,
+      "FS": 0.19755810532509563,
+      "LS": 0.14460135333921742
+    }
+  },
+  "seed": 0,
+  "seconds": null,
+  "git_commit": null,
+  "code_sha256": "7d650e4dc653c7df11fef85c425a0d680c14d90d392bb4bb793979e76e22ff82",
+  "code_files": [
+    "scripts/shotcheck/evaluate.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/make_dataset.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_naive.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-10T01:02:47-0500",
+  "params": {
+    "total": 5
+  },
+  "ms_per_image": 0.00125,
+  "timing_device": "cpu",
+  "checkpoint_sha256": null,
+  "model_id": null
+}

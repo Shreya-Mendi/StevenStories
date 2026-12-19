@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Secrets
+.env
+.env.local
+
+# Personal reference material (copies of working rules and memory notes)
+context/
+
+# Large data: raw and processed are rebuilt by setup.py; outputs (result JSONs) are committed
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model weights live off-repo; hashes are logged in data/outputs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.joblib
+*.pkl
+
+# Colab code bundle
+dist/
+
+# Local run logs written by scripts/colab_run.py (the store keeps the copies)
+runs/
+
+# Contact sheets of unlicensed trailer frames stay local
+data/outputs/figures/shotcheck_samples.jpg
