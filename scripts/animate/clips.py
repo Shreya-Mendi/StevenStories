@@ -3,10 +3,15 @@ Clip files: write and read the mp4s every tier and model produces, and coerce mo
 frame format.
 
 A clip in memory is always a uint8 numpy array of shape (num_frames, height, width, 3) in RGB.
-On disk it is an mp4 written by OpenCV with the mp4v codec, which needs no ffmpeg install on
-the Mac or on Colab.
+On disk it is an mp4. codec="mp4v" is written by OpenCV and needs no ffmpeg. codec="h264" pipes the
+frames to ffmpeg's libx264 (CRF 18, yuv420p, faststart), the small standard format the bake-off
+clips are pushed to the private Hugging Face store in. Every tier and model goes through the same
+encoder, so compression does not favor any row. If ffmpeg is missing, h264 falls back to mp4v
+(clip_codec() says which one is used).
 """
 
+import shutil
+import subprocess
 from pathlib import Path
 
 import cv2
@@ -40,13 +45,45 @@ def to_uint8_frames(frames) -> np.ndarray:
     return np.ascontiguousarray(arr)
 
 
-def write_clip(frames, path: str | Path, fps: float) -> Path:
+H264_CRF = 18
+
+
+def ffmpeg_path() -> str | None:
+    """The ffmpeg binary, or None. Colab has it on PATH; the Mac has it in /opt/homebrew/bin."""
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    brew = Path("/opt/homebrew/bin/ffmpeg")
+    return str(brew) if brew.exists() else None
+
+
+def clip_codec(requested: str = "h264") -> str:
+    """The codec write_clip will really use for `requested`."""
+    return "h264" if requested == "h264" and ffmpeg_path() else "mp4v"
+
+
+def _write_h264(frames: np.ndarray, tmp: Path, fps: float, crf: int = H264_CRF) -> None:
+    h, w = frames.shape[1:3]
+    cmd = [ffmpeg_path(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+           "-s", f"{w}x{h}", "-r", f"{float(fps)}", "-i", "-",
+           "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-c:v", "libx264", "-preset", "medium",
+           "-crf", str(crf), "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(tmp)]
+    out = subprocess.run(cmd, input=np.ascontiguousarray(frames).tobytes(), capture_output=True)
+    if out.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed: {out.stderr.decode(errors='replace')[-500:]}")
+
+
+def write_clip(frames, path: str | Path, fps: float, codec: str = "mp4v") -> Path:
     """Write RGB frames to an mp4. Writes to a temp name first so a crash never leaves a half clip
     under the final name (bake-off resumability depends on that)."""
     frames = to_uint8_frames(frames)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.stem + ".partial.mp4")
+    if clip_codec(codec) == "h264":
+        _write_h264(frames, tmp, fps)
+        tmp.replace(path)
+        return path
     h, w = frames.shape[1:3]
     writer = cv2.VideoWriter(str(tmp), cv2.VideoWriter_fourcc(*"mp4v"), float(fps), (w, h))
     if not writer.isOpened():

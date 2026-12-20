@@ -15,7 +15,9 @@ INCLUDE = ["scripts", "src", "tests", "notebooks", "docs", "setup.py", "requirem
            "data/processed/shotcheck/train.csv", "data/processed/shotcheck/val.csv",
            "data/processed/shotcheck/test.csv", "data/processed/shotcheck/shotbench.csv",
            "data/outputs/shotcheck_dataset_stats.json", "data/outputs/breakdown_dataset_stats.json",
-           "data/outputs/shotcheck_naive_train.json", "data/examples"]
+           "data/outputs/shotcheck_naive_train.json", "data/examples",
+           # animate: the grader's instrument check (its thresholds) and the model file report
+           "data/outputs/animate_grader_check.json", "data/outputs/animate_model_files.json"]
 SKIP_PARTS = {"__pycache__", ".pytest_cache"}
 
 

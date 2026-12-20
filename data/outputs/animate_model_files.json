@@ -1,0 +1,243 @@
+{
+  "stage": "animate",
+  "model": "hf_api_metadata",
+  "split": "none",
+  "n": {
+    "models": 3
+  },
+  "metrics": {
+    "ltx25-22b-distilled": {
+      "needed_gb": 70.103,
+      "repo_gb": 174.433
+    },
+    "wan21-vace-14b": {
+      "needed_gb": 75.143,
+      "repo_gb": 75.149
+    },
+    "hunyuan15-i2v-480p-distilled": {
+      "needed_gb": 34.637,
+      "repo_gb": 34.637
+    }
+  },
+  "config": {
+    "source": "huggingface_hub HfApi.model_info(files_metadata=True) + shard index JSON"
+  },
+  "seed": null,
+  "seconds": 1.23,
+  "git_commit": "6ea1276aa58eae2219f92e95a35c41c51857c43e",
+  "code_sha256": "ded6658c578d0c94fb7f62feb4b9c7c64934611467cabe7db93fc6aa4570305c",
+  "code_files": [
+    "scripts/animate/model_files.py",
+    "scripts/animate/models.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-19T23:01:47-0500",
+  "models": {
+    "ltx25-22b-distilled": {
+      "repo_id": "Lightricks/LTX-2.5-Diffusers",
+      "sha": "6c8059af7e66620e0c6bab3237cd591e2fdf61b7",
+      "gated": "auto",
+      "license": "other",
+      "license_name": "ltx-2.x-community-license-agreement",
+      "last_modified": "2026-11-30 14:23:50+00:00",
+      "repo_gb": 174.433,
+      "folder_gb": {
+        "(root)": 9.699,
+        "audio_vae": 0.107,
+        "connectors": 12.689,
+        "diffusion_decoder": 0.834,
+        "duration_head": 0.004,
+        "latent_upsampler": 0.996,
+        "processor": 0.032,
+        "prompt_enhancer": 10.209,
+        "scheduler": 0.0,
+        "temporal_latent_upsampler": 0.262,
+        "text_encoder": 23.92,
+        "tokenizer": 0.032,
+        "transformer": 75.962,
+        "transformer_full": 37.977,
+        "vae": 1.452,
+        "vocoder": 0.258
+      },
+      "needed_folders": [
+        "transformer",
+        "text_encoder",
+        "tokenizer",
+        "connectors",
+        "vae",
+        "audio_vae",
+        "vocoder",
+        "scheduler",
+        "duration_head"
+      ],
+      "needed_gb": 70.103,
+      "needed_files": [
+        "transformer/config.json",
+        "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "transformer/diffusion_pytorch_model-00001-of-00008.safetensors",
+        "transformer/diffusion_pytorch_model-00002-of-00008.safetensors",
+        "transformer/diffusion_pytorch_model-00003-of-00008.safetensors",
+        "transformer/diffusion_pytorch_model-00004-of-00008.safetensors",
+        "transformer/diffusion_pytorch_model-00005-of-00008.safetensors",
+        "transformer/diffusion_pytorch_model-00006-of-00008.safetensors",
+        "transformer/diffusion_pytorch_model-00007-of-00008.safetensors",
+        "transformer/diffusion_pytorch_model-00008-of-00008.safetensors",
+        "text_encoder/config.json",
+        "text_encoder/generation_config.json",
+        "text_encoder/model.safetensors.index.json",
+        "text_encoder/model-00001-of-00005.safetensors",
+        "text_encoder/model-00002-of-00005.safetensors",
+        "text_encoder/model-00003-of-00005.safetensors",
+        "text_encoder/model-00004-of-00005.safetensors",
+        "text_encoder/model-00005-of-00005.safetensors",
+        "tokenizer/chat_template.jinja",
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json",
+        "connectors/config.json",
+        "connectors/diffusion_pytorch_model.safetensors.index.json",
+        "connectors/diffusion_pytorch_model.safetensors",
+        "vae/config.json",
+        "vae/diffusion_pytorch_model.safetensors",
+        "audio_vae/config.json",
+        "audio_vae/diffusion_pytorch_model.safetensors",
+        "vocoder/config.json",
+        "vocoder/diffusion_pytorch_model.safetensors",
+        "scheduler/scheduler_config.json",
+        "duration_head/config.json",
+        "duration_head/diffusion_pytorch_model.safetensors"
+      ],
+      "unresolved_shard_sets": {
+        "transformer": {
+          "diffusion_pytorch_model-of-00004": 37.976,
+          "diffusion_pytorch_model-of-00008": 37.986
+        },
+        "connectors": {
+          "diffusion_pytorch_model-of-00002": 6.344,
+          "diffusion_pytorch_model.safetensors": 6.344
+        }
+      }
+    },
+    "wan21-vace-14b": {
+      "repo_id": "Wan-AI/Wan2.1-VACE-14B-diffusers",
+      "sha": "db79b90c60bbb45ceec9e41b9d5a4df934538ac4",
+      "gated": false,
+      "license": "apache-2.0",
+      "license_name": null,
+      "last_modified": "2025-06-06 02:20:34+00:00",
+      "repo_gb": 75.149,
+      "folder_gb": {
+        "(root)": 0.0,
+        "assets": 0.006,
+        "scheduler": 0.0,
+        "text_encoder": 11.362,
+        "tokenizer": 0.021,
+        "transformer": 63.252,
+        "vae": 0.508
+      },
+      "needed_folders": [
+        "transformer",
+        "text_encoder",
+        "tokenizer",
+        "vae",
+        "scheduler"
+      ],
+      "needed_gb": 75.143,
+      "needed_files": [
+        "transformer/config.json",
+        "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "transformer/diffusion_pytorch_model-00001-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00002-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00003-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00004-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00005-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00006-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00007-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00008-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00009-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00010-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00011-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00012-of-00013.safetensors",
+        "transformer/diffusion_pytorch_model-00013-of-00013.safetensors",
+        "text_encoder/config.json",
+        "text_encoder/model.safetensors.index.json",
+        "text_encoder/model-00001-of-00003.safetensors",
+        "text_encoder/model-00002-of-00003.safetensors",
+        "text_encoder/model-00003-of-00003.safetensors",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/spiece.model",
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json",
+        "vae/config.json",
+        "vae/diffusion_pytorch_model.safetensors",
+        "scheduler/scheduler_config.json"
+      ],
+      "unresolved_shard_sets": {}
+    },
+    "hunyuan15-i2v-480p-distilled": {
+      "repo_id": "hunyuanvideo-community/HunyuanVideo-1.5-Diffusers-480p_i2v_step_distilled",
+      "sha": "854c04a4c8a53d990b418c7478f0802c0fc8c726",
+      "gated": false,
+      "license": "other",
+      "license_name": null,
+      "last_modified": "2025-12-07 18:31:39+00:00",
+      "repo_gb": 34.637,
+      "folder_gb": {
+        "(root)": 0.0,
+        "feature_extractor": 0.0,
+        "guider": 0.0,
+        "image_encoder": 0.857,
+        "scheduler": 0.0,
+        "text_encoder": 14.141,
+        "text_encoder_2": 0.439,
+        "tokenizer": 0.016,
+        "tokenizer_2": 0.0,
+        "transformer": 16.663,
+        "vae": 2.521
+      },
+      "needed_folders": [
+        "transformer",
+        "text_encoder",
+        "text_encoder_2",
+        "tokenizer",
+        "tokenizer_2",
+        "vae",
+        "image_encoder",
+        "feature_extractor",
+        "scheduler",
+        "guider"
+      ],
+      "needed_gb": 34.637,
+      "needed_files": [
+        "transformer/config.json",
+        "transformer/diffusion_pytorch_model.safetensors.index.json",
+        "transformer/diffusion_pytorch_model-00001-of-00002.safetensors",
+        "transformer/diffusion_pytorch_model-00002-of-00002.safetensors",
+        "text_encoder/config.json",
+        "text_encoder/model.safetensors.index.json",
+        "text_encoder/model-00001-of-00003.safetensors",
+        "text_encoder/model-00002-of-00003.safetensors",
+        "text_encoder/model-00003-of-00003.safetensors",
+        "text_encoder_2/config.json",
+        "text_encoder_2/model.safetensors",
+        "tokenizer/added_tokens.json",
+        "tokenizer/chat_template.jinja",
+        "tokenizer/merges.txt",
+        "tokenizer/special_tokens_map.json",
+        "tokenizer/tokenizer.json",
+        "tokenizer/tokenizer_config.json",
+        "tokenizer/vocab.json",
+        "tokenizer_2/added_tokens.json",
+        "tokenizer_2/special_tokens_map.json",
+        "tokenizer_2/tokenizer_config.json",
+        "vae/config.json",
+        "vae/diffusion_pytorch_model.safetensors",
+        "image_encoder/config.json",
+        "image_encoder/model.safetensors",
+        "feature_extractor/preprocessor_config.json",
+        "scheduler/scheduler_config.json",
+        "guider/guider_config.json"
+      ],
+      "unresolved_shard_sets": {}
+    }
+  }
+}
