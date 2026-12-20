@@ -720,6 +720,66 @@ skipped (the 4th is the anime checkpoint smoke test, which skips until the model
 - **Not done here:** no `setup.py` stage entry (the film stage has no models to train); P7's two
   finished scenes wait for P5 stills and P6 clips.
 
+## 2026-12-19: animate stage built for one A100 session (P6 code; Shreya approved the build)
+
+Branch `feature/animate`. Nothing ran on a GPU yet; every number below is from the HF API, a model
+card or diffusers source read on 2026-12-19, or is marked inferred.
+
+- **Lineup in code** (`scripts/animate/models.py`, `LINEUP`): `ltx25-22b-distilled`
+  (`Lightricks/LTX-2.5-Diffusers`, `LTX2ImageToVideoPipeline`, 8 distilled sigmas, guidance 1, 960x544,
+  8k+1 frames, 24 fps), `wan21-vace-14b` (`WanVACEPipeline`, keyframe + grey frames + mask as in
+  diffusers PR #11582, UniPC flow_shift 3.0, 30 steps, guidance 5, 832x480, 4k+1, 16 fps) and
+  `hunyuan15-i2v-480p-distilled` (`HunyuanVideo15ImageToVideoPipeline`, 12 steps, size from the
+  image, 4k+1, 24 fps). Classes checked against diffusers main 0a0bdb3. The October entries stay in
+  `VIDEO_MODELS`, marked retired, so older code and results still resolve.
+- **Download sizes** (`data/outputs/animate_model_files.json`, HF API file list, only the folders the
+  pipeline loads): LTX-2.5 **70.1 GB** of a 174.4 GB repo, Wan VACE **75.1 GB**, Hunyuan 480p I2V
+  step-distilled **34.6 GB**. LTX is an upper bound: the repo holds two transformer shard sets (37.98
+  and 37.99 GB) and two connector sets, and its shard index answers 403 until the license gate is
+  accepted, so the code downloads the set the index names and refuses to guess.
+- **Hunyuan variant:** the step-distilled 480p I2V (bf16 transformer 16.7 GB, 12 steps) over the base
+  480p I2V (fp32 transformer 33.3 GB, 54.2 GB repo). Cheaper to fetch and to run; the trade is that
+  distillation may soften motion (inferred), which the camera grader would show.
+- **LTX settings:** single stage, distilled, no prompt enhancer (its weights are not fetched). The 7
+  LTX camera LoRAs are trained on LTX-2 (19B), not 2.5, so **all three models get the camera move by
+  prompt only**. Keyframe-only conditioning for all three (VACE reference images and LTX Ingredients
+  are later options).
+- **Layout-To-Render is out of scope for this bake-off** (resolves the Open item). From its card it
+  is a video-to-video IC-LoRA that needs a 3D layout clip (Blender or Unreal playblast), sizes
+  divisible by 64 and a two-stage pass in `ltx_pipelines` or ComfyUI. That is a new input type and a
+  new runtime, not a tier of image-to-video.
+- **Fit on a 40 GB A100 (inferred from file sizes, the probe measures it):** LTX transformer ~38 GB in
+  bf16 fills the card, so it starts with sequential CPU offload; Wan transformer ~31.6 GB bf16 (63.3 GB
+  fp32 files) starts with model offload; Hunyuan 16.7 GB starts with model offload. Each falls back
+  to the next plan on CUDA OOM. Risk: sequential offload keeps ~70 GB of LTX weights in CPU RAM against
+  ~83 GB on a High-RAM Colab (inferred).
+- **Timing probe first** (`timing_probe.py`): one clip per model on shot S02_01 (LS, dolly right,
+  one character), seconds per clip, peak VRAM, frames, size. A `.started` marker stops a runtime crash
+  from looping. **Pick rule:** the 2 fastest models (seconds per second of video) that finished and
+  peaked under 40 GB; ties by lineup order.
+- **Reduced bake-off shots** (`bakeoff.pick_reduced_shots`): 10 of the 20 `video_subset` shots, 2 per
+  shot scale, greedy on the rarest graded move, then shots with a character, then file order:
+  S01_04, S02_01, S02_02, S02_03, S03_04, S04_02, S04_04, S07_01, S07_02, S07_03. All 7 graded move
+  classes, 8 of 10 with a character. 2 models x 2 modes x 10 shots = 40 clips.
+- **Clip length** (`clip_length.py`): the shot's `duration_s`, at least 3 s, rounded up to the model's
+  frame rule and capped at its maximum (LTX 241, Wan 81, Hunyuan 121 frames). The eval set has no
+  durations, so every bake-off clip is the 3 s minimum (LTX 73, Wan 49, Hunyuan 73 frames).
+- **Metrics** (`evaluate_bakeoff.py`): camera grader accuracy and macro-F1, SSIM between frames and
+  SSIM resampled to 8 fps (so 16 and 24 fps clips are compared on one time grid), character identity
+  (YOLOX-L person crop + CLIP ViT-L/14, mean cosine to the first frame x 100, `identity.py`), seconds per
+  clip and per video second. **Winner per mode:** camera accuracy, then identity, then speed.
+- **Tiers on the winner:** Ken Burns and flow interpolation on the same shots, at the winner's fps,
+  size and frame counts; the deep learning tier reuses the winner's bake-off clips. `tiers_table`
+  refuses to build if any tier misses a clip, so n is equal by construction.
+- **Input contract** (`keyframes.py`): `<keyframes>/<mode>/<shot_id>.png` (jpg and webp accepted) plus
+  the story JSON. The CPU smoke run makes placeholder keyframes (noise, a head and a body per person);
+  the probe may also use one if the real keyframe is missing (diffusion cost does not depend on the
+  picture), and the record says `keyframe_source: placeholder`.
+- **Storage:** no Google Drive. `colab_animate.run_animate` pushes each step to the private HF repo
+  (`runs/a100/animate/`): result JSONs, the probe, H.264 clips (libx264 CRF 18) and misprediction
+  strips. Weights are never pushed; trailer and anime frames are never read.
+
 ## Open
 
-- Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.
+- ~~Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.~~
+  Not for the bake-off (2026-12-19 above); a later option once a layout source exists.
