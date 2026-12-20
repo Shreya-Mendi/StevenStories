@@ -1,5 +1,5 @@
 # Core: data, classical models, tests. Stage-specific packages (torch, transformers, diffusers,
-# mlx-lm, edge-tts, fastapi) get added when their stage starts.
+# mlx-lm, edge-tts) get added when their stage starts.
 numpy>=2.1
 pandas>=2.2
 scikit-learn>=1.5
@@ -17,3 +17,6 @@ matplotlib>=3.9
 torch>=2.4
 torchvision>=0.19
 transformers>=4.57
+# The app (main.py, studio/): a small web server.
+fastapi>=0.115
+uvicorn>=0.30

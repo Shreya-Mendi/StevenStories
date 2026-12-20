@@ -627,6 +627,43 @@ skipped (the 4th is the anime checkpoint smoke test, which skips until the model
 - **Open craft note for Shreya:** the replanned scene has no shot of the snip itself (scissors raised,
   then the window opens), so the climax happens between cuts.
 
+## 2026-12-19: the app, first build (P9 code; Shreya approved the parallel build: "paralellize the other stages that are not done yet and conitinue")
+
+- **Names.** The server code is `scripts/producer/` (the desk takes each request, `fallbacks`,
+  `framing`, `references`, `screening`, `plain_words`, `rehearsal`) and the front end is `studio/`, a
+  hand-written page with no build step. `main.py` only wires routes to the desk. FastAPI and uvicorn
+  were already in the venv, so nothing was installed; both are now in `requirements.txt`.
+- **Three Claude modes.** Connected when `ANTHROPIC_API_KEY` is set (real client, run JSON written
+  through `make_story.save`). Offline without it: every Claude step says so in words and offers the
+  fallback from the plan (paste your own script, plan the shots by rules). Rehearsal
+  (`STEVEN_REHEARSAL=1`): a FakeClient that answers every schema with canned text at $0.00 and writes
+  no run JSON, so trying the screens never touches `data/outputs/`.
+- **Plan by rules.** The fallback shot plan is one long establishing shot, then one shot per line
+  of dialogue (medium the first time a speaker talks, close-up after), voice-over riding on the
+  shot before, and a closing medium shot if action follows the last line. It goes through the same
+  `check_shots` and `finish_shots` as Claude's plan. Pasted scripts get a card built by the rules
+  scene card; time of day uses `heading_time_of_day`, with CONTINUOUS and LATER carrying the last one.
+  Copy rate against example scenes is left empty for pasted scenes (there were none).
+- **Framing check.** Runs the two shot-size graders on CPU when asked, caches the probabilities in
+  `stories/<slug>/framing.json` keyed by still file size and mtime, and shows only words. Cut-off for
+  "the check is not sure": top probability under 0.6 (my pick, not tuned). Track record sentences read
+  the logged test JSONs. The anime test summary lives only on `feature/shotcheck-anime` (fbec582); I
+  did not merge that branch, so until it lands the anime track record line is hidden. Both
+  checkpoints load through `train_deep_learning.load_checkpoint`, the same loader on both branches.
+- **References.** Shown as the depth map or a pose drawing (`contact_sheet.pose_image`), never the
+  trailer frame. The app reads `stories/<slug>/references.json` and the query JSON for candidate
+  counts.
+- **Media lookup.** Stills and clips: `stories/<slug>/{stills,clips}/<shot_id>.*`, then
+  `data/outputs/media/<slug>/{stills,clips}/`. Films: `data/outputs/media/<slug>*.mp4`, ranked
+  finished film, scene, animatic. This is my guess at the convention; the stills and animate stages
+  may write elsewhere, and then `scripts/producer/screening.py` is the one place to change.
+- **Wikidata guard.** `screenplay.scene_index` calls `fetch_genres`, which goes to Wikidata when
+  `data/raw/wikidata/genres.csv` is missing (relative to the working directory). The desk checks for
+  that file first and refuses the write step in words instead of fetching.
+- **Tables.** `make_figures.py` now writes story cost and scene tables from
+  `story_<slug>_run.json`, and reference tables from `reference_index.json` and
+  `reference_*_queries.json`, skipping any that are missing.
+
 ## Open
 
 - Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.
