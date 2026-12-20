@@ -1,0 +1,157 @@
+{
+  "stage": "shotcheck",
+  "model": "anime_labels",
+  "split": "test",
+  "n": {
+    "compared": 78,
+    "both_kept": 71
+  },
+  "metrics": {
+    "kappa_5": 0.5855,
+    "kappa_3": 0.6663,
+    "accuracy_5": 0.6901,
+    "accuracy_3": 0.7746
+  },
+  "config": {},
+  "seed": null,
+  "seconds": 1.43,
+  "git_commit": null,
+  "code_sha256": "439e203b53947e0a8964f2a7cde5b6af21c7939c15dbc03c955e7fe6b429b742",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_labels.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T04:42:32-0500",
+  "trust_kappa": 0.7,
+  "trusted": false,
+  "forced": true,
+  "agreement_on_test": {
+    "frames_compared": 78,
+    "frames_both_kept": 71,
+    "dropped_by_human_only": 3,
+    "dropped_by_model_only": 1,
+    "dropped_by_both": 3,
+    "confusion_6x6": {
+      "labels": [
+        "ECS",
+        "CS",
+        "MS",
+        "FS",
+        "LS",
+        "DROP"
+      ],
+      "rows_human_cols_model": [
+        [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          8,
+          18,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          3,
+          12,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          5,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    "accuracy_5": 0.6901,
+    "kappa_5": 0.5855,
+    "kappa_5_ci95": [
+      0.4369,
+      0.7218
+    ],
+    "weighted_kappa_5": 0.6985,
+    "weighted_kappa_5_ci95": [
+      0.5799,
+      0.8051
+    ],
+    "classes_apart": {
+      "0": 49,
+      "1": 19,
+      "2+": 3
+    },
+    "accuracy_3": 0.7746,
+    "kappa_3": 0.6663,
+    "human_class_counts": {
+      "ECS": 2,
+      "CS": 14,
+      "MS": 30,
+      "FS": 18,
+      "LS": 7
+    },
+    "model_class_counts": {
+      "ECS": 6,
+      "CS": 21,
+      "MS": 21,
+      "FS": 16,
+      "LS": 7
+    }
+  },
+  "test_labels": "her blind labels, revised on 25 frames after reviewing disagreements",
+  "revised_frames": 25,
+  "split_sizes": {
+    "test": 74,
+    "train": 2262,
+    "val": 452
+  },
+  "split_class_counts": {
+    "test": {
+      "ECS": 5,
+      "CS": 22,
+      "MS": 22,
+      "FS": 16,
+      "LS": 9
+    },
+    "train": {
+      "ECS": 187,
+      "CS": 605,
+      "MS": 577,
+      "FS": 558,
+      "LS": 335
+    },
+    "val": {
+      "ECS": 43,
+      "CS": 130,
+      "MS": 100,
+      "FS": 119,
+      "LS": 60
+    }
+  }
+}

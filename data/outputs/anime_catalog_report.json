@@ -1,0 +1,213 @@
+{
+  "stage": "shotcheck",
+  "model": "anime_catalog",
+  "split": "all",
+  "n": {
+    "clips": 3293,
+    "tars": 19
+  },
+  "metrics": {},
+  "config": {
+    "cap_per_franchise": 12,
+    "max_tar_gb": 1000000000.0,
+    "target": 3200,
+    "exclude_tags": [
+      "cgi",
+      "eastern",
+      "flipbook",
+      "genga",
+      "layout",
+      "live action",
+      "production materials",
+      "rotoscope",
+      "settei",
+      "sprite",
+      "stop motion",
+      "storyboard",
+      "title animation",
+      "western"
+    ]
+  },
+  "seed": 0,
+  "seconds": 9.97,
+  "git_commit": null,
+  "code_sha256": "2c9ce59c0affb0d97575759faadaa9e8800ed5d5e073a1eae214da8910a0327b",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_catalog.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-17T11:49:51-0500",
+  "filter_steps": {
+    "posts": 240242,
+    "video": 154309,
+    "safe": 149560,
+    "has_series": 148915,
+    "finished_japanese_2d": 120390,
+    "has_character_tag": 65871
+  },
+  "franchises_all_eligible": 3449,
+  "largest_franchises_by_series_tags": [
+    [
+      "precure",
+      108
+    ],
+    [
+      "pokemon",
+      99
+    ],
+    [
+      "one piece",
+      77
+    ],
+    [
+      "lupin iii",
+      75
+    ],
+    [
+      "gundam",
+      68
+    ]
+  ],
+  "tars": [
+    8,
+    26,
+    39,
+    53,
+    67,
+    80,
+    108,
+    122,
+    135,
+    149,
+    163,
+    176,
+    190,
+    204,
+    217,
+    231,
+    245,
+    258,
+    272
+  ],
+  "tars_gb": 98.07,
+  "network_gb_estimate": 26.0,
+  "clips_in_tars_before_cap": 5298,
+  "clips_chosen": 3293,
+  "franchises_chosen": 726,
+  "years_chosen": {
+    "2014": 54,
+    "2016": 90,
+    "2017": 65,
+    "2018": 122,
+    "2019": 439,
+    "2020": 405,
+    "2021": 439,
+    "2022": 688,
+    "2023": 618,
+    "2024": 373
+  },
+  "top_general_tags_chosen": [
+    [
+      "animated",
+      3293
+    ],
+    [
+      "character acting",
+      2358
+    ],
+    [
+      "effects",
+      1360
+    ],
+    [
+      "smears",
+      805
+    ],
+    [
+      "hair",
+      690
+    ],
+    [
+      "fabric",
+      573
+    ],
+    [
+      "running",
+      541
+    ],
+    [
+      "smoke",
+      530
+    ],
+    [
+      "creatures",
+      429
+    ],
+    [
+      "liquid",
+      416
+    ],
+    [
+      "fighting",
+      405
+    ],
+    [
+      "debris",
+      278
+    ],
+    [
+      "background animation",
+      238
+    ],
+    [
+      "animals",
+      210
+    ],
+    [
+      "sports",
+      168
+    ]
+  ],
+  "top_franchises_chosen": [
+    [
+      "eureka seven series",
+      12
+    ],
+    [
+      "you're under arrest",
+      12
+    ],
+    [
+      "nichijou",
+      12
+    ],
+    [
+      "hyouka",
+      12
+    ],
+    [
+      "shakunetsu no takkyu musume",
+      12
+    ],
+    [
+      "gridman",
+      12
+    ],
+    [
+      "final fantasy",
+      12
+    ],
+    [
+      "precure",
+      12
+    ],
+    [
+      "air",
+      12
+    ],
+    [
+      "haikyuu!! series",
+      12
+    ]
+  ]
+}

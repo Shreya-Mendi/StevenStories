@@ -1,0 +1,192 @@
+{
+  "stage": "shotcheck",
+  "model": "anime_frames",
+  "split": "all",
+  "n": {
+    "kept": 3283,
+    "tried": 3293
+  },
+  "metrics": {},
+  "config": {
+    "cut_corr": 0.6,
+    "min_shot_frames": 6,
+    "black_p99": 20,
+    "flat_std": 6.0,
+    "max_side": 640,
+    "max_frames": 3000
+  },
+  "seed": null,
+  "seconds": 8189.2,
+  "git_commit": null,
+  "code_sha256": "894cecdbe6a1b6c3d2b5feb6829a690d9430568c880f20718cb2800f0e12c27a",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_frames.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-17T14:06:47-0500",
+  "clips_in_catalog": 3293,
+  "clips_tried": 3293,
+  "kept": 3283,
+  "dropped_by_reason": {
+    "black": 3,
+    "flat": 7
+  },
+  "not_found_in_tar": 0,
+  "clip_gb_streamed": 25.85,
+  "median_frames_per_clip": 511.0,
+  "median_shots_per_clip": 6.0,
+  "tar_stats": [
+    {
+      "tar": 8,
+      "wanted": 54,
+      "todo": 54,
+      "found": 54,
+      "headers": 601,
+      "seconds": 384.3
+    },
+    {
+      "tar": 26,
+      "wanted": 90,
+      "todo": 90,
+      "found": 90,
+      "headers": 687,
+      "seconds": 629.3
+    },
+    {
+      "tar": 39,
+      "wanted": 65,
+      "todo": 65,
+      "found": 65,
+      "headers": 469,
+      "seconds": 483.8
+    },
+    {
+      "tar": 53,
+      "wanted": 122,
+      "todo": 122,
+      "found": 122,
+      "headers": 677,
+      "seconds": 774.2
+    },
+    {
+      "tar": 67,
+      "wanted": 117,
+      "todo": 117,
+      "found": 117,
+      "headers": 701,
+      "seconds": 794.6
+    },
+    {
+      "tar": 80,
+      "wanted": 163,
+      "todo": 163,
+      "found": 163,
+      "headers": 1035,
+      "seconds": 1161.0
+    },
+    {
+      "tar": 108,
+      "wanted": 202,
+      "todo": 202,
+      "found": 202,
+      "headers": 1271,
+      "seconds": 1567.3
+    },
+    {
+      "tar": 122,
+      "wanted": 170,
+      "todo": 170,
+      "found": 170,
+      "headers": 1279,
+      "seconds": 1473.1
+    },
+    {
+      "tar": 135,
+      "wanted": 192,
+      "todo": 192,
+      "found": 192,
+      "headers": 1255,
+      "seconds": 1438.1
+    },
+    {
+      "tar": 149,
+      "wanted": 204,
+      "todo": 204,
+      "found": 204,
+      "headers": 1167,
+      "seconds": 1848.7
+    },
+    {
+      "tar": 163,
+      "wanted": 235,
+      "todo": 235,
+      "found": 235,
+      "headers": 1439,
+      "seconds": 2722.9
+    },
+    {
+      "tar": 176,
+      "wanted": 244,
+      "todo": 244,
+      "found": 244,
+      "headers": 1379,
+      "seconds": 2152.1
+    },
+    {
+      "tar": 190,
+      "wanted": 241,
+      "todo": 241,
+      "found": 241,
+      "headers": 1523,
+      "seconds": 1971.8
+    },
+    {
+      "tar": 204,
+      "wanted": 203,
+      "todo": 203,
+      "found": 203,
+      "headers": 1459,
+      "seconds": 1765.6
+    },
+    {
+      "tar": 217,
+      "wanted": 277,
+      "todo": 277,
+      "found": 277,
+      "headers": 1689,
+      "seconds": 1961.4
+    },
+    {
+      "tar": 231,
+      "wanted": 173,
+      "todo": 173,
+      "found": 173,
+      "headers": 1551,
+      "seconds": 1011.0
+    },
+    {
+      "tar": 245,
+      "wanted": 185,
+      "todo": 185,
+      "found": 185,
+      "headers": 1547,
+      "seconds": 753.7
+    },
+    {
+      "tar": 258,
+      "wanted": 214,
+      "todo": 214,
+      "found": 214,
+      "headers": 1705,
+      "seconds": 752.0
+    },
+    {
+      "tar": 272,
+      "wanted": 142,
+      "todo": 142,
+      "found": 142,
+      "headers": 1749,
+      "seconds": 582.9
+    }
+  ]
+}

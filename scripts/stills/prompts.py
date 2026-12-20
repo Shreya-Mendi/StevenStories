@@ -21,6 +21,20 @@ Two prompt formats:
     full body, wide shot, from above, from below, dutch angle, straight-on, depth of field, bokeh).
 
 Negative prompts go only to models whose card uses them (see models.py, uses_negative_prompt).
+
+Two additions for the plan-v2 stills stage (2026-12-19):
+  - triggers: the deep tier's per-character LoRAs were trained on captions that start with a rare
+    trigger word (character_sheets.trigger_word). Passing {character key: trigger} puts that word next
+    to each character in frame, the DreamBooth way of naming a learned identity.
+  - look: a generated story carries the whole film's look (palette, light). It goes at the END of the
+    cinematic prompt, so SDXL's 77-token text encoders still read the shot size, which comes first.
+
+Two more for the first film (2026-12-19), where character consistency comes from the prompt alone:
+  - each character's tags go in verbatim, the same words in every shot they are in. Only the count
+    tags (1boy, 2girls, no humans) are lifted out of a character's list, because they describe the
+    frame, not the character, and repeating tags shared by two characters is allowed.
+  - characters whose own tags say "no humans" (round-one's knitted doll) are not counted as a girl or
+    a boy: "1girl" would make Animagine draw a human child.
 """
 
 import re
@@ -116,9 +130,10 @@ def naive_prompt(shot: dict, style: str, story: dict | None = None) -> str:
     return f"{NAIVE_LEAD[style]} {shot['beat']}{tail}"
 
 
-def cinematic_prompt(shot: dict, style: str, story: dict | None = None) -> str:
-    """Director-of-photography prompt in full sentences (FLUX.2, Qwen-Image, Z-Image)."""
+def cinematic_prompt(shot: dict, style: str, story: dict | None = None, triggers: dict | None = None) -> str:
+    """Director-of-photography prompt in full sentences (Qwen-Image, Z-Image, SDXL base)."""
     story = _story(story)
+    triggers = triggers or {}
     scene = scene_of(shot, story)
     scale = SCALE_PHRASE_EMPTY_LS if shot["scale"] == "LS" and not shot["characters"] \
         else SCALE_PHRASE[shot["scale"]]
@@ -131,18 +146,34 @@ def cinematic_prompt(shot: dict, style: str, story: dict | None = None) -> str:
     ]
     for cid in shot["characters"]:
         c = story["characters"][cid]
-        parts.append(f"{c['name']} is {c['description']}.")
+        name = f"{c['name']}, {triggers[cid]}," if cid in triggers else c["name"]
+        parts.append(f"{name} is {c['description'].rstrip('.')}.")
     parts += [
         f"Action: {shot['beat']}",
-        f"Lighting: {shot['lighting']}.",
-        f"Composition: {shot['composition']}.",
-        f"Mood: {shot['mood']}.",
+        f"Lighting: {shot['lighting'].rstrip('.')}.",
+        f"Composition: {shot['composition'].rstrip('.')}.",
+        f"Mood: {shot['mood'].rstrip('.')}.",
     ]
+    if story.get("look"):
+        parts.append(f"Look: {story['look'].rstrip('.')}.")
     return " ".join(parts)
 
 
+COUNT_TAG = re.compile(r"^(\d+(girl|boy|other)s?|no humans)$")
+
+
+def is_human(character: dict) -> bool:
+    """A character whose own tags say "no humans" (a doll, an animal) is not a person in the frame."""
+    return "no humans" not in character.get("anime_tags", [])
+
+
+def character_tags(character: dict) -> list[str]:
+    """A character's look, word for word the same in every shot; count tags are the frame's, not theirs."""
+    return [t for t in character["anime_tags"] if not COUNT_TAG.match(t)]
+
+
 def _count_tags(shot: dict, story: dict) -> list[str]:
-    genders = [story["characters"][c]["gender"] for c in shot["characters"]]
+    genders = [story["characters"][c]["gender"] for c in shot["characters"] if is_human(story["characters"][c])]
     girls, boys = genders.count("female"), genders.count("male")
     tags = []
     if girls:
@@ -175,26 +206,28 @@ def _action_phrase(shot: dict, story: dict) -> str:
     return text[0].lower() + text[1:]
 
 
-def animagine_tags(shot: dict, story: dict | None = None) -> str:
+def animagine_tags(shot: dict, story: dict | None = None, triggers: dict | None = None) -> str:
     """Cinematic tier in Animagine XL 4.0 tag order: count, series, rating, everything else, quality."""
     story = _story(story)
+    triggers = triggers or {}
     scene = scene_of(shot, story)
-    tags = _count_tags(shot, story) + [ANIMAGINE_SERIES, ANIMAGINE_RATING]
+    head = _count_tags(shot, story) + [ANIMAGINE_SERIES, ANIMAGINE_RATING]
+    looks = []
     for cid in shot["characters"]:
-        tags += story["characters"][cid]["anime_tags"]
-    tags += SCALE_TAGS[shot["scale"]] + ANGLE_TAGS[shot["angle"]] + LENS_TAGS[shot["lens"]]
+        looks += ([triggers[cid]] if cid in triggers else []) + character_tags(story["characters"][cid])
+    tags = SCALE_TAGS[shot["scale"]] + ANGLE_TAGS[shot["angle"]] + LENS_TAGS[shot["lens"]]
     if shot["scale"] == "LS" and not shot["characters"]:
         tags.append("scenery")
     tags += ["indoors" if shot["int_ext"] == "INT" else "outdoors", shot["time_of_day"].lower()]
     tags += scene["setting_tags"]
     tags.append(_action_phrase(shot, story))
     tags += _tagify(shot["lighting"]) + _tagify(shot["mood"])
-    seen, ordered = set(), []
-    for t in tags:
+    seen, ordered = set(head) | set(looks), []
+    for t in tags:                      # the frame's tags never repeat a character's or each other
         if t not in seen:
             seen.add(t)
             ordered.append(t)
-    return ", ".join(ordered) + ", " + ANIMAGINE_QUALITY
+    return ", ".join(head + looks + ordered) + ", " + ANIMAGINE_QUALITY
 
 
 def negative_prompt(style: str, prompt_format: str = "natural") -> str:
@@ -202,10 +235,11 @@ def negative_prompt(style: str, prompt_format: str = "natural") -> str:
 
 
 def build_prompt(shot: dict, style: str, tier: str, prompt_format: str = "natural",
-                 uses_negative: bool = False, story: dict | None = None) -> dict:
+                 uses_negative: bool = False, story: dict | None = None, triggers: dict | None = None) -> dict:
     """{"prompt", "negative_prompt"} for one shot, style, tier and model prompt format.
 
     The negative prompt is the same for both tiers, so the tier comparison only changes the prompt.
+    triggers (cinematic tier only): {character key: LoRA trigger word} for the deep tier.
     """
     if style not in STYLES or tier not in TIERS or prompt_format not in FORMATS:
         raise ValueError(f"unknown style/tier/format: {style}/{tier}/{prompt_format}")
@@ -214,8 +248,8 @@ def build_prompt(shot: dict, style: str, tier: str, prompt_format: str = "natura
     if tier == "naive":
         prompt = naive_prompt(shot, style, story)
     elif prompt_format == "tags":
-        prompt = animagine_tags(shot, story)
+        prompt = animagine_tags(shot, story, triggers)
     else:
-        prompt = cinematic_prompt(shot, style, story)
+        prompt = cinematic_prompt(shot, style, story, triggers)
     return {"prompt": prompt,
             "negative_prompt": negative_prompt(style, prompt_format) if uses_negative else None}
