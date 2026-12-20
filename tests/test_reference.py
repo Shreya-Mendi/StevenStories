@@ -130,6 +130,7 @@ def test_names_become_tag_nouns_once():
     assert q == ("the girl in the red raincoat hands the inspector in the yellow coat the key while "
                  "the inspector in the yellow coat stares at the girl in the red raincoat's coat.")
     assert R.query_text("A quiet park at night.", CAST) == "A quiet park at night."
+    assert R.query_text("Inspector Mara Okafor arrives.", CAST) == "the inspector in the yellow coat arrives."
 
 
 def test_people_come_from_the_planner_or_the_cast():
@@ -169,3 +170,21 @@ def test_contact_sheet_picks_per_scale_in_story_order():
     assert [r["shot_id"] for r in C.pick(res, 2)] == [1, 0, 2, 4]
     from PIL import Image
     assert C.fit(Image.new("RGB", (1920, 800))).size == C.PANEL
+
+
+def test_a_frame_goes_to_one_shot_only():
+    idx = index_table()
+    emb = np.eye(5, dtype=np.float32)
+    shots = [{"id": f"S01_0{i}", "scale": "MS", "people_in_frame": 2, "beat": "b", "characters": []} for i in (1, 2, 3)]
+    story = {"shots": shots, "characters": {}}
+    text = np.array([0, 0.2, 0.9, 0, 0], np.float32)
+    res = R.find_all(story, idx, emb, lambda qs: np.stack([text] * len(qs)))
+    assert [r["refs"][0]["ref_id"] for r in res] == ["c", "b", "c"]      # pool of two: the third must reuse
+    assert [r["skipped_used"] for r in res] == [0, 1, 0]
+
+
+def test_frames_too_dark_for_structure_stay_out_unless_nothing_else_matches():
+    idx = index_table().assign(mean_gray=[80, 9, 80, 9, 80])
+    assert "b" not in set(R.candidates(idx, "MS", 2)[0].ref_id)
+    only = idx[idx.label5 == "ECS"]
+    assert set(R.candidates(idx.assign(mean_gray=9), only.label5.iloc[0], 0)[0].ref_id) == set(only.ref_id)

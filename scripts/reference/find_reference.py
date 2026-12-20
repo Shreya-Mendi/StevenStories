@@ -29,6 +29,12 @@ from scripts.stills import shot_list
 from src.almighty.runlog import save_results
 
 TOP_K = 5
+# Frames darker than this mean gray (0 to 255) stay out of the pool unless nothing else matches.
+# CLIP pairs night and rain beats with dark frames (eval top picks: 7 of 50 below mean gray 20,
+# against 177 of 2,813 in the index), but the reference is there for its structure, and below 15
+# the person detector finds a person in 83.8% of CS and MS frames, against 97 to 99% in every
+# brighter bin (2026-12-19, n=1,241). Night lighting comes from the prompt instead.
+MIN_GRAY = 15
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -42,6 +48,8 @@ def aliases(key: str, character: dict) -> list[str]:
             out.add(parts[-1])
             if character.get("title"):
                 out.add(f"{character['title']} {parts[-1]}")
+        if character.get("title"):
+            out.add(f"{character['title']} {' '.join(parts)}")
     return [a for a in out if len(a) > 1]
 
 
@@ -66,6 +74,8 @@ def bucket(n: int, scale: str) -> int:
 
 def candidates(index: pd.DataFrame, scale: str, people: int) -> tuple[pd.DataFrame, str]:
     same = index[index.label5 == scale]
+    if "mean_gray" in same and (same.mean_gray >= MIN_GRAY).any():
+        same = same[same.mean_gray >= MIN_GRAY]
     want = bucket(people, scale)
     got = same.people.map(lambda k: bucket(k, scale))
     for level, mask in (("exact", got == want), ("near", (got - want).abs() <= 1)):
@@ -75,14 +85,18 @@ def candidates(index: pd.DataFrame, scale: str, people: int) -> tuple[pd.DataFra
 
 
 def rank(index: pd.DataFrame, image_emb: np.ndarray, shot: dict, text_emb: np.ndarray, query: str,
-         k: int = TOP_K) -> dict:
+         k: int = TOP_K, used: set[str] = frozenset()) -> dict:
+    """Top k of the pool by cosine, skipping frames an earlier shot of the story already took."""
     people = planned_people(shot)
     pool, level = candidates(index, shot["scale"], people)
     sims = image_emb[pool.index.to_numpy()] @ text_emb
-    order = np.argsort(-sims, kind="stable")[:k]
+    order = np.argsort(-sims, kind="stable")
+    fresh = [j for j in order if pool.ref_id.iloc[j] not in used]
+    skipped = int(np.flatnonzero(np.isin(order, fresh))[0]) if fresh else 0
+    order = (fresh or list(order))[:k]
     return {"shot_id": shot["id"], "scale": shot["scale"], "people": people, "beat": shot["beat"],
             "query": query, "size_pool": int((index.label5 == shot["scale"]).sum()), "candidates": len(pool),
-            "fallback": level,
+            "fallback": level, "skipped_used": skipped,
             "refs": [{"ref_id": pool.ref_id.iloc[j], "film": pool.film.iloc[j], "clip": round(float(sims[j]), 4),
                       "people": int(pool.people.iloc[j])} for j in order]}
 
@@ -97,9 +111,16 @@ def load_index(out: Path = OUT) -> tuple[pd.DataFrame, np.ndarray]:
 
 
 def find_all(story: dict, index: pd.DataFrame, image_emb: np.ndarray, embed_texts) -> list[dict]:
+    """One reference per shot, in story order. A frame goes to one shot only: the 2026-12-19 first
+    run gave round-one's three medium shots the same frame, which would give three stills one layout."""
     queries = [query_text(s["beat"], story["characters"]) for s in story["shots"]]
     texts = embed_texts(queries)
-    return [rank(index, image_emb, s, t, q) for s, t, q in zip(story["shots"], texts, queries)]
+    used, out = set(), []
+    for s, t, q in zip(story["shots"], texts, queries):
+        r = rank(index, image_emb, s, t, q, used=used)
+        used.add(r["refs"][0]["ref_id"])
+        out.append(r)
+    return out
 
 
 def summarize(results: list[dict]) -> dict:
@@ -109,6 +130,7 @@ def summarize(results: list[dict]) -> dict:
             "median_top1_clip": round(float(np.median([r["refs"][0]["clip"] for r in results])), 4),
             "median_candidates": float(np.median([r["candidates"] for r in results])),
             "top1_frames_reused": len(top1) - len(set(top1)),
+            "shots_that_skipped_a_used_frame": sum(r.get("skipped_used", 0) > 0 for r in results),
             "top1_films": len({r["refs"][0]["film"] for r in results}),
             "by_scale": {c: sum(r["scale"] == c for r in results) for c in CLASSES}}
 
@@ -133,7 +155,7 @@ def main(argv=None):
                             "fallback": r["fallback"]} for r in results}, indent=1))
     save_results(f"reference_{a.slug}_queries", stage="reference", model=f"{CLIP_MODEL_ID} text-image cosine",
                  split="index: train+val middle frames", n={"shots": len(results), "index": len(index)},
-                 metrics=metrics, code_files=[Path(__file__)], config={"top_k": TOP_K, "story": str(a.story)},
+                 metrics=metrics, code_files=[Path(__file__)], config={"top_k": TOP_K, "min_gray": MIN_GRAY, "story": str(a.story)},
                  extra={"shots": results})
     for r in results:
         t = r["refs"][0]

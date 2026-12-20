@@ -1,0 +1,130 @@
+{
+  "stage": "reference",
+  "model": "openai/clip-vit-large-patch14 + yzd-v/DWPose (yolox_l.onnx, dw-ll_ucoco_384.onnx) + depth-anything/Depth-Anything-V2-Small-hf",
+  "split": "train+val middle frames",
+  "n": {
+    "frames": 2813,
+    "films": 664,
+    "by_split": {
+      "train": 2315,
+      "val": 498
+    }
+  },
+  "metrics": {
+    "per_class": {
+      "ECS": {
+        "n": 595,
+        "any_box": 0.7983,
+        "people": {
+          "0": 120,
+          "1": 388,
+          "2": 79,
+          "3": 8
+        },
+        "median_top_box_h": 0.9794
+      },
+      "CS": {
+        "n": 607,
+        "any_box": 0.9654,
+        "people": {
+          "0": 21,
+          "1": 337,
+          "2": 181,
+          "3": 68
+        },
+        "median_top_box_h": 0.9785
+      },
+      "MS": {
+        "n": 634,
+        "any_box": 0.9858,
+        "people": {
+          "0": 9,
+          "1": 227,
+          "2": 207,
+          "3": 191
+        },
+        "median_top_box_h": 0.9364
+      },
+      "FS": {
+        "n": 559,
+        "any_box": 0.8479,
+        "people": {
+          "0": 85,
+          "1": 183,
+          "2": 127,
+          "3": 164
+        },
+        "median_top_box_h": 0.5799
+      },
+      "LS": {
+        "n": 418,
+        "any_box": 0.2799,
+        "people": {
+          "0": 301,
+          "1": 65,
+          "2": 27,
+          "3": 25
+        },
+        "median_top_box_h": 0.0
+      }
+    },
+    "box_height_rises_LS_to_ECS": true,
+    "cropped_top_bottom": 0.4394,
+    "cropped_sides": 0.0299,
+    "picture_aspect": {
+      "min": 1.342,
+      "50%": 1.778,
+      "max": 2.5
+    }
+  },
+  "config": {
+    "bar_mean": 12,
+    "bar_p98": 24,
+    "person_score": 0.3,
+    "nms_iou": 0.45,
+    "main_height": 0.5,
+    "keypoint_score": 0.3,
+    "depth_width": 768
+  },
+  "seed": null,
+  "seconds": 1950.5,
+  "git_commit": "6ea1276aa58eae2219f92e95a35c41c51857c43e",
+  "code_sha256": "c8be5a02521ab46e37de4e2a90fbd8ab2dd6ccd1c98f95661d6056952e2d5bf3",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/scripts/reference/build_index.py",
+    "/Users/shreyamendi/almighty-steven/scripts/reference/frames.py",
+    "/Users/shreyamendi/almighty-steven/scripts/reference/people.py",
+    "/Users/shreyamendi/almighty-steven/scripts/stills/graders.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-19T23:01:38-0500",
+  "pass_seconds": {
+    "frames": 81.1,
+    "people": 878.9,
+    "depth": 653.6,
+    "clip": 336.9
+  },
+  "pass_info": {
+    "frames": {
+      "frames_measured": 14094
+    },
+    "people": {
+      "providers": [
+        "CPUExecutionProvider"
+      ]
+    },
+    "depth": {
+      "device": "mps"
+    },
+    "clip": {
+      "device": "mps",
+      "dim": 768
+    }
+  },
+  "weights_sha256": {
+    "openai/clip-vit-large-patch14/model.safetensors": "a2bf730a0c7debf160f7a6b50b3aaf3703e7e88ac73de7a314903141db026dcb",
+    "depth-anything/Depth-Anything-V2-Small-hf/model.safetensors": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70",
+    "yzd-v/DWPose/yolox_l.onnx": "7860ae79de6c89a3c1eb72ae9a2756c0ccfbe04b7791bb5880afabd97855a411",
+    "yzd-v/DWPose/dw-ll_ucoco_384.onnx": "724f4ff2439ed61afb86fb8a1951ec39c6220682803b4a8bd4f598cd913b1843"
+  }
+}

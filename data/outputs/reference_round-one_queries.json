@@ -1,0 +1,561 @@
+{
+  "stage": "reference",
+  "model": "openai/clip-vit-large-patch14 text-image cosine",
+  "split": "index: train+val middle frames",
+  "n": {
+    "shots": 12,
+    "index": 2813
+  },
+  "metrics": {
+    "shots": 12,
+    "fallback": {
+      "exact": 12,
+      "near": 0,
+      "any": 0
+    },
+    "median_top1_clip": 0.2104,
+    "median_candidates": 220.0,
+    "top1_frames_reused": 0,
+    "shots_that_skipped_a_used_frame": 3,
+    "top1_films": 11,
+    "by_scale": {
+      "ECS": 3,
+      "CS": 2,
+      "MS": 4,
+      "FS": 2,
+      "LS": 1
+    }
+  },
+  "config": {
+    "top_k": 5,
+    "min_gray": 15,
+    "story": "stories/round-one/story.json"
+  },
+  "seed": null,
+  "seconds": null,
+  "git_commit": "6ea1276aa58eae2219f92e95a35c41c51857c43e",
+  "code_sha256": "5e74029436f42f61d90a3a647263a273a159037da45d3adaa367de02afcde71a",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/scripts/reference/find_reference.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-19T23:05:04-0500",
+  "shots": [
+    {
+      "shot_id": "S01_01",
+      "scale": "LS",
+      "people": 1,
+      "beat": "Tetsuo knits his son's striped school scarf beside an empty child's desk as rain streaks the window.",
+      "query": "the old man in the gray cardigan and thick black glasses knits his son's striped school scarf beside an empty child's desk as rain streaks the window.",
+      "size_pool": 418,
+      "candidates": 65,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2122313_0004",
+          "film": "tt2122313",
+          "clip": 0.1967,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2222062_0020",
+          "film": "tt2222062",
+          "clip": 0.1938,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2251828_0024",
+          "film": "tt2251828",
+          "clip": 0.1884,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2066041_0011",
+          "film": "tt2066041",
+          "clip": 0.1884,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2246376_0016",
+          "film": "tt2246376",
+          "clip": 0.1807,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_02",
+      "scale": "ECS",
+      "people": 1,
+      "beat": "The lumpy finished doll blinks its button eyes and tugs Tetsuo's finger, red strand trailing to the needles.",
+      "query": "The lumpy finished doll blinks its button eyes and tugs the old man in the gray cardigan and thick black glasses's finger, red strand trailing to the needles.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2294929_0007",
+          "film": "tt2294929",
+          "clip": 0.2305,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2296709_0052",
+          "film": "tt2296709",
+          "clip": 0.2188,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2051831_0037",
+          "film": "tt2051831",
+          "clip": 0.2178,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2214997_0016",
+          "film": "tt2214997",
+          "clip": 0.2084,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2210587_0009",
+          "film": "tt2210587",
+          "clip": 0.2077,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_03",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Tetsuo's glasses slip from his face into his lap as he stares at the living doll.",
+      "query": "the old man in the gray cardigan and thick black glasses's glasses slip from his face into his lap as he stares at the living doll.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2194826_0060",
+          "film": "tt2194826",
+          "clip": 0.2232,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2215211_0009",
+          "film": "tt2215211",
+          "clip": 0.1982,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2032452_0025",
+          "film": "tt2032452",
+          "clip": 0.1964,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2075172_0068",
+          "film": "tt2075172",
+          "clip": 0.1932,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2285481_0029",
+          "film": "tt2285481",
+          "clip": 0.1895,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_04",
+      "scale": "ECS",
+      "people": 1,
+      "beat": "Ami wraps her stubby arms around Tetsuo's thumb and holds on.",
+      "query": "the tiny striped yarn doll with button eyes wraps her stubby arms around the old man in the gray cardigan and thick black glasses's thumb and holds on.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2032452_0003",
+          "film": "tt2032452",
+          "clip": 0.2359,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2024519_0077",
+          "film": "tt2024519",
+          "clip": 0.2287,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2186392_0029",
+          "film": "tt2186392",
+          "clip": 0.2206,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2084989_0057",
+          "film": "tt2084989",
+          "clip": 0.2149,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2010939_0027",
+          "film": "tt2010939",
+          "clip": 0.2128,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_05",
+      "scale": "MS",
+      "people": 1,
+      "beat": "At the kotatsu Tetsuo bows stiffly while Ami copies him and tips onto her face.",
+      "query": "At the kotatsu the old man in the gray cardigan and thick black glasses bows stiffly while the tiny striped yarn doll with button eyes copies him and tips onto her face.",
+      "size_pool": 634,
+      "candidates": 220,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2301900_0022",
+          "film": "tt2301900",
+          "clip": 0.2103,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2075172_0006",
+          "film": "tt2075172",
+          "clip": 0.2063,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2069100_0006",
+          "film": "tt2069100",
+          "clip": 0.1865,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2167056_0026",
+          "film": "tt2167056",
+          "clip": 0.1778,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2075263_0020",
+          "film": "tt2075263",
+          "clip": 0.1714,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_06",
+      "scale": "MS",
+      "people": 1,
+      "beat": "Ami hides behind a teacup while Tetsuo grumbles, looking the other way, the scarf in his lap shortened.",
+      "query": "the tiny striped yarn doll with button eyes hides behind a teacup while the old man in the gray cardigan and thick black glasses grumbles, looking the other way, the scarf in his lap shortened.",
+      "size_pool": 634,
+      "candidates": 220,
+      "fallback": "exact",
+      "skipped_used": 1,
+      "refs": [
+        {
+          "ref_id": "tt2112152_0014",
+          "film": "tt2112152",
+          "clip": 0.1828,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2075263_0020",
+          "film": "tt2075263",
+          "clip": 0.1813,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2292692_0034",
+          "film": "tt2292692",
+          "clip": 0.1779,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2246565_0059",
+          "film": "tt2246565",
+          "clip": 0.1775,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2075172_0006",
+          "film": "tt2075172",
+          "clip": 0.1773,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_07",
+      "scale": "FS",
+      "people": 0,
+      "beat": "Ami presses her button eyes to the rainy glass as the red yarn pulls taut.",
+      "query": "the tiny striped yarn doll with button eyes presses her button eyes to the rainy glass as the red yarn pulls taut.",
+      "size_pool": 559,
+      "candidates": 79,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2093995_0001",
+          "film": "tt2093995",
+          "clip": 0.1698,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2259858_0031",
+          "film": "tt2259858",
+          "clip": 0.1415,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2091947_0011",
+          "film": "tt2091947",
+          "clip": 0.139,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2186566_0033",
+          "film": "tt2186566",
+          "clip": 0.1388,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2188965_0008",
+          "film": "tt2188965",
+          "clip": 0.1382,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_08",
+      "scale": "MS",
+      "people": 1,
+      "beat": "Tetsuo lifts the scissors with shaking hands as Ami turns from the window toward him.",
+      "query": "the old man in the gray cardigan and thick black glasses lifts the scissors with shaking hands as the tiny striped yarn doll with button eyes turns from the window toward him.",
+      "size_pool": 634,
+      "candidates": 220,
+      "fallback": "exact",
+      "skipped_used": 1,
+      "refs": [
+        {
+          "ref_id": "tt2069100_0006",
+          "film": "tt2069100",
+          "clip": 0.2238,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2075263_0020",
+          "film": "tt2075263",
+          "clip": 0.2046,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2075172_0006",
+          "film": "tt2075172",
+          "clip": 0.2043,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2246565_0059",
+          "film": "tt2246565",
+          "clip": 0.2018,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2072029_0004",
+          "film": "tt2072029",
+          "clip": 0.2009,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_09",
+      "scale": "ECS",
+      "people": 1,
+      "beat": "Tetsuo snips the red thread.",
+      "query": "the old man in the gray cardigan and thick black glasses snips the red thread.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2194826_0013",
+          "film": "tt2194826",
+          "clip": 0.2566,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2111478_0019",
+          "film": "tt2111478",
+          "clip": 0.2488,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2084970_0032",
+          "film": "tt2084970",
+          "clip": 0.2282,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2215221_0036",
+          "film": "tt2215221",
+          "clip": 0.2258,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2024519_0077",
+          "film": "tt2024519",
+          "clip": 0.2238,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_10",
+      "scale": "FS",
+      "people": 0,
+      "beat": "The window opens to fresh sunlight and Ami waves before slipping out into the light.",
+      "query": "The window opens to fresh sunlight and the tiny striped yarn doll with button eyes waves before slipping out into the light.",
+      "size_pool": 559,
+      "candidates": 79,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2186566_0033",
+          "film": "tt2186566",
+          "clip": 0.1797,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2099673_0028",
+          "film": "tt2099673",
+          "clip": 0.1714,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2136847_0008",
+          "film": "tt2136847",
+          "clip": 0.1693,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2259858_0031",
+          "film": "tt2259858",
+          "clip": 0.1627,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2274172_0035",
+          "film": "tt2274172",
+          "clip": 0.1539,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_11",
+      "scale": "MS",
+      "people": 1,
+      "beat": "Wearing the last scrap of scarf, Tetsuo hesitates over his phone, then dials.",
+      "query": "Wearing the last scrap of scarf, the old man in the gray cardigan and thick black glasses hesitates over his phone, then dials.",
+      "size_pool": 634,
+      "candidates": 220,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2140373_0076",
+          "film": "tt2140373",
+          "clip": 0.1963,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2005374_0011",
+          "film": "tt2005374",
+          "clip": 0.1937,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2056501_0042",
+          "film": "tt2056501",
+          "clip": 0.193,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2089833_0012",
+          "film": "tt2089833",
+          "clip": 0.1887,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2097331_0037",
+          "film": "tt2097331",
+          "clip": 0.1883,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_12",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Tetsuo speaks into the phone and his scowl softens into a smile.",
+      "query": "the old man in the gray cardigan and thick black glasses speaks into the phone and his scowl softens into a smile.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 1,
+      "refs": [
+        {
+          "ref_id": "tt2263814_0021",
+          "film": "tt2263814",
+          "clip": 0.2106,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2107865_0043",
+          "film": "tt2107865",
+          "clip": 0.2083,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2271685_0030",
+          "film": "tt2271685",
+          "clip": 0.2074,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2093991_0052",
+          "film": "tt2093991",
+          "clip": 0.2073,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2093991_0041",
+          "film": "tt2093991",
+          "clip": 0.2063,
+          "people": 1
+        }
+      ]
+    }
+  ]
+}

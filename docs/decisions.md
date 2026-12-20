@@ -627,6 +627,49 @@ skipped (the 4th is the anime checkpoint smoke test, which skips until the model
 - **Open craft note for Shreya:** the replanned scene has no shot of the snip itself (scissors raised,
   then the window opens), so the climax happens between cuts.
 
+## 2026-12-19: P4 reference index built and queried (Shreya: "yes commit it and go on with P4", "yes and connected too")
+
+- **What it is.** Content-based image retrieval over trailer frames, used for structure only: each
+  planned shot gets one real frame whose pose and depth become the ControlNet inputs in P5. Trailer
+  pixels never reach generation, the app or anything public.
+- **Index** (`data/outputs/reference_index.json`, files in git-ignored `data/processed/reference/`,
+  134 MB): 2,813 frames (train 2,315 + val 498, the middle frame of each shot, 664 films); test (514)
+  is never indexed, so the shotcheck test split stays clean. Built on the Mac in 1,950.5 s (frames
+  81.1, people 878.9, depth 653.6, CLIP 336.9). Weight sha256s are in the results JSON.
+- **Models, all zero-shot:** CLIP ViT-L/14 (the same model as the stills grader) for text-to-image
+  ranking; Depth-Anything-V2-Small (near is bright); DWPose (YOLOX-L detector + dw-ll_ucoco_384,
+  133 whole-body keypoints mapped to OpenPose order). Licenses: Depth-Anything-V2-Small and DWPose
+  Apache-2.0, onnxruntime MIT; the CLIP Hugging Face card states no license, the openai/CLIP GitHub
+  repo is MIT.
+- **Letterbox crop:** 43.9% of index frames are cropped top and bottom, 3.0% at the sides. A first
+  rule (per-frame minimum of opposite bars) cut into night scenes, so each frame's crop is capped at
+  its film's median bar over all train and val frames.
+- **Person detection on CPU, not CoreML:** on a 100-frame probe CoreML was 0.065 s/frame against
+  0.296 on CPU and agreed on 99 of 100 counts, but CPU onnxruntime is the reproducible path, and the
+  full pass took 879 s.
+- **Main people rule:** a box counts when it is at least 0.5 times the tallest box, so extras in the
+  background do not count as characters. Frames with any person: LS 0.28, FS 0.85, MS 0.99, CS 0.97,
+  ECS 0.80; median tallest box height rises from LS 0.00 to ECS 0.98. Buckets 0 / 1 / 2 / 3+, with 0
+  and 1 merged at ECS (a face filling the frame is often missed); fallback exact, then +-1, then any.
+- **`people_in_frame` added to the shot plan** (P3 schema) so retrieval filters on the planned count;
+  the round-one replan that added it cost $0.0745 (estimate was ~$0.05). Shot plans without it fall
+  back to the number of characters.
+- **Three retrieval fixes after reading the first contact sheets:** (1) a title plus full name
+  ("Inspector Mara Okafor") left the title in the query, so that alias is matched first; (2) the
+  same frame topped three round-one medium shots, so a frame now goes to one shot only, in story
+  order (eval 6 of 50 and round-one 3 of 12 shots took a later candidate); (3) frames with mean gray
+  under 15 stay out of the pool unless nothing else matches: below 15 the detector finds a person in
+  83.8% of CS and MS frames, against 97 to 99% in every brighter bin (n=1,241). The filter changed
+  1 of 62 top picks.
+- **Results** (`data/outputs/reference_eval_queries.json`, `reference_round-one_queries.json`): eval
+  50 of 50 shots and round-one 12 of 12 found an exact size and people match; median top-1 CLIP
+  similarity 0.211 and 0.210; top-1 frames from 46 and 11 different films; median pool 220 frames.
+- **Known weak references, for the mispredictions list:** eval S02_05 (CS) and S01_02 (MS) are dark
+  frames just above the cutoff with almost no pose; S02_01 (LS) is an exterior for an interior beat,
+  since LS frames are mostly exteriors; round-one S01_10 (FS, people 0) is an out-of-focus surface.
+- **Installs for the parallel build:** edge-tts 7.4.2, fastapi 0.168.3, uvicorn 0.58.0, playwright
+  1.66.1 with Chromium (593 MB in `~/Library/Caches/ms-playwright`; estimate was ~150 to 200 MB).
+
 ## Open
 
 - Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.

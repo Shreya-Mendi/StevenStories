@@ -1,0 +1,2195 @@
+{
+  "stage": "reference",
+  "model": "openai/clip-vit-large-patch14 text-image cosine",
+  "split": "index: train+val middle frames",
+  "n": {
+    "shots": 50,
+    "index": 2813
+  },
+  "metrics": {
+    "shots": 50,
+    "fallback": {
+      "exact": 50,
+      "near": 0,
+      "any": 0
+    },
+    "median_top1_clip": 0.2114,
+    "median_candidates": 220.0,
+    "top1_frames_reused": 0,
+    "shots_that_skipped_a_used_frame": 6,
+    "top1_films": 46,
+    "by_scale": {
+      "ECS": 10,
+      "CS": 10,
+      "MS": 10,
+      "FS": 10,
+      "LS": 10
+    }
+  },
+  "config": {
+    "top_k": 5,
+    "min_gray": 15,
+    "story": "data/examples/eval_shots.json"
+  },
+  "seed": null,
+  "seconds": null,
+  "git_commit": "6ea1276aa58eae2219f92e95a35c41c51857c43e",
+  "code_sha256": "5e74029436f42f61d90a3a647263a273a159037da45d3adaa367de02afcde71a",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/scripts/reference/find_reference.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-19T23:04:57-0500",
+  "shots": [
+    {
+      "shot_id": "S01_01",
+      "scale": "LS",
+      "people": 0,
+      "beat": "Rain lashes Saltmere harbor while the lamp in the old clock tower on the cliff burns above the moored fishing boats.",
+      "query": "Rain lashes Saltmere harbor while the lamp in the old clock tower on the cliff burns above the moored fishing boats.",
+      "size_pool": 418,
+      "candidates": 293,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2063874_0030",
+          "film": "tt2063874",
+          "clip": 0.2187,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2017561_0004",
+          "film": "tt2017561",
+          "clip": 0.1925,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2173024_0004",
+          "film": "tt2173024",
+          "clip": 0.192,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2063874_0031",
+          "film": "tt2063874",
+          "clip": 0.1869,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2191880_0051",
+          "film": "tt2191880",
+          "clip": 0.1748,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_02",
+      "scale": "MS",
+      "people": 1,
+      "beat": "Juno Park stands at the ferry office window, wiping the fogged glass to watch the tower.",
+      "query": "the girl in the red raincoat stands at the ferry office window, wiping the fogged glass to watch the tower.",
+      "size_pool": 634,
+      "candidates": 220,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2075263_0020",
+          "film": "tt2075263",
+          "clip": 0.1947,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2231253_0031",
+          "film": "tt2231253",
+          "clip": 0.1811,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2005374_0011",
+          "film": "tt2005374",
+          "clip": 0.1776,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2125435_0018",
+          "film": "tt2125435",
+          "clip": 0.173,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2179055_0005",
+          "film": "tt2179055",
+          "clip": 0.1705,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_03",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "The ferry office wall clock ticks over to eleven forty.",
+      "query": "The ferry office wall clock ticks over to eleven forty.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2250426_0052",
+          "film": "tt2250426",
+          "clip": 0.1495,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2274172_0094",
+          "film": "tt2274172",
+          "clip": 0.149,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2072910_0008",
+          "film": "tt2072910",
+          "clip": 0.1474,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2170228_0007",
+          "film": "tt2170228",
+          "clip": 0.1471,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2069784_0073",
+          "film": "tt2069784",
+          "clip": 0.1409,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_04",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Juno gasps as the tower lamp on the cliff suddenly goes dark.",
+      "query": "the girl in the red raincoat gasps as the tower lamp on the cliff suddenly goes dark.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2034761_0029",
+          "film": "tt2034761",
+          "clip": 0.2195,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2240764_0024",
+          "film": "tt2240764",
+          "clip": 0.2172,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2070897_0006",
+          "film": "tt2070897",
+          "clip": 0.215,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2296709_0057",
+          "film": "tt2296709",
+          "clip": 0.2092,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2112343_0079",
+          "film": "tt2112343",
+          "clip": 0.2027,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S01_05",
+      "scale": "FS",
+      "people": 1,
+      "beat": "Juno runs out of the ferry office onto the rain-soaked pier, pulling up her hood.",
+      "query": "the girl in the red raincoat runs out of the ferry office onto the rain-soaked pier, pulling up her hood.",
+      "size_pool": 559,
+      "candidates": 174,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2198187_0017",
+          "film": "tt2198187",
+          "clip": 0.21,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2049448_0016",
+          "film": "tt2049448",
+          "clip": 0.2056,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2207178_0017",
+          "film": "tt2207178",
+          "clip": 0.1897,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2106533_0032",
+          "film": "tt2106533",
+          "clip": 0.1878,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2243189_0101",
+          "film": "tt2243189",
+          "clip": 0.1734,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S02_01",
+      "scale": "LS",
+      "people": 1,
+      "beat": "A wall of a hundred silent clocks surrounds Arthur Penhale, slumped motionless over his workbench.",
+      "query": "A wall of a hundred silent clocks surrounds the old man, slumped motionless over his workbench.",
+      "size_pool": 418,
+      "candidates": 65,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2222062_0020",
+          "film": "tt2222062",
+          "clip": 0.1951,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2093153_0006",
+          "film": "tt2093153",
+          "clip": 0.1723,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2104062_0018",
+          "film": "tt2104062",
+          "clip": 0.1719,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2268458_0006",
+          "film": "tt2268458",
+          "clip": 0.1627,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2251828_0024",
+          "film": "tt2251828",
+          "clip": 0.1621,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S02_02",
+      "scale": "FS",
+      "people": 1,
+      "beat": "Inspector Mara Okafor steps through the doorway, shaking rain from her coat.",
+      "query": "the inspector in the yellow coat steps through the doorway, shaking rain from her coat.",
+      "size_pool": 559,
+      "candidates": 174,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2175947_0060",
+          "film": "tt2175947",
+          "clip": 0.2117,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2231253_0074",
+          "film": "tt2231253",
+          "clip": 0.2109,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2049448_0016",
+          "film": "tt2049448",
+          "clip": 0.2104,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2171875_0021",
+          "film": "tt2171875",
+          "clip": 0.2073,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2246595_0073",
+          "film": "tt2246595",
+          "clip": 0.205,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S02_03",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "The hands of every clock on the wall point to eleven forty.",
+      "query": "The hands of every clock on the wall point to eleven forty.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2011953_0010",
+          "film": "tt2011953",
+          "clip": 0.2254,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2170228_0009",
+          "film": "tt2170228",
+          "clip": 0.2243,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2234261_0029",
+          "film": "tt2234261",
+          "clip": 0.2228,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2219210_0024",
+          "film": "tt2219210",
+          "clip": 0.219,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2084970_0032",
+          "film": "tt2084970",
+          "clip": 0.218,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S02_04",
+      "scale": "MS",
+      "people": 2,
+      "beat": "Mara crouches beside the workbench and studies Arthur's still hand resting on a pocket watch.",
+      "query": "the inspector in the yellow coat crouches beside the workbench and studies the old man's still hand resting on a pocket watch.",
+      "size_pool": 634,
+      "candidates": 204,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2075280_0025",
+          "film": "tt2075280",
+          "clip": 0.2001,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2082276_0023",
+          "film": "tt2082276",
+          "clip": 0.1949,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2042568_0042",
+          "film": "tt2042568",
+          "clip": 0.1921,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2113820_0009",
+          "film": "tt2113820",
+          "clip": 0.1886,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2186566_0045",
+          "film": "tt2186566",
+          "clip": 0.183,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S02_05",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Juno hovers in the doorway, pale and dripping, clutching her hood.",
+      "query": "the girl in the red raincoat hovers in the doorway, pale and dripping, clutching her hood.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2240764_0024",
+          "film": "tt2240764",
+          "clip": 0.2361,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2070897_0006",
+          "film": "tt2070897",
+          "clip": 0.2318,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2112343_0079",
+          "film": "tt2112343",
+          "clip": 0.2276,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2069955_0030",
+          "film": "tt2069955",
+          "clip": 0.2272,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2075280_0004",
+          "film": "tt2075280",
+          "clip": 0.2241,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S03_01",
+      "scale": "LS",
+      "people": 2,
+      "beat": "Mara and Juno search the workshop floor while rain hammers the skylight.",
+      "query": "the inspector in the yellow coat and the girl in the red raincoat search the workshop floor while rain hammers the skylight.",
+      "size_pool": 418,
+      "candidates": 27,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2246595_0038",
+          "film": "tt2246595",
+          "clip": 0.179,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2025667_0020",
+          "film": "tt2025667",
+          "clip": 0.1733,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2290934_0030",
+          "film": "tt2290934",
+          "clip": 0.164,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2244901_0003",
+          "film": "tt2244901",
+          "clip": 0.1623,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2234370_0015",
+          "film": "tt2234370",
+          "clip": 0.146,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S03_02",
+      "scale": "FS",
+      "people": 1,
+      "beat": "Mara sweeps her flashlight along the floorboards toward the door.",
+      "query": "the inspector in the yellow coat sweeps her flashlight along the floorboards toward the door.",
+      "size_pool": 559,
+      "candidates": 174,
+      "fallback": "exact",
+      "skipped_used": 1,
+      "refs": [
+        {
+          "ref_id": "tt2162574_0025",
+          "film": "tt2162574",
+          "clip": 0.2398,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2125685_0047",
+          "film": "tt2125685",
+          "clip": 0.2372,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2125685_0048",
+          "film": "tt2125685",
+          "clip": 0.2281,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2126235_0042",
+          "film": "tt2126235",
+          "clip": 0.2231,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2094963_0031",
+          "film": "tt2094963",
+          "clip": 0.2222,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S03_03",
+      "scale": "CS",
+      "people": 0,
+      "beat": "A folded IOU signed by Theo Lindqvist lies on the floorboards just inside the door.",
+      "query": "A folded IOU signed by the red-haired young man lies on the floorboards just inside the door.",
+      "size_pool": 607,
+      "candidates": 17,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2268573_0032",
+          "film": "tt2268573",
+          "clip": 0.2111,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2188885_0048",
+          "film": "tt2188885",
+          "clip": 0.1946,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2299206_0032",
+          "film": "tt2299206",
+          "clip": 0.1912,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2262654_0113",
+          "film": "tt2262654",
+          "clip": 0.1884,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2246565_0014",
+          "film": "tt2246565",
+          "clip": 0.1871,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S03_04",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "A small brass clockwork timer engraved with a tiny swallow sits hidden behind the lamp switch.",
+      "query": "A small brass clockwork timer engraved with a tiny swallow sits hidden behind the lamp switch.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2234261_0029",
+          "film": "tt2234261",
+          "clip": 0.2052,
+          "people": 1
+        },
+        {
+          "ref_id": "tt0444850_0016",
+          "film": "tt0444850",
+          "clip": 0.1934,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2051831_0037",
+          "film": "tt2051831",
+          "clip": 0.193,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2061597_0025",
+          "film": "tt2061597",
+          "clip": 0.1899,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2072236_0015",
+          "film": "tt2072236",
+          "clip": 0.1894,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S03_05",
+      "scale": "MS",
+      "people": 2,
+      "beat": "Mara holds up the timer as Juno leans in, both realizing the lamp was switched off by clockwork.",
+      "query": "the inspector in the yellow coat holds up the timer as the girl in the red raincoat leans in, both realizing the lamp was switched off by clockwork.",
+      "size_pool": 634,
+      "candidates": 204,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2186566_0045",
+          "film": "tt2186566",
+          "clip": 0.2403,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2155726_0004",
+          "film": "tt2155726",
+          "clip": 0.2377,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2014266_0038",
+          "film": "tt2014266",
+          "clip": 0.2351,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2136847_0006",
+          "film": "tt2136847",
+          "clip": 0.235,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2056659_0049",
+          "film": "tt2056659",
+          "clip": 0.2346,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S04_01",
+      "scale": "LS",
+      "people": 2,
+      "beat": "Theo Lindqvist sits alone at a metal table in a bare interview room as Mara enters with a folder.",
+      "query": "the red-haired young man sits alone at a metal table in a bare interview room as the inspector in the yellow coat enters with a folder.",
+      "size_pool": 418,
+      "candidates": 27,
+      "fallback": "exact",
+      "skipped_used": 1,
+      "refs": [
+        {
+          "ref_id": "tt2207050_0036",
+          "film": "tt2207050",
+          "clip": 0.1681,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2290934_0030",
+          "film": "tt2290934",
+          "clip": 0.1587,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2207050_0014",
+          "film": "tt2207050",
+          "clip": 0.1531,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2137550_0029",
+          "film": "tt2137550",
+          "clip": 0.1476,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2115295_0017",
+          "film": "tt2115295",
+          "clip": 0.1397,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S04_02",
+      "scale": "MS",
+      "people": 2,
+      "beat": "Theo insists he only knocked on the tower door at half past eleven and left when nobody answered.",
+      "query": "the red-haired young man insists he only knocked on the tower door at half past eleven and left when nobody answered.",
+      "size_pool": 634,
+      "candidates": 204,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2089833_0001",
+          "film": "tt2089833",
+          "clip": 0.2089,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2042520_0010",
+          "film": "tt2042520",
+          "clip": 0.1933,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2119511_0032",
+          "film": "tt2119511",
+          "clip": 0.1921,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2188885_0047",
+          "film": "tt2188885",
+          "clip": 0.1905,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2225324_0030",
+          "film": "tt2225324",
+          "clip": 0.1894,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S04_03",
+      "scale": "MS",
+      "people": 2,
+      "beat": "Mara slides the folded IOU across the table and waits for Theo to explain.",
+      "query": "the inspector in the yellow coat slides the folded IOU across the table and waits for the red-haired young man to explain.",
+      "size_pool": 634,
+      "candidates": 204,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2225324_0030",
+          "film": "tt2225324",
+          "clip": 0.2406,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2082276_0023",
+          "film": "tt2082276",
+          "clip": 0.2163,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2042568_0042",
+          "film": "tt2042568",
+          "clip": 0.2146,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2088012_0003",
+          "film": "tt2088012",
+          "clip": 0.2135,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2131628_0001",
+          "film": "tt2131628",
+          "clip": 0.2129,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S04_04",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Theo admits he owed his uncle money and swears the door never opened.",
+      "query": "the red-haired young man admits he owed his uncle money and swears the door never opened.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2271685_0030",
+          "film": "tt2271685",
+          "clip": 0.2277,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2221558_0021",
+          "film": "tt2221558",
+          "clip": 0.2261,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2195652_0046",
+          "film": "tt2195652",
+          "clip": 0.2258,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2197955_0026",
+          "film": "tt2197955",
+          "clip": 0.2248,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2276023_0024",
+          "film": "tt2276023",
+          "clip": 0.2248,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S04_05",
+      "scale": "ECS",
+      "people": 1,
+      "beat": "Theo twists the silver ring on his thumb under the table.",
+      "query": "the red-haired young man twists the silver ring on his thumb under the table.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 1,
+      "refs": [
+        {
+          "ref_id": "tt2012011_0007",
+          "film": "tt2012011",
+          "clip": 0.2702,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2240306_0010",
+          "film": "tt2240306",
+          "clip": 0.2576,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2188723_0056",
+          "film": "tt2188723",
+          "clip": 0.2561,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2191880_0035",
+          "film": "tt2191880",
+          "clip": 0.248,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2063013_0026",
+          "film": "tt2063013",
+          "clip": 0.2455,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S05_01",
+      "scale": "LS",
+      "people": 0,
+      "beat": "The morning ferry idles at the end of the long pier while gulls wheel above it.",
+      "query": "The morning ferry idles at the end of the long pier while gulls wheel above it.",
+      "size_pool": 418,
+      "candidates": 293,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2181282_0035",
+          "film": "tt2181282",
+          "clip": 0.1984,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2278977_0008",
+          "film": "tt2278977",
+          "clip": 0.1943,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2023620_0044",
+          "film": "tt2023620",
+          "clip": 0.1923,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2101383_0069",
+          "film": "tt2101383",
+          "clip": 0.1826,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2023620_0001",
+          "film": "tt2023620",
+          "clip": 0.1823,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S05_02",
+      "scale": "FS",
+      "people": 2,
+      "beat": "Mara and Juno walk along the pier toward the ferry office.",
+      "query": "the inspector in the yellow coat and the girl in the red raincoat walk along the pier toward the ferry office.",
+      "size_pool": 559,
+      "candidates": 125,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2042568_0025",
+          "film": "tt2042568",
+          "clip": 0.2285,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2102396_0049",
+          "film": "tt2102396",
+          "clip": 0.192,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2207050_0032",
+          "film": "tt2207050",
+          "clip": 0.1895,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2121338_0044",
+          "film": "tt2121338",
+          "clip": 0.1864,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2266781_0013",
+          "film": "tt2266781",
+          "clip": 0.1791,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S05_03",
+      "scale": "MS",
+      "people": 1,
+      "beat": "Juno opens the ferry logbook on the counter and runs her finger down the night's entries.",
+      "query": "the girl in the red raincoat opens the ferry logbook on the counter and runs her finger down the night's entries.",
+      "size_pool": 634,
+      "candidates": 220,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2072029_0004",
+          "film": "tt2072029",
+          "clip": 0.2066,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2125435_0018",
+          "film": "tt2125435",
+          "clip": 0.1966,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2231253_0031",
+          "film": "tt2231253",
+          "clip": 0.1898,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2179055_0005",
+          "film": "tt2179055",
+          "clip": 0.1885,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2175947_0026",
+          "film": "tt2175947",
+          "clip": 0.1843,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S05_04",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "A smudged stamp reading 11:42 sits beside Theo Lindqvist's signature for the last ferry.",
+      "query": "A smudged stamp reading 11:42 sits beside the red-haired young man's signature for the last ferry.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2280132_0015",
+          "film": "tt2280132",
+          "clip": 0.2448,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2257816_0050",
+          "film": "tt2257816",
+          "clip": 0.2144,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2046136_0008",
+          "film": "tt2046136",
+          "clip": 0.2124,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2132301_0001",
+          "film": "tt2132301",
+          "clip": 0.212,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2066986_0028",
+          "film": "tt2066986",
+          "clip": 0.2119,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S05_05",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Mara looks up from the logbook, realizing Theo was out on the water when the clocks stopped.",
+      "query": "the inspector in the yellow coat looks up from the logbook, realizing the red-haired young man was out on the water when the clocks stopped.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2186701_0032",
+          "film": "tt2186701",
+          "clip": 0.2042,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2184287_0038",
+          "film": "tt2184287",
+          "clip": 0.1793,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2071476_0041",
+          "film": "tt2071476",
+          "clip": 0.177,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2121338_0041",
+          "film": "tt2121338",
+          "clip": 0.1762,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2017038_0027",
+          "film": "tt2017038",
+          "clip": 0.1676,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S06_01",
+      "scale": "LS",
+      "people": 1,
+      "beat": "Sunlight falls through the front window of a narrow shop full of ticking clocks as Mara steps inside.",
+      "query": "Sunlight falls through the front window of a narrow shop full of ticking clocks as the inspector in the yellow coat steps inside.",
+      "size_pool": 418,
+      "candidates": 65,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2104062_0018",
+          "film": "tt2104062",
+          "clip": 0.1913,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2207050_0012",
+          "film": "tt2207050",
+          "clip": 0.1684,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2251828_0024",
+          "film": "tt2251828",
+          "clip": 0.1606,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2274570_0080",
+          "film": "tt2274570",
+          "clip": 0.1503,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2268458_0006",
+          "film": "tt2268458",
+          "clip": 0.1418,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S06_02",
+      "scale": "FS",
+      "people": 1,
+      "beat": "Dr. Ines Varela rises from behind her counter, smoothing her velvet blazer, to greet the inspector.",
+      "query": "the silver-haired clockmaker rises from behind her counter, smoothing her velvet blazer, to greet the inspector.",
+      "size_pool": 559,
+      "candidates": 174,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2122380_0006",
+          "film": "tt2122380",
+          "clip": 0.2163,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2099673_0022",
+          "film": "tt2099673",
+          "clip": 0.1965,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2091295_0031",
+          "film": "tt2091295",
+          "clip": 0.1899,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2095685_0016",
+          "film": "tt2095685",
+          "clip": 0.1897,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2094990_0021",
+          "film": "tt2094990",
+          "clip": 0.1889,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S06_03",
+      "scale": "MS",
+      "people": 2,
+      "beat": "Ines and Mara talk across the counter as Ines calls Arthur her oldest friend.",
+      "query": "the silver-haired clockmaker and the inspector in the yellow coat talk across the counter as the silver-haired clockmaker calls the old man her oldest friend.",
+      "size_pool": 634,
+      "candidates": 204,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2082276_0023",
+          "film": "tt2082276",
+          "clip": 0.2245,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2042568_0042",
+          "film": "tt2042568",
+          "clip": 0.2231,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2113820_0009",
+          "film": "tt2113820",
+          "clip": 0.2113,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2175565_0016",
+          "film": "tt2175565",
+          "clip": 0.2097,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2181282_0038",
+          "film": "tt2181282",
+          "clip": 0.2043,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S06_04",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Ines smiles and says she spent the whole evening at the harbor concert, from eleven until midnight.",
+      "query": "the silver-haired clockmaker smiles and says she spent the whole evening at the harbor concert, from eleven until midnight.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2032452_0025",
+          "film": "tt2032452",
+          "clip": 0.1713,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2042568_0061",
+          "film": "tt2042568",
+          "clip": 0.1712,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2296809_0083",
+          "film": "tt2296809",
+          "clip": 0.1689,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2250426_0038",
+          "film": "tt2250426",
+          "clip": 0.1673,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2224073_0051",
+          "film": "tt2224073",
+          "clip": 0.1665,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S06_05",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "A tiny engraved swallow, the shop's maker's mark, gleams on the face of a carriage clock.",
+      "query": "A tiny engraved swallow, the shop's maker's mark, gleams on the face of a carriage clock.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2072236_0015",
+          "film": "tt2072236",
+          "clip": 0.2388,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2072236_0016",
+          "film": "tt2072236",
+          "clip": 0.2271,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2024519_0077",
+          "film": "tt2024519",
+          "clip": 0.2224,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2071620_0009",
+          "film": "tt2071620",
+          "clip": 0.2109,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2170228_0009",
+          "film": "tt2170228",
+          "clip": 0.2089,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S07_01",
+      "scale": "LS",
+      "people": 2,
+      "beat": "Mara and Juno return to the dark workshop with the brass timer and a pocket watch.",
+      "query": "the inspector in the yellow coat and the girl in the red raincoat return to the dark workshop with the brass timer and a pocket watch.",
+      "size_pool": 418,
+      "candidates": 27,
+      "fallback": "exact",
+      "skipped_used": 1,
+      "refs": [
+        {
+          "ref_id": "tt2207050_0014",
+          "film": "tt2207050",
+          "clip": 0.1694,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2025667_0020",
+          "film": "tt2025667",
+          "clip": 0.1635,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2244901_0003",
+          "film": "tt2244901",
+          "clip": 0.1606,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2207050_0043",
+          "film": "tt2207050",
+          "clip": 0.1579,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2115295_0017",
+          "film": "tt2115295",
+          "clip": 0.1552,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S07_02",
+      "scale": "MS",
+      "people": 1,
+      "beat": "Mara winds the timer all the way and clips it back behind the lamp switch.",
+      "query": "the inspector in the yellow coat winds the timer all the way and clips it back behind the lamp switch.",
+      "size_pool": 634,
+      "candidates": 220,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2231253_0031",
+          "film": "tt2231253",
+          "clip": 0.2126,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2082276_0022",
+          "film": "tt2082276",
+          "clip": 0.1955,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2279786_0012",
+          "film": "tt2279786",
+          "clip": 0.1943,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2274248_0021",
+          "film": "tt2274248",
+          "clip": 0.191,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2175947_0026",
+          "film": "tt2175947",
+          "clip": 0.1829,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S07_03",
+      "scale": "FS",
+      "people": 2,
+      "beat": "Mara and Juno sit on the stairs and wait in silence beside the ticking timer.",
+      "query": "the inspector in the yellow coat and the girl in the red raincoat sit on the stairs and wait in silence beside the ticking timer.",
+      "size_pool": 559,
+      "candidates": 125,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2121338_0044",
+          "film": "tt2121338",
+          "clip": 0.2289,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2180317_0072",
+          "film": "tt2180317",
+          "clip": 0.2111,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2076176_0043",
+          "film": "tt2076176",
+          "clip": 0.2042,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2208144_0044",
+          "film": "tt2208144",
+          "clip": 0.2032,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2235513_0005",
+          "film": "tt2235513",
+          "clip": 0.2025,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S07_04",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "The pocket watch shows exactly ninety minutes have passed as the timer clicks.",
+      "query": "The pocket watch shows exactly ninety minutes have passed as the timer clicks.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2170228_0009",
+          "film": "tt2170228",
+          "clip": 0.2062,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2170228_0003",
+          "film": "tt2170228",
+          "clip": 0.2047,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2080323_0030",
+          "film": "tt2080323",
+          "clip": 0.1964,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2188723_0056",
+          "film": "tt2188723",
+          "clip": 0.1914,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2240306_0010",
+          "film": "tt2240306",
+          "clip": 0.1871,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S07_05",
+      "scale": "CS",
+      "people": 1,
+      "beat": "The lamp snaps dark and Mara smiles in the sudden blackness.",
+      "query": "The lamp snaps dark and the inspector in the yellow coat smiles in the sudden blackness.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2184287_0038",
+          "film": "tt2184287",
+          "clip": 0.2493,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2184287_0004",
+          "film": "tt2184287",
+          "clip": 0.2088,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2242174_0014",
+          "film": "tt2242174",
+          "clip": 0.2068,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2043979_0003",
+          "film": "tt2043979",
+          "clip": 0.2018,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2209300_0055",
+          "film": "tt2209300",
+          "clip": 0.2016,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S08_01",
+      "scale": "LS",
+      "people": 1,
+      "beat": "A lone lantern climbs the zigzag cliff path toward the dark clock tower.",
+      "query": "A lone lantern climbs the zigzag cliff path toward the dark clock tower.",
+      "size_pool": 418,
+      "candidates": 65,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2093990_0014",
+          "film": "tt2093990",
+          "clip": 0.2005,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2017709_0020",
+          "film": "tt2017709",
+          "clip": 0.1702,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2271563_0060",
+          "film": "tt2271563",
+          "clip": 0.1692,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2251828_0024",
+          "film": "tt2251828",
+          "clip": 0.1611,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2085752_0003",
+          "film": "tt2085752",
+          "clip": 0.1606,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S08_02",
+      "scale": "FS",
+      "people": 1,
+      "beat": "Ines climbs the last steps of the path with her lantern raised, glancing back toward the harbor.",
+      "query": "the silver-haired clockmaker climbs the last steps of the path with her lantern raised, glancing back toward the harbor.",
+      "size_pool": 559,
+      "candidates": 174,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2132301_0075",
+          "film": "tt2132301",
+          "clip": 0.2023,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2239900_0012",
+          "film": "tt2239900",
+          "clip": 0.1957,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2099673_0022",
+          "film": "tt2099673",
+          "clip": 0.1926,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2106533_0032",
+          "film": "tt2106533",
+          "clip": 0.1856,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2193418_0002",
+          "film": "tt2193418",
+          "clip": 0.1804,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S08_03",
+      "scale": "FS",
+      "people": 2,
+      "beat": "Mara and Juno crouch behind a stone wall at the top of the path, watching her pass.",
+      "query": "the inspector in the yellow coat and the girl in the red raincoat crouch behind a stone wall at the top of the path, watching her pass.",
+      "size_pool": 559,
+      "candidates": 125,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2018164_0009",
+          "film": "tt2018164",
+          "clip": 0.2185,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2202569_0042",
+          "film": "tt2202569",
+          "clip": 0.1907,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2119511_0012",
+          "film": "tt2119511",
+          "clip": 0.1871,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2082197_0056",
+          "film": "tt2082197",
+          "clip": 0.1858,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2015366_0016",
+          "film": "tt2015366",
+          "clip": 0.185,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S08_04",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Ines pauses at the tower door and slips an old key from her coat pocket.",
+      "query": "the silver-haired clockmaker pauses at the tower door and slips an old key from her coat pocket.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 1,
+      "refs": [
+        {
+          "ref_id": "tt2197955_0026",
+          "film": "tt2197955",
+          "clip": 0.2057,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2268458_0019",
+          "film": "tt2268458",
+          "clip": 0.203,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2124803_0088",
+          "film": "tt2124803",
+          "clip": 0.1949,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2194826_0060",
+          "film": "tt2194826",
+          "clip": 0.1938,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2251828_0037",
+          "film": "tt2251828",
+          "clip": 0.193,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S08_05",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "An old brass key turns in the tower door lock.",
+      "query": "An old brass key turns in the tower door lock.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2032452_0088",
+          "film": "tt2032452",
+          "clip": 0.2621,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2139919_0053",
+          "film": "tt2139919",
+          "clip": 0.2175,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2088832_0024",
+          "film": "tt2088832",
+          "clip": 0.208,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2244814_0004",
+          "film": "tt2244814",
+          "clip": 0.2058,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2066986_0056",
+          "film": "tt2066986",
+          "clip": 0.205,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S09_01",
+      "scale": "LS",
+      "people": 1,
+      "beat": "Inside the lamp room, Ines kneels at the lamp switch, prying at the empty space where the timer was hidden.",
+      "query": "Inside the lamp room, the silver-haired clockmaker kneels at the lamp switch, prying at the empty space where the timer was hidden.",
+      "size_pool": 418,
+      "candidates": 65,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2251828_0024",
+          "film": "tt2251828",
+          "clip": 0.1534,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2257816_0061",
+          "film": "tt2257816",
+          "clip": 0.1515,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2271563_0060",
+          "film": "tt2271563",
+          "clip": 0.1513,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2094990_0058",
+          "film": "tt2094990",
+          "clip": 0.1488,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2017709_0020",
+          "film": "tt2017709",
+          "clip": 0.1465,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S09_02",
+      "scale": "MS",
+      "people": 1,
+      "beat": "Mara steps out of the shadows holding up the brass timer.",
+      "query": "the inspector in the yellow coat steps out of the shadows holding up the brass timer.",
+      "size_pool": 634,
+      "candidates": 220,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2082276_0022",
+          "film": "tt2082276",
+          "clip": 0.2227,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2279786_0012",
+          "film": "tt2279786",
+          "clip": 0.2195,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2024396_0011",
+          "film": "tt2024396",
+          "clip": 0.2133,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2056501_0042",
+          "film": "tt2056501",
+          "clip": 0.2054,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2294589_0039",
+          "film": "tt2294589",
+          "clip": 0.2038,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S09_03",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "Side by side under the lantern, the swallow on the timer and the swallow on Ines's brass screwdriver are identical.",
+      "query": "Side by side under the lantern, the swallow on the timer and the swallow on the silver-haired clockmaker's brass screwdriver are identical.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2118624_0090",
+          "film": "tt2118624",
+          "clip": 0.2248,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2084970_0032",
+          "film": "tt2084970",
+          "clip": 0.2186,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2088832_0020",
+          "film": "tt2088832",
+          "clip": 0.2168,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2071620_0009",
+          "film": "tt2071620",
+          "clip": 0.2138,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2051831_0037",
+          "film": "tt2051831",
+          "clip": 0.2051,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S09_04",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Ines's composure breaks as she understands the inspector knows she stopped the clocks herself.",
+      "query": "the silver-haired clockmaker's composure breaks as she understands the inspector knows she stopped the clocks herself.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2295824_0013",
+          "film": "tt2295824",
+          "clip": 0.229,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2005173_0014",
+          "film": "tt2005173",
+          "clip": 0.2215,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2042568_0061",
+          "film": "tt2042568",
+          "clip": 0.2197,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2251828_0037",
+          "film": "tt2251828",
+          "clip": 0.2172,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2242174_0014",
+          "film": "tt2242174",
+          "clip": 0.2159,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S09_05",
+      "scale": "FS",
+      "people": 2,
+      "beat": "Juno and two constables fill the doorway as Ines slowly rises with her gloved hands open.",
+      "query": "the girl in the red raincoat and two constables fill the doorway as the silver-haired clockmaker slowly rises with her gloved hands open.",
+      "size_pool": 559,
+      "candidates": 125,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2292679_0027",
+          "film": "tt2292679",
+          "clip": 0.1971,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2180317_0072",
+          "film": "tt2180317",
+          "clip": 0.1848,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2202569_0042",
+          "film": "tt2202569",
+          "clip": 0.1706,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2015366_0016",
+          "film": "tt2015366",
+          "clip": 0.1687,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2145258_0054",
+          "film": "tt2145258",
+          "clip": 0.1666,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S10_01",
+      "scale": "LS",
+      "people": 0,
+      "beat": "Dawn breaks over Saltmere harbor as a police car waits at the foot of the cliff.",
+      "query": "Dawn breaks over Saltmere harbor as a police car waits at the foot of the cliff.",
+      "size_pool": 418,
+      "candidates": 293,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2179055_0003",
+          "film": "tt2179055",
+          "clip": 0.2316,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2066041_0001",
+          "film": "tt2066041",
+          "clip": 0.2174,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2181837_0008",
+          "film": "tt2181837",
+          "clip": 0.1884,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2172085_0005",
+          "film": "tt2172085",
+          "clip": 0.1867,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2297031_0005",
+          "film": "tt2297031",
+          "clip": 0.182,
+          "people": 0
+        }
+      ]
+    },
+    {
+      "shot_id": "S10_02",
+      "scale": "FS",
+      "people": 2,
+      "beat": "Mara leads Ines down the pier toward the waiting car.",
+      "query": "the inspector in the yellow coat leads the silver-haired clockmaker down the pier toward the waiting car.",
+      "size_pool": 559,
+      "candidates": 125,
+      "fallback": "exact",
+      "skipped_used": 2,
+      "refs": [
+        {
+          "ref_id": "tt2207050_0032",
+          "film": "tt2207050",
+          "clip": 0.2097,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2208144_0044",
+          "film": "tt2208144",
+          "clip": 0.2053,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2184287_0027",
+          "film": "tt2184287",
+          "clip": 0.1999,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2102396_0049",
+          "film": "tt2102396",
+          "clip": 0.1972,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2266781_0013",
+          "film": "tt2266781",
+          "clip": 0.1915,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S10_03",
+      "scale": "MS",
+      "people": 2,
+      "beat": "Theo, free to go, stands on the ferry deck and nods to Juno on the pier.",
+      "query": "the red-haired young man, free to go, stands on the ferry deck and nods to the girl in the red raincoat on the pier.",
+      "size_pool": 634,
+      "candidates": 204,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2215304_0035",
+          "film": "tt2215304",
+          "clip": 0.2029,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2201548_0003",
+          "film": "tt2201548",
+          "clip": 0.1978,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2246376_0024",
+          "film": "tt2246376",
+          "clip": 0.1961,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2126355_0022",
+          "film": "tt2126355",
+          "clip": 0.1932,
+          "people": 2
+        },
+        {
+          "ref_id": "tt2093977_0020",
+          "film": "tt2093977",
+          "clip": 0.1857,
+          "people": 2
+        }
+      ]
+    },
+    {
+      "shot_id": "S10_04",
+      "scale": "CS",
+      "people": 1,
+      "beat": "Juno smiles for the first time since the storm.",
+      "query": "the girl in the red raincoat smiles for the first time since the storm.",
+      "size_pool": 607,
+      "candidates": 324,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2043979_0003",
+          "film": "tt2043979",
+          "clip": 0.2192,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2295824_0056",
+          "film": "tt2295824",
+          "clip": 0.209,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2137550_0021",
+          "film": "tt2137550",
+          "clip": 0.2077,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2296709_0057",
+          "film": "tt2296709",
+          "clip": 0.2076,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2215304_0017",
+          "film": "tt2215304",
+          "clip": 0.2059,
+          "people": 1
+        }
+      ]
+    },
+    {
+      "shot_id": "S10_05",
+      "scale": "ECS",
+      "people": 0,
+      "beat": "The ferry office clock ticks past seven in the morning, running again.",
+      "query": "The ferry office clock ticks past seven in the morning, running again.",
+      "size_pool": 595,
+      "candidates": 488,
+      "fallback": "exact",
+      "skipped_used": 0,
+      "refs": [
+        {
+          "ref_id": "tt2244814_0004",
+          "film": "tt2244814",
+          "clip": 0.174,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2191880_0038",
+          "film": "tt2191880",
+          "clip": 0.1698,
+          "people": 0
+        },
+        {
+          "ref_id": "tt2274172_0094",
+          "film": "tt2274172",
+          "clip": 0.1663,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2170228_0003",
+          "film": "tt2170228",
+          "clip": 0.1646,
+          "people": 1
+        },
+        {
+          "ref_id": "tt2069784_0073",
+          "film": "tt2069784",
+          "clip": 0.1617,
+          "people": 0
+        }
+      ]
+    }
+  ]
+}
