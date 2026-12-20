@@ -8,6 +8,8 @@ JSON, and every table states the n it was scored on and the code hash of each ro
                                        paper/tables/story_<slug>_{calls,scenes}.md   (story_<slug>_run.json)
                                        paper/tables/reference_index.md               (reference_index.json)
                                        paper/tables/reference_queries.md             (reference_*_queries.json)
+  python scripts/make_figures.py --site   ->  the above, plus site/results.json and site/media/samples/
+                                              (scripts/research_page.py, the research page's numbers)
 A table whose JSON is not there yet is skipped, never filled in.
 """
 
@@ -191,4 +193,15 @@ def main() -> list[Path]:
 
 
 if __name__ == "__main__":
+    import argparse
+    import sys
+    ap = argparse.ArgumentParser(description="Tables for the README and paper from data/outputs/*.json.")
+    ap.add_argument("--site", action="store_true",
+                    help="also rebuild the research page's numbers and sample frames (scripts/research_page.py)")
+    args = ap.parse_args()
     main()
+    if args.site:
+        sys.path.insert(0, str(ROOT))
+        from scripts import research_page
+        for p in research_page.build():
+            print(p.relative_to(ROOT))

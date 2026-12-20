@@ -1,0 +1,148 @@
+{
+ "rule": "Only these files come from datasets. Each is downscaled to at most 480 px wide and credited. Delete this folder to take them all down.",
+ "files": [
+  {
+   "file": "media/samples/class_ECS.jpg",
+   "width": 480,
+   "height": 204,
+   "sha256": "6e4f9b40bc69a35f4c5d4b6b3b1c9db05c4450746f70847e0e1657d0e3a1f3f0",
+   "use": "shot-size class example (ECS), trailer test split",
+   "source": "trailerShotScale, trailershotscale/images/tt2245151_shot_0072_3.jpg",
+   "credit": "Film trailer, IMDb tt2245151",
+   "link": "https://www.imdb.com/title/tt2245151/",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/class_CS.jpg",
+   "width": 480,
+   "height": 270,
+   "sha256": "f2451fc49c16a5dba8a0f392d9e243656836101b0c38ce85f2d05e5717c9e1f5",
+   "use": "shot-size class example (CS), trailer test split",
+   "source": "trailerShotScale, trailershotscale/images/tt2171809_shot_0091_3.jpg",
+   "credit": "Film trailer, IMDb tt2171809",
+   "link": "https://www.imdb.com/title/tt2171809/",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/class_MS.jpg",
+   "width": 480,
+   "height": 270,
+   "sha256": "409d135997307122029b6ca5d75fda8359aa90722991f933b64b214c57bcfc11",
+   "use": "shot-size class example (MS), trailer test split",
+   "source": "trailerShotScale, trailershotscale/images/tt2184338_shot_0043_3.jpg",
+   "credit": "Film trailer, IMDb tt2184338",
+   "link": "https://www.imdb.com/title/tt2184338/",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/class_FS.jpg",
+   "width": 480,
+   "height": 270,
+   "sha256": "27d449ebca68637ba5e36a3c345459aa144e4060ab52458e53aa2d33881594f7",
+   "use": "shot-size class example (FS), trailer test split",
+   "source": "trailerShotScale, trailershotscale/images/tt2053378_shot_0013_3.jpg",
+   "credit": "Film trailer, IMDb tt2053378",
+   "link": "https://www.imdb.com/title/tt2053378/",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/class_LS.jpg",
+   "width": 480,
+   "height": 270,
+   "sha256": "fcbc56aeba5cbd2e9bba931a86d85d34b381117f3a0fe8fe1c1d82cddc76e2c0",
+   "use": "shot-size class example (LS), trailer test split",
+   "source": "trailerShotScale, trailershotscale/images/tt2088003_shot_0016_3.jpg",
+   "credit": "Film trailer, IMDb tt2088003",
+   "link": "https://www.imdb.com/title/tt2088003/",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/retrieval_frame.jpg",
+   "width": 480,
+   "height": 201,
+   "sha256": "b4d977fe34baea266ef9a9386abf92738201909322c5ed65acd80585414ca43a",
+   "use": "retrieval example: top-1 reference for round-one S01_03",
+   "source": "trailerShotScale, trailershotscale/images/tt2194826_shot_0060_3.jpg",
+   "credit": "Film trailer, IMDb tt2194826",
+   "link": "https://www.imdb.com/title/tt2194826/",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/retrieval_pose.jpg",
+   "width": 480,
+   "height": 274,
+   "sha256": "1899ea889d1829b94716fe5156eeb2be5e9b61bedc680bcc0251590bc56e3f6b",
+   "use": "retrieval example: pose map the still is conditioned on",
+   "source": "data/processed/stills/structure/round-one/S01_03_pose.png",
+   "credit": "Ours, computed from the frame above (DWPose)",
+   "link": "",
+   "rights": "Derived from the frame above."
+  },
+  {
+   "file": "media/samples/retrieval_depth.jpg",
+   "width": 480,
+   "height": 274,
+   "sha256": "96c8cd538d22d931b017d26ee87403844b54aa3f2aac8637accbbfb3ea1b62c9",
+   "use": "retrieval example: depth map the still is conditioned on",
+   "source": "data/processed/stills/structure/round-one/S01_03_depth.png",
+   "credit": "Ours, computed from the frame above (Depth-Anything-V2-Small)",
+   "link": "",
+   "rights": "Derived from the frame above."
+  },
+  {
+   "file": "media/samples/anime_135939.jpg",
+   "width": 480,
+   "height": 271,
+   "sha256": "439d71891a202cb1b802d6314777f469590b7ccbb0e28a6e406f383ad0973159",
+   "use": "anime shotcheck misprediction",
+   "source": "Sakugabooru post 135939, sakuga/frames/135939.jpg",
+   "credit": "Re: Zero Kara Hajimeru Isekai Seikatsu, via Sakugabooru",
+   "link": "https://www.sakugabooru.com/post/show/135939",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/anime_272441.jpg",
+   "width": 480,
+   "height": 270,
+   "sha256": "1118398c2d60b1868fe8fa1f8408d90c7478d7337765317113e642563e81c3cc",
+   "use": "anime shotcheck misprediction",
+   "source": "Sakugabooru post 272441, sakuga/frames/272441.jpg",
+   "credit": "Puniru Wa Kawaii Slime, via Sakugabooru",
+   "link": "https://www.sakugabooru.com/post/show/272441",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/anime_26042.jpg",
+   "width": 480,
+   "height": 272,
+   "sha256": "9753bc2885803f3b8ec1176a3a2c854797bb53eb28b144af74f9f2c623bbf74b",
+   "use": "anime shotcheck misprediction",
+   "source": "Sakugabooru post 26042, sakuga/frames/26042.jpg",
+   "credit": "Nobunaga No Shinobi, via Sakugabooru",
+   "link": "https://www.sakugabooru.com/post/show/26042",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/anime_258603.jpg",
+   "width": 480,
+   "height": 270,
+   "sha256": "d98901c6bc186c582abc5959d12637787e531390fcf08fb5f344dcc3564c952d",
+   "use": "anime shotcheck misprediction",
+   "source": "Sakugabooru post 258603, sakuga/frames/258603.jpg",
+   "credit": "Eromanga Sensei, via Sakugabooru",
+   "link": "https://www.sakugabooru.com/post/show/258603",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  },
+  {
+   "file": "media/samples/anime_245691.jpg",
+   "width": 480,
+   "height": 270,
+   "sha256": "37dda1a1311a7fb8bf4b0c95932025694f3146eb7106295781506b475b4ba4f4",
+   "use": "anime shotcheck misprediction",
+   "source": "Sakugabooru post 245691, sakuga/frames/245691.jpg",
+   "credit": "Burn The Witch Series, via Sakugabooru",
+   "link": "https://www.sakugabooru.com/post/show/245691",
+   "rights": "Copyright of its owners. Shown downscaled, for research commentary only."
+  }
+ ]
+}

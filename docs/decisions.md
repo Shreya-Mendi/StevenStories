@@ -988,6 +988,39 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
 - `make_figures.py` regenerated the tables: the breakdown table gains its deep learning row, and the
   shotcheck tables gain the ResNet and ShotVL rows that were missing.
 
+## 2026-12-20: research page on GitHub Pages (Shreya: "i want the interface for this to be a github page which reads like the research page of paewall ... also precedent vectors research pages", "pipeline as a diagram and u can click and it opens the explainations", "yes commit and build the page")
+
+- **What.** A static page in `site/` (`index.html`, `style.css`, `page.js`), no build step, modeled on
+  PAEwall's Research tab (numbered sections, three-tier tables with the best value in bold, insights,
+  error analysis, ethics, commercial, cite) and PrecedentVector (stat strip with the n behind each
+  number, clean light style). The pipeline is a clickable diagram: 10 stage buttons in three lanes, each
+  opening a panel with what the stage does, its data, its tiers, its metric rationale and its numbers.
+  `#stage-<name>` links open a panel directly. Light and dark both styled.
+- **Numbers only from result files.** `scripts/research_page.py` (also `make_figures.py --site`) writes
+  `site/results.json` from `data/outputs`; every metric on the page is a `data-num` span or a table filled
+  from it. `tests/test_research_page.py` (7 tests) rebuilds the JSON and fails if the committed copy is
+  stale, fails on any `data-num` path the JSON lacks, on an em dash, and on any image not in the manifest.
+  The rebuild test skips on a fresh clone, because the anime error notes live in git-ignored
+  `data/processed/anime/misprediction_notes.csv`.
+- **Sample frames on a public page: rule changed (Shreya: "why not ? can add a few as a sample").**
+  Before, trailer and anime frames never went anywhere public (2026-12-17, 2026-12-19). Now a few are
+  shown, downscaled to at most 480 px, each credited (IMDb id for trailers, franchise and Sakugabooru post
+  for anime) and listed in `site/media/samples/manifest.json` with source and sha256, so deleting one
+  folder takes them all down: 5 trailer test frames (one per shot size, picked by eye from a seeded draw
+  of 6 per class), the top-1 reference frame for round-one S01_03 with its pose and depth maps, and the 5
+  anime test frames from the written-up mispredictions. Risk told to her: the owners can file a takedown,
+  which on GitHub can pull the whole page. The app's rule is unchanged: it never serves a trailer frame.
+- **Chart colors** (dataviz skill validator): series 1 `#257de0` / dark `#338ced`, series 2 `#f47230` /
+  dark `#e76624`; all checks pass except light-mode orange contrast 2.88:1, relieved by direct end labels.
+- **Facts corrected while writing** (checked against the code and this log, not memory): breakdown units
+  are action and dialogue lines with headings, transitions and camera words removed, so the error notes
+  say the model infers place and time from scene text; the writer SFT was shelved for time and downloads
+  (~13 h A100, ~161 GB), not for quality; the "1.4% of boundaries" leak share is not in a result file, so
+  the page says "barely moved" instead.
+- **Not on the page yet:** five worked breakdown and live-action shotcheck mispredictions (patterns from
+  the confusion matrices are shown instead and labeled as such), stills and animate numbers, the film, a
+  link to code. Hosting and publishing wait for her (no git remote yet).
+
 ## Open
 
 - ~~Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.~~
