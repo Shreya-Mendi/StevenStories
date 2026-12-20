@@ -152,7 +152,7 @@ def score_arm(cand_key: str, mode: str, arm: str, story: dict, renders: dict, gr
            "median_seconds": round(statistics.median(timed), 3) if timed else None,
            "n_timed": len(timed),
            "peak_vram_gb": max((r["peak_vram_gb"] for r in rend if r.get("peak_vram_gb") is not None), default=None),
-           "prompt_cut": sum(1 for r in rend if (r.get("prompt_tokens") or 0) > 77)}
+           "prompt_cut": sum(1 for r in rend if r.get("prompt_cut"))}     # set by a renderer that truncates
     cast = recurring_cast(story)
     identity = {}
     for c in cast:

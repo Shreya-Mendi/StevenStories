@@ -202,8 +202,13 @@ Z_IMAGE_TURBO = Candidate(
     ),
 )
 
+# ProMax: xinsir's newer union model, same repo with a _promax suffix (card: "12 control + 5 advanced
+# editing"); its config has num_control_type 8 (openpose 0 and depth 1 unchanged). Sizes from the
+# Hugging Face API 2026-12-19: 1,260 + 2,513,342,408 bytes. renderers.union_folder links the pair under
+# the names diffusers' from_pretrained reads.
 XINSIR_UNION = Weights("xinsir/controlnet-union-sdxl-1.0", "801a4a3fa3d4c936f4feea95b98607bc6726f80c",
-                       ("config.json", "diffusion_pytorch_model.safetensors"), 2_512_031_643, "Apache-2.0", True)
+                       ("config_promax.json", "diffusion_pytorch_model_promax.safetensors"), 2_513_343_668,
+                       "Apache-2.0", True)
 SDXL_VAE_FIX = Weights("madebyollin/sdxl-vae-fp16-fix", "207b116dae70ace3637169f1ddd2434b91b3a8cd",
                        ("config.json", "diffusion_pytorch_model.safetensors"), 334_643_869, "MIT", True)
 # The middle tier's character reference for SDXL bases: IP-Adapter Plus, ViT-H image encoder.
@@ -214,7 +219,7 @@ IP_ADAPTER_SCALE = 0.6      # inferred: the middle of the 0.5 to 0.7 range diffu
 
 SDXL_BASE = Candidate(
     key="sdxl_base",
-    label="SDXL base 1.0 + xinsir ControlNet Union",
+    label="SDXL base 1.0 + xinsir ControlNet Union ProMax",
     family="sdxl_union",
     modes=("live_action",),
     base=Weights("stabilityai/stable-diffusion-xl-base-1.0", "462165984030d82259a11f4367a4eed129e94a7b",
@@ -238,18 +243,21 @@ SDXL_BASE = Candidate(
     character_reference="ip_adapter_plus",
     lora_script="train_dreambooth_lora_sdxl.py",
     vram="UNet 5.14 GB + text encoders 1.64 GB + ControlNet 2.51 GB in fp16: ~10 GB (inferred), on the GPU.",
-    loading=("diffusers: ControlNetUnionModel.from_pretrained(xinsir), AutoencoderKL (sdxl-vae-fp16-fix, SDXL's "
+    loading=("diffusers: ControlNetUnionModel.from_pretrained(xinsir ProMax), AutoencoderKL (sdxl-vae-fp16-fix, SDXL's "
              "own VAE overflows in fp16), StableDiffusionXLControlNetUnionPipeline.from_pretrained(base, "
              "variant='fp16'), exactly as the diffusers union pipeline docstring."),
     unverified=("IP-Adapter Plus through the union ControlNet pipeline (middle tier): the pipeline takes "
                 "ip_adapter_image like diffusers' other SDXL ControlNet pipelines; not run here.",
-                "CLIP text encoders read 77 tokens; longer cinematic prompts are cut. renderers.py records the "
-                "token count and whether the prompt was cut for every image.",),
+                "Prompts past CLIP's 77 tokens are encoded in chunks of up to 75 tokens split at commas and joined "
+                "(renderers.chunk_prompt, the long-prompt method of the lpw pipeline the Animagine card uses); "
+                "inferred to read the whole prompt, not measured against a cut one.",
+                "ProMax loaded through diffusers' ControlNetUnionModel from a renamed copy of its config: the "
+                "class reads num_control_type from the config (diffusers v0.43.0 source); not run here.",),
 )
 
 ANIMAGINE_XL_4 = Candidate(
     key="animagine_xl_4",
-    label="Animagine XL 4.0 + xinsir ControlNet Union",
+    label="Animagine XL 4.0 + xinsir ControlNet Union ProMax",
     family="sdxl_union",
     modes=("anime",),
     base=Weights("cagliostrolab/animagine-xl-4.0", "2b7c1b397761bf5bd3cc42e5b39ec99314a75a96",
@@ -271,7 +279,8 @@ ANIMAGINE_XL_4 = Candidate(
     lora_script="train_dreambooth_lora_sdxl.py",
     vram="SDXL in fp16 plus the union ControlNet: ~10 GB (inferred).",
     loading=("diffusers: as SDXL base, with Animagine's own VAE and the card's Euler Ancestral scheduler. The card's "
-             "lpw custom pipeline (no 77-token limit) has no ControlNet version, so tags are kept short instead."),
+             "lpw custom pipeline (no 77-token limit) has no ControlNet version, so renderers.py encodes long "
+             "prompts in comma-split chunks the same way."),
     unverified=("xinsir union on Animagine: the xinsir card says it works with other SDXL models; not measured.",
                 "IP-Adapter Plus on Animagine (middle tier): trained on SDXL base; not measured on an anime model."),
 )

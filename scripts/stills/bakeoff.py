@@ -258,7 +258,8 @@ def run_arms(cand_key: str, mode: str, arms: dict[str, Arm], *, story: dict | No
                 "recipe": job["recipe"], "prompt": job["prompt"], "negative_prompt": job["negative_prompt"],
                 "triggers": job["triggers"], "loras": [Path(p).parent.name for p, _ in loras],
                 "character_refs": len(request.get("character_refs") or []),
-                "prompt_tokens": request.get("prompt_tokens"), "seconds": round(seconds, 3),
+                "prompt_tokens": request.get("prompt_tokens"), "prompt_chunks": request.get("prompt_chunks"),
+                "prompt_cut": request.get("prompt_cut"), "seconds": round(seconds, 3),
                 "peak_vram_gb": vram[1]() if vram else None, "warmup": i == 0,
                 "width": cand.width, "height": cand.height, "steps": cand.steps, "guidance": cand.guidance}
             run["rendered"] += 1

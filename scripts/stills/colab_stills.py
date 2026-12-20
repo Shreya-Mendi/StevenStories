@@ -49,7 +49,7 @@ from scripts.stills.shot_list import ROOT, load_story, recurring_cast
 STAGE = "stills"
 PARTS = ("bakeoff", "experiment", "tiers", "round_one", "pack")
 TESTS = ["tests/test_stills.py", "tests/test_stills_structure.py", "tests/test_stills_graders.py",
-         "tests/test_stills_pipeline.py"]
+         "tests/test_stills_pipeline.py", "tests/test_stills_story.py"]
 OUT = bakeoff.DEFAULT_OUT
 KEEP_DISK_GB = 90                          # room for the largest candidate (40.7 GB) twice, plus outputs (inferred)
 SMOKE_SHOTS = ["S04_02", "S04_04"]         # Theo with Mara, then Theo alone: two recurring characters
@@ -116,6 +116,11 @@ class Session:
                                 renderer_factory=self.factory, device=self.device, log=self.run.log, **kw)
 
     def grade(self, cand_key: str, mode: str, slug: str = "eval") -> int:
+        if not self.smoke:      # a grader checkpoint missing from the code zip comes from the store
+            from scripts.stills.graders import SHOT_SIZE_CHECKPOINTS
+            from scripts.stills.story_stills import CHECKPOINT_SHA256, fetch_from_store
+            ckpt = SHOT_SIZE_CHECKPOINTS[mode]
+            fetch_from_store(self.run.store, ckpt, sha256=CHECKPOINT_SHA256.get(ckpt), log=self.run.log)
         cdir = bakeoff.candidate_dir(OUT, slug, cand_key)
         g = evaluate.grade_candidate(cdir, self.story(slug), mode, self.graders, self.records(slug), log=self.run.log)
         return len(g["images"])

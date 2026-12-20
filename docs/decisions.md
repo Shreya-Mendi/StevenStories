@@ -680,6 +680,31 @@ GPU yet: every number below marked inferred is arithmetic, not a measurement.
   (its ~30 to 35 s per image makes the 300-image experiment ~2.7 h per mode). Every part resumes.
 - **Not built:** the ~100 hand-labeled stills per mode for checking the grader on generated images.
 
+## 2026-12-19: first film stills, round-one with one model (Shreya, via the coordinator: a real film of round-one tonight, before the bake-off)
+
+- **`scripts/stills/story_stills.py`, `run_story_stills(STORE)`.** Animagine XL 4.0 + xinsir ControlNet
+  Union **ProMax** (the coordinator named ProMax; it is xinsir's newer union file in the same repo, so
+  both SDXL candidates now use it), anime, 4 seeds per shot, 12 shots, 48 stills. Seed 0 of a shot is the
+  bake-off's seed for that shot.
+- **Size stays 1344 x 768 (7:4), not exact 16:9.** It is the Animagine card's listed size closest to 16:9
+  and the control images are built at it; 16:9 is 1.778 vs 1.75, so a center crop of 6 px top and bottom
+  gives exact 16:9 (1344 x 756) if the film step needs it.
+- **Control:** depth on every shot; pose added when the reference has a drawn person and the shot has a
+  human character. The doll's own tags say "no humans", so the two doll-only shots get depth only. On
+  the real build that is 6 shots depth + pose, 6 depth only (verified from `structure.json`).
+- **Prompts, two fixes found while checking tonight's prompts.** (1) Every round-one Animagine prompt
+  is 122 to 179 CLIP tokens (counted with the CLIP ViT-L/14 tokenizer); diffusers cuts at 77, which
+  dropped the action, setting, light and quality tags. The SDXL renderer now encodes prompts in
+  comma-split chunks of at most 75 tokens and joins them (the lpw method the Animagine card uses);
+  every chunk fits, and the shot size is in the first chunk on all 12 shots. (2) The doll was tagged
+  "1girl" (from her gender), which asks Animagine for a human girl; count tags now count humans only,
+  and each character's tags go in word for word the same in every shot.
+- **Pick:** framing match first (anime shotcheck ResNet-50, 3 classes), then CLIPScore against the beat;
+  if no seed matches, best CLIPScore and `framing_matched: false`. The anime checkpoint is pulled from
+  the store when the zip lacks it and must match sha256 9dc18d3d... (computed on the Mac).
+- **Store:** `runs/a100/round-one/stills/` (done markers, log, `artifacts/<repo path>`); tested twice on a
+  CPU with a fake renderer, the second time from a fresh runtime (every step skipped, files restored).
+
 ## Open
 
 - Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.

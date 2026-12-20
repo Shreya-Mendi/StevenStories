@@ -17,7 +17,7 @@ import pytest
 from scripts.stills import bakeoff, graders
 from scripts.stills.models import get_candidate
 from scripts.stills.prompts import (
-    ANGLE_PHRASE, ANIMAGINE_NEGATIVE, ANIMAGINE_QUALITY, STYLES, TIERS, animagine_tags, build_prompt,
+    ANGLE_PHRASE, ANIMAGINE_NEGATIVE, ANIMAGINE_QUALITY, STYLES, TIERS, animagine_tags, build_prompt, character_tags,
     cinematic_prompt, naive_prompt,
 )
 from scripts.stills.shot_list import (
@@ -166,7 +166,22 @@ def test_animagine_tag_order():
         assert "." not in p                                                 # tags, not sentences
         assert not any(re.search(rf"\b{n}\b", p) for n in names), (s["id"], p)
         parts = p.split(", ")
-        assert len(parts) == len(set(parts))                                # no duplicate tags
+        dupes = {t for t in parts if parts.count(t) > 1}
+        shared = [set(character_tags(STORY["characters"][c])) for c in s["characters"]]
+        assert all(sum(t in x for x in shared) > 1 for t in dupes), dupes   # only a tag two characters share
+
+
+def test_character_tags_are_word_for_word_the_same_in_every_shot():
+    for story in (STORY, load_story(ROOT / "stories" / "round-one" / "story.json")):
+        for cid, c in story["characters"].items():
+            block = ", ".join(character_tags(c))
+            shots = [s for s in story["shots"] if cid in s["characters"]]
+            assert all(block in animagine_tags(s, story) for s in shots), cid
+    r1 = load_story(ROOT / "stories" / "round-one" / "story.json")
+    by_id = {s["id"]: s for s in r1["shots"]}
+    assert animagine_tags(by_id["S01_02"], r1).startswith("1boy, original, safe, chibi, knitted doll")  # doll + Tetsuo
+    assert animagine_tags(by_id["S01_07"], r1).startswith("no humans, original, safe, chibi")          # the doll alone
+    assert "1girl" not in animagine_tags(by_id["S01_10"], r1)
 
 
 def test_negative_prompts_follow_the_model():

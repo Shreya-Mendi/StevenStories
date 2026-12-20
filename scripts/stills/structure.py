@@ -237,9 +237,9 @@ def shot_structure(shot: dict, ref_id: str, ref_size: tuple[int, int], people: l
     return {"record": record, "pose": pose, "depth": depth_to_output(depth, window, out_w, out_h)}
 
 
-def references_for(slug: str) -> dict[str, str]:
-    """shot_id -> top-1 ref_id, from retrieval's outputs."""
-    story_refs = STORIES / slug / "references.json"
+def references_for(slug: str, path: Path | None = None) -> dict[str, str]:
+    """shot_id -> top-1 ref_id, from retrieval's outputs (or the references.json at path)."""
+    story_refs = Path(path) if path else STORIES / slug / "references.json"
     if story_refs.exists():
         return {sid: r["ref_id"] for sid, r in json.loads(story_refs.read_text()).items()}
     queries = OUTPUTS / f"reference_{slug}_queries.json"
@@ -300,9 +300,13 @@ def main(argv=None):
 
     ap = argparse.ArgumentParser(description="Control images from each shot's reference frame")
     ap.add_argument("--slug", required=True, help="'eval' or a folder under stories/")
+    ap.add_argument("--reference-dir", type=Path, default=REFERENCE_DIR,
+                    help="the reference index folder (index.parquet, poses.jsonl, depth/); lets another checkout "
+                         "or worktree build from the main checkout's index")
+    ap.add_argument("--references", type=Path, help="retrieval's references.json (default stories/<slug>/references.json)")
     a = ap.parse_args(argv)
     story = load_story(story_path(a.slug))
-    records = build(a.slug, story, references_for(a.slug))
+    records = build(a.slug, story, references_for(a.slug, a.references), reference_dir=a.reference_dir)
     print(json.dumps(summarize(records), indent=1))
 
 

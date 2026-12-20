@@ -15,6 +15,14 @@ line for line (models.VIDEOX_FUN); the diffusers one follows the union pipeline'
     cross-attention gets a second key/value projection that reads CLIP image features of the
     reference, added to the text cross-attention (Ye et al. 2023). It conditions identity without
     training anything of ours.
+  - long prompts (SDXL family): CLIP's text encoders read 77 tokens and diffusers cuts the rest, which
+    cut every round-one Animagine prompt (122 to 179 tokens, counted with the CLIP tokenizer). The
+    prompt is split at commas into chunks of at most 75 tokens, each chunk is encoded on its own and
+    the token embeddings are joined end to end. That works because the UNet reads text only through
+    cross-attention, which attends over any number of tokens; the pooled embedding (SDXL's global
+    text vector) comes from the first chunk, which holds the count, the characters and the shot size.
+    Same method as the lpw pipeline the Animagine card uses; negatives are padded with empty chunks to
+    the same length, since classifier-free guidance stacks the two.
   - LoRAs (deep tier): low-rank adaptation of the attention projections, W' = W + (alpha / r) B A.
     use_loras() switches the active set per shot: merged into (and unmerged from) the transformer for
     VideoX-Fun, where merge_lora_checked refuses a merge that changed nothing; diffusers adapters
@@ -41,8 +49,10 @@ from scripts.stills.models import (
 
 ROOT = Path(__file__).resolve().parents[2]
 VIDEOX_DIR = Path(os.environ.get("VIDEOX_FUN_DIR", "/content/VideoX-Fun"))
-XINSIR_MODE = {"pose": 0, "depth": 1}     # ControlNetPlus: 0 openpose, 1 depth
+XINSIR_MODE = {"pose": 0, "depth": 1}     # ControlNetPlus and ProMax: 0 openpose, 1 depth
 SDXL_TOKENS = 77
+CHUNK_TOKENS = SDXL_TOKENS - 2            # start and end tokens take two of the 77
+UNION_CACHE = Path(os.environ.get("UNION_CACHE", Path.home() / ".cache" / "almighty-steven" / "union"))
 
 
 # --- weights -----------------------------------------------------------------------------------
@@ -52,6 +62,50 @@ def fetch(weights: Weights) -> Path:
     from huggingface_hub import snapshot_download
     return Path(snapshot_download(weights.repo_id, revision=weights.revision,
                                   allow_patterns=list(weights.allow_patterns)))
+
+
+def union_folder(weights: Weights, snapshot: Path | None = None, cache: Path | None = None) -> Path:
+    """The xinsir ProMax pair is stored as config_promax.json + diffusion_pytorch_model_promax.safetensors;
+    from_pretrained reads config.json + diffusion_pytorch_model.safetensors. Link them under those names."""
+    snapshot = Path(snapshot or fetch(weights))
+    if "config_promax.json" not in weights.allow_patterns:
+        return snapshot
+    out = Path(cache or UNION_CACHE) / weights.revision
+    out.mkdir(parents=True, exist_ok=True)
+    for src, dst in (("config_promax.json", "config.json"),
+                     ("diffusion_pytorch_model_promax.safetensors", "diffusion_pytorch_model.safetensors")):
+        link = out / dst
+        if link.is_symlink() or link.exists():
+            link.unlink()
+        link.symlink_to((snapshot / src).resolve())
+    return out
+
+
+def chunk_prompt(prompt: str, count_tokens, limit: int = CHUNK_TOKENS) -> list[str]:
+    """Split a prompt at commas into pieces of at most `limit` tokens (count_tokens excludes start/end).
+    A single comma piece longer than the limit is split between words."""
+    pieces = [p.strip() for p in prompt.split(",") if p.strip()]
+    words = []
+    for piece in pieces:
+        if count_tokens(piece) <= limit - 1:
+            words.append(piece)
+            continue
+        part = []
+        for w in piece.split():
+            if part and count_tokens(" ".join(part + [w])) > limit - 1:
+                words.append(" ".join(part))
+                part = []
+            part.append(w)
+        words.append(" ".join(part))
+    chunks, current = [], []
+    for piece in words:
+        if current and count_tokens(", ".join(current + [piece])) > limit:
+            chunks.append(", ".join(current))
+            current = []
+        current.append(piece)
+    if current:
+        chunks.append(", ".join(current))
+    return chunks or [""]
 
 
 # --- VideoX-Fun (Qwen-Image-2.1, Z-Image-Turbo) -----------------------------------------------
@@ -239,7 +293,7 @@ class SdxlUnionRenderer:
 
         self.cand, self.torch, self.device = cand, torch, device
         dtype = getattr(torch, cand.dtype)
-        controlnet = ControlNetUnionModel.from_pretrained(str(fetch(cand.control)), torch_dtype=dtype)
+        controlnet = ControlNetUnionModel.from_pretrained(str(union_folder(cand.control)), torch_dtype=dtype)
         kwargs = {"controlnet": controlnet, "torch_dtype": dtype}
         for extra in cand.extras:                           # SDXL base: the fp16-safe VAE
             kwargs["vae"] = AutoencoderKL.from_pretrained(str(fetch(extra)), torch_dtype=dtype)
@@ -280,6 +334,24 @@ class SdxlUnionRenderer:
     def prompt_tokens(self, prompt: str) -> int:
         return len(self.pipe.tokenizer(prompt).input_ids)
 
+    def _count(self, text: str) -> int:
+        return len(self.pipe.tokenizer(text, add_special_tokens=False).input_ids)
+
+    def encode(self, prompt: str, negative: str | None) -> tuple[dict, int]:
+        """Prompt embeddings for any prompt length: one encode_prompt call per chunk, joined on the token
+        axis; pooled vectors from the first chunk. Returns (pipeline kwargs, number of chunks)."""
+        torch = self.torch
+        pos = chunk_prompt(prompt, self._count)
+        neg = chunk_prompt(negative, self._count) if negative else [""]
+        n = max(len(pos), len(neg))
+        pos, neg = pos + [""] * (n - len(pos)), neg + [""] * (n - len(neg))
+        parts = [self.pipe.encode_prompt(prompt=p, prompt_2=p, device=self.device, num_images_per_prompt=1,
+                                         do_classifier_free_guidance=True, negative_prompt=q, negative_prompt_2=q)
+                 for p, q in zip(pos, neg)]
+        return {"prompt_embeds": torch.cat([x[0] for x in parts], dim=1),
+                "negative_prompt_embeds": torch.cat([x[1] for x in parts], dim=1),
+                "pooled_prompt_embeds": parts[0][2], "negative_pooled_prompt_embeds": parts[0][3]}, n
+
     def __call__(self, request: dict) -> Image.Image:
         torch, cand = self.torch, self.cand
         control = request.get("control")
@@ -289,13 +361,14 @@ class SdxlUnionRenderer:
             strength = control["strength"]
         else:   # union pipelines need a control image: a black one at scale 0 contributes nothing
             images, modes, strength = [Image.new("RGB", (cand.width, cand.height))], [XINSIR_MODE["depth"]], 0.0
-        kwargs = dict(prompt=request["prompt"], control_image=images, control_mode=modes,
+        with torch.no_grad():
+            embeds, request["prompt_chunks"] = self.encode(request["prompt"], request.get("negative_prompt"))
+        request["prompt_cut"] = False
+        kwargs = dict(control_image=images, control_mode=modes,
                       controlnet_conditioning_scale=strength, height=cand.height, width=cand.width,
                       num_inference_steps=cand.steps,
                       generator=torch.Generator(device=self.device).manual_seed(int(request["seed"])),
-                      **cand.guidance)
-        if request.get("negative_prompt"):
-            kwargs["negative_prompt"] = request["negative_prompt"]
+                      **embeds, **cand.guidance)
         if self.character_reference:
             refs = request.get("character_refs") or []
             # One adapter reads one image: the first recurring character in the shot's list (with two in

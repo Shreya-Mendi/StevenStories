@@ -21,8 +21,9 @@ INCLUDE = ["scripts", "src", "tests", "notebooks", "docs", "setup.py", "requirem
            # Control images are pose skeletons and depth maps only: no trailer pixel is ever bundled.
            "models/shotcheck_resnet50_full.pt", "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
            "stories/round-one", "data/processed/stills/structure"]
-STILLS_REQUIRED = {"models/shotcheck_resnet50_full.pt", "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
-                   "data/processed/stills/structure"}
+# The graders are optional here: when a checkpoint is not in the zip, the stills code pulls it from the
+# Hugging Face store (story_stills.fetch_from_store) and checks its sha256.
+STILLS_REQUIRED = {"data/processed/stills/structure"}
 SKIP_PARTS = {"__pycache__", ".pytest_cache"}
 
 
