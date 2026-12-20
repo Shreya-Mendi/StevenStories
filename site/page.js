@@ -81,9 +81,12 @@ function buildTable(table, head, rows, { text = false } = {}) {
   });
   const tbody = el("tbody", { class: text ? "font-body" : "font-mono" });
   rows.forEach((r) => {
-    const tr = el("tr", { class: "border-t border-outline-v/30" + (r.picked ? " bg-primary-fixed/30" : "") });
+    const tr = el("tr", { class: "border-t border-outline-v/30" + (r.picked ? " picked" : "") });
     r.cells.forEach((cell, i) => {
-      if (best[i] !== null && typeof r.values[i] === "number" && +r.values[i].toFixed(3) === best[i]) cell.classList.add("text-primary", "font-bold");
+      if (best[i] !== null && typeof r.values[i] === "number" && +r.values[i].toFixed(3) === best[i]) {
+        // best in its column: bold, behind the highlighter
+        const t = cell.textContent; cell.textContent = ""; cell.append(el("span", { class: "hl" }, t)); cell.classList.add("font-bold");
+      }
       tr.append(cell);
     });
     tbody.append(tr);
@@ -155,9 +158,9 @@ function tableSamples(M, table) {
   const head = [{ label: "File" }, { label: "Shown for" }, { label: "Credit" }, { label: "Size" }];
   const cell = (kid, extra = "") => el("td", { class: "px-6 py-3 align-top " + extra }, kid);
   const rows = M.files.map((f) => {
-    const credit = f.link ? el("a", { href: f.link, rel: "noopener", class: "text-primary hover:underline" }, f.credit) : f.credit;
-    return { cells: [cell(f.file.split("/").pop(), "font-mono text-xs text-fg whitespace-nowrap"), cell(f.use, "text-fg-muted"),
-                     cell(credit), cell(f.width + " x " + f.height, "font-mono text-xs text-fg-dim whitespace-nowrap")],
+    const credit = f.link ? el("a", { href: f.link, rel: "noopener", class: "link" }, f.credit) : f.credit;
+    return { cells: [cell(f.file.split("/").pop(), "font-code text-xs text-fg whitespace-nowrap"), cell(f.use, "text-fg-muted"),
+                     cell(credit), cell(f.width + " x " + f.height, "text-xs text-fg-dim whitespace-nowrap")],
              values: [null, null, null, null] };
   });
   buildTable(table, head, rows, { text: true });
@@ -174,8 +177,8 @@ function heatShotcheck(R, table) {
     row.forEach((c, j) => {
       const share = total ? c / total : 0;
       const td = el("td", { title: `True ${f.labels[i]}, predicted ${f.labels[j]}: ${c} of ${total} (${(share * 100).toFixed(1)}%)` }, String(c));
-      td.style.background = `rgba(50, 76, 206, ${Math.max(share, 0.04).toFixed(3)})`;
-      if (share > 0.5) { td.style.color = "#fff"; td.style.fontWeight = "700"; }
+      td.style.background = `rgba(43, 140, 196, ${Math.max(share, 0.05).toFixed(3)})`;  // series sky; ink text holds 4.7:1 even at full
+      if (share > 0.5) td.style.fontWeight = "700";
       tr.append(td);
     });
     tbody.append(tr);
@@ -309,10 +312,10 @@ function errorCards(R, M, host) {
     const f = byFile[e.image] || {};
     const name = e.franchise.replace(/\b\w/g, (c) => c.toUpperCase());
     const off = `${e.classes_apart} ${e.classes_apart === 1 ? "size" : "sizes"} off`;
-    return el("article", { class: "bg-surface-lowest p-5 rounded-xl border border-outline-v/20 editorial-shadow flex flex-col" },
+    return el("article", { class: "sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20 flex flex-col" },
       el("img", { src: e.image, alt: `Anime frame from ${name}, labeled ${e.label}, predicted ${e.pred}`, loading: "lazy",
-                  class: "w-full aspect-video object-cover rounded-lg bg-surface-high mb-4" }),
-      el("p", { class: "font-mono text-[10px] text-primary font-bold mb-2" }, `MISPREDICTION ${String(i + 1).padStart(2, "0")}`),
+                  class: "sticker-img w-full aspect-video object-cover rounded-lg bg-surface-high mb-5" }),
+      el("p", { class: "hand-label" }, `Misprediction ${String(i + 1).padStart(2, "0")}`),
       el("div", { class: "flex flex-wrap gap-1.5 mb-3" },
         el("span", { class: "pill p-none" }, "label " + e.label),
         el("span", { class: "pill p-safety" }, "predicted " + e.pred),

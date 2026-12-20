@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Almighty Steven · Research</title>
 <meta name="description" content="Almighty Steven: an idea-to-film pipeline. Each scored stage compares a naive, a classical and a deep learning model on one test split.">
-<!-- Same design system as PAEwall's research page and PrecedentVector: fonts, colors and Tailwind theme copied from them. -->
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Layout from PAEwall's research page and PrecedentVector. Look from portfoliobyshruti.com (Shreya's pick for an art project):
+     Clash Display + Satoshi (Fontshare, free for commercial use) and Caveat, a dot-grid canvas, pastel fills, hairline cards, stickers. -->
+<!-- one family per request: Fontshare drops the second family from a combined request -->
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -14,36 +18,38 @@
     theme: {
       extend: {
         colors: {
-          primary: "#324cce",
-          "primary-c": "#4e67e8",
-          "primary-fixed-dim": "#bac3ff",
-          "primary-fixed": "#dee0ff",
-          secondary: "#525b8e",
-          tertiary: "#914500",
-          surface: "#f7f9fc",
-          bg: "#f7f9fc",
-          "surface-low": "#f2f4f7",
-          "surface-c": "#eceef1",
-          "surface-high": "#e6e8eb",
-          "surface-highest": "#e0e3e6",
+          primary: "#1a1a1a",
+          "primary-c": "#2a2a2a",
+          "primary-fixed-dim": "#f8c614",
+          "primary-fixed": "#fada6a",
+          secondary: "#4a4540",
+          tertiary: "#a8352f",
+          surface: "#fafafa",
+          bg: "#fafafa",
+          "surface-low": "#f5f0e8",
+          "surface-c": "#f0ede8",
+          "surface-high": "#e8e3dc",
+          "surface-highest": "#ded8cf",
           "surface-lowest": "#ffffff",
-          fg: "#191c1e",
-          "fg-muted": "#444654",
-          "fg-dim": "#757686",
-          "outline-v": "#c5c5d6",
-          outline: "#757686",
-          supports: "#15803d",
-          partial: "#b45309",
-          contradicts: "#b91c1c",
-          notfound: "#64748b",
+          fg: "#1a1a1a",
+          "fg-muted": "#4a4540",
+          "fg-dim": "#756e65",
+          "outline-v": "#8a8278",
+          outline: "#8a8278",
+          supports: "#2f6b3a",
+          partial: "#7a5a00",
+          contradicts: "#a8352f",
+          notfound: "#756e65",
         },
         fontFamily: {
-          headline: ["Newsreader", "serif"],
-          body: ["Manrope", "sans-serif"],
-          label: ["Inter", "sans-serif"],
-          mono: ["JetBrains Mono", "monospace"],
+          headline: ["Clash Display", "Georgia", "serif"],
+          body: ["Satoshi", "Helvetica Neue", "sans-serif"],
+          label: ["Satoshi", "Helvetica Neue", "sans-serif"],
+          mono: ["Satoshi", "Helvetica Neue", "sans-serif"],
+          code: ["JetBrains Mono", "monospace"],
+          hand: ["Caveat", "cursive"],
         },
-        borderRadius: { DEFAULT: "0.375rem", lg: "0.5rem", xl: "0.75rem" },
+        borderRadius: { DEFAULT: "6px", lg: "12px", xl: "16px" },
       },
     },
   };
@@ -54,7 +60,7 @@
 
 <header class="fixed top-0 inset-x-0 z-50 flex justify-between items-center px-6 py-3 bg-bg/85 backdrop-blur-md border-b border-outline-v/40">
   <div class="flex items-center gap-8">
-    <a href="#top" class="font-headline text-2xl font-bold text-primary tracking-tight">Almighty Steven</a>
+    <a href="#top" class="font-headline text-2xl font-semibold text-fg tracking-tight">Almighty Steven</a>
     <nav class="hidden md:flex gap-1 items-center" aria-label="Sections">
       <a class="text-fg-muted font-medium hover:text-primary px-3 py-1 rounded font-body text-sm" href="#problem">Problem</a>
       <a class="text-fg-muted font-medium hover:text-primary px-3 py-1 rounded font-body text-sm" href="#approach">Approach</a>
@@ -65,7 +71,7 @@
       <a class="text-fg-muted font-medium hover:text-primary px-3 py-1 rounded font-body text-sm" href="#credits">Credits</a>
     </nav>
   </div>
-  <a href="#approach" class="hidden sm:inline-block whitespace-nowrap primary-gradient text-white px-5 py-2 rounded-lg font-body text-sm font-bold shadow-sm hover:opacity-90 active:scale-95 transition">Explore the pipeline</a>
+  <a href="#approach" class="hidden sm:inline-flex btn-pill">Explore the pipeline <span aria-hidden="true">→</span></a>
 </header>
 
 <div id="top" class="pt-16">
@@ -75,19 +81,19 @@
   <div class="max-w-6xl mx-auto px-6 pt-14 pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
       <div class="lg:col-span-8">
-        <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Research · Duke MEng AIPI · built to the AIPI 540 project rubric</p>
-        <h1 class="font-headline text-3xl md:text-5xl font-bold mb-6 leading-[1.08]">Almighty Steven: from a one-line idea to a short film that keeps its shot plan.</h1>
-        <p class="font-body text-fg-muted leading-relaxed text-base md:text-lg italic">"Can a one-line idea become a short film where every shot keeps the size and camera move it was planned with?"</p>
+        <p class="eyebrow mb-3">Research · Duke MEng AIPI · built to the AIPI 540 project rubric</p>
+        <h1 class="font-headline text-4xl md:text-6xl font-medium mb-6 leading-[1.04]">Almighty Steven: from a one-line idea to a <span class="hl">short film</span> that keeps its shot plan.</h1>
+        <p class="font-hand text-2xl md:text-[1.75rem] text-fg-muted leading-snug">"Can a one-line idea become a short film where every shot keeps the size and camera move it was planned with?"</p>
         <p class="font-body text-fg-muted leading-relaxed text-base mt-4">I built the pipeline end to end. Claude interviews the writer, writes the script and plans the shots, and my own models find a real reference frame for each shot and check the framing of what gets made. Two stages are scored so far, breakdown and shotcheck, each with a naive, a classical and a deep learning model on the same test split. The image and video stages are built and wait on one GPU session. Every number on this page is read from a result file.</p>
       </div>
-      <div class="lg:col-span-4 bg-surface-lowest/80 rounded-xl p-6 border border-outline-v/30">
-        <p class="text-[10px] font-label font-bold uppercase tracking-widest text-fg-dim mb-3">Artifacts</p>
+      <div class="lg:col-span-4 sticker bg-surface-lowest rounded-xl p-6 border border-outline-v/30">
+        <p class="eyebrow mb-3">Artifacts</p>
         <ul class="space-y-2 text-sm font-body">
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">movie</span><span class="text-fg-muted">Film · after the GPU run</span></li>
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">description</span><span class="text-fg-muted">Paper · in progress</span></li>
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">slideshow</span><span class="text-fg-muted">Slides · in progress</span></li>
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">code</span><span class="text-fg-muted">Code · public repo to come</span></li>
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-base">web</span><span class="text-fg-muted">App · local, video demo to come</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">movie</span><span class="text-fg-muted">Film · after the GPU run</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">description</span><span class="text-fg-muted">Paper · in progress</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">slideshow</span><span class="text-fg-muted">Slides · in progress</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">code</span><span class="text-fg-muted">Code · public repo to come</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">web</span><span class="text-fg-muted">App · local, video demo to come</span></li>
         </ul>
       </div>
     </div>
@@ -106,20 +112,20 @@
 <!-- ═══ PART 01 · Problem & Motivation ═══ -->
 <section id="problem" class="mb-24">
   <div class="flex items-baseline gap-4 mb-6">
-    <span class="font-mono text-xs px-2 py-1 bg-primary text-white rounded font-bold">PART 01</span>
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary">Problem &amp; Motivation</p>
+    <span class="part part-1">Part 01</span>
+    <p class="eyebrow">Problem &amp; Motivation</p>
   </div>
   <p class="font-body text-fg-muted leading-relaxed mb-4 max-w-4xl">Open image and video models can make a beautiful frame from a sentence. A film needs more than that. <strong class="text-fg">Every shot has a planned size, from an extreme close-up to a long shot, and a planned camera move, and the cut only works if the pictures follow the plan.</strong></p>
-  <p class="font-body mb-10 max-w-4xl"><span class="bg-partial/20 text-fg px-2 py-1 rounded">Ask a model for a close-up and nothing in the loop checks that you got one.</span></p>
+  <p class="font-body mb-10 max-w-4xl"><span class="hl text-fg">Ask a model for a close-up and nothing in the loop checks that you got one.</span></p>
   <p class="font-body text-fg-muted leading-relaxed mb-10 max-w-4xl">So this project carries the shot plan from the script all the way down to the frame, and it trains its own grader on real film frames to check the result. The grader is used twice: it picks the best of four seeds for each still, and it tells the writer in plain words whether a shot came out as planned.</p>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-    <div class="bg-surface-lowest p-8 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">The problem, formalized</p>
+    <div class="bg-surface-lowest p-8 rounded-xl border border-outline-v/20">
+      <p class="eyebrow mb-3">The problem, formalized</p>
       <h4 class="font-headline text-xl font-bold mb-4">Every rendered shot should match its plan.</h4>
       <p class="font-body text-fg-muted text-sm leading-relaxed">Given a one-line idea, produce shots <em>s</em><sub>1</sub> to <em>s</em><sub>n</sub>, each with a planned size <em>c</em><sub>i</sub> in {ECS, CS, MS, FS, LS} and a move <em>m</em><sub>i</sub>, so that the grader's size for each rendered frame equals <em>c</em><sub>i</sub> and the characters stay recognizable from shot to shot.</p>
     </div>
-    <div class="bg-surface-lowest p-8 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">The rule behind the build</p>
+    <div class="bg-surface-lowest p-8 rounded-xl border border-outline-v/20">
+      <p class="eyebrow mb-3">The rule behind the build</p>
       <ul class="space-y-3 font-body text-fg-muted text-sm leading-relaxed list-disc pl-5">
         <li><strong class="text-fg">Three models per scored stage</strong>, naive, classical and deep learning, each closing a gap the one before it leaves.</li>
         <li><strong class="text-fg">One test split per stage</strong>, with the same n for every model.</li>
@@ -128,20 +134,20 @@
     </div>
   </div>
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-    <div class="bg-surface-lowest p-6 rounded-xl editorial-shadow border border-outline-v/20">
-      <p class="font-mono text-3xl text-primary font-bold" data-num="breakdown.screenplays" data-fmt="int"></p>
+    <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="font-headline text-4xl font-medium" data-num="breakdown.screenplays" data-fmt="int"></p>
       <p class="text-sm text-fg-muted mt-2 font-label leading-snug">MovieSum screenplays, split by film</p>
     </div>
-    <div class="bg-surface-lowest p-6 rounded-xl editorial-shadow border border-outline-v/20">
-      <p class="font-mono text-3xl text-primary font-bold" data-num="shotcheck.trailer_frames" data-fmt="int"></p>
+    <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="font-headline text-4xl font-medium" data-num="shotcheck.trailer_frames" data-fmt="int"></p>
       <p class="text-sm text-fg-muted mt-2 font-label leading-snug">Trailer frames from <span data-num="shotcheck.trailer_films" data-fmt="int"></span> films, 5 shot sizes</p>
     </div>
-    <div class="bg-surface-lowest p-6 rounded-xl editorial-shadow border border-outline-v/20">
-      <p class="font-mono text-3xl text-primary font-bold" data-num="anime.data.total_frames" data-fmt="int"></p>
+    <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="font-headline text-4xl font-medium" data-num="anime.data.total_frames" data-fmt="int"></p>
       <p class="text-sm text-fg-muted mt-2 font-label leading-snug">Anime frames I curated and labeled, split by franchise</p>
     </div>
-    <div class="bg-surface-lowest p-6 rounded-xl editorial-shadow border border-outline-v/20">
-      <p class="font-mono text-3xl text-primary font-bold" data-num="shotcheck.n.shotbench.frames" data-fmt="int"></p>
+    <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="font-headline text-4xl font-medium" data-num="shotcheck.n.shotbench.frames" data-fmt="int"></p>
       <p class="text-sm text-fg-muted mt-2 font-label leading-snug">ShotBench frames, a second live-action test set</p>
     </div>
   </div>
@@ -150,16 +156,17 @@
 <!-- ═══ PART 02 · Approach Overview ═══ -->
 <section id="approach" class="mb-24">
   <div class="flex items-baseline gap-4 mb-6">
-    <span class="font-mono text-xs px-2 py-1 bg-primary text-white rounded font-bold">PART 02</span>
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary">Approach Overview</p>
+    <span class="part part-2">Part 02</span>
+    <p class="eyebrow">Approach Overview</p>
   </div>
-  <h3 class="font-headline text-3xl md:text-4xl font-bold mb-6 leading-tight">Ten stages · three lanes · one film.</h3>
+  <h3 class="font-headline text-3xl md:text-4xl font-bold mb-6 leading-tight">Ten stages · three lanes · <span class="hl">one film.</span></h3>
   <p class="font-body text-fg-muted leading-relaxed mb-8 max-w-4xl">The story lane turns one line into a script and a shot plan. The picture lane finds a real reference frame for each shot, makes the still, checks its framing and animates it. The sound lane voices each character and cuts the film. <strong class="text-fg">Click any stage to open how it works, what it was trained on, how it was scored and what it got.</strong></p>
 
-  <div class="bg-fg text-surface-lowest rounded-xl p-6 font-mono text-sm mb-3 overflow-x-auto" role="group" aria-label="Pipeline stages">
-    <div class="flow"><span class="text-surface-lowest/50">Idea</span> → <button class="chip" data-stage="interview"><i class="dot done"></i>01 Interview</button> → <button class="chip" data-stage="write"><i class="dot done"></i>02 Write</button> → <button class="chip" data-stage="breakdown"><i class="dot side"></i>03 Breakdown</button> → <button class="chip" data-stage="shotplan"><i class="dot done"></i>04 Shot plan</button></div>
-    <div class="flow"><span class="text-surface-lowest/50">&nbsp;&nbsp;&nbsp;</span> → <button class="chip" data-stage="reference"><i class="dot done"></i>05 Reference</button> → <button class="chip" data-stage="stills"><i class="dot wait"></i>06 Stills</button> ⇄ <button class="chip" data-stage="shotcheck"><i class="dot done"></i>07 Shotcheck</button> → <button class="chip" data-stage="animate"><i class="dot wait"></i>08 Animate</button></div>
-    <div class="flow"><span class="text-surface-lowest/50">&nbsp;&nbsp;&nbsp;</span> → <button class="chip" data-stage="sound"><i class="dot wait"></i>09 Voice, effects, music, edit</button> → <button class="chip" data-stage="app"><i class="dot done"></i>10 App</button> → <span class="text-surface-lowest/50">Film</span></div>
+  <div class="board mb-3" role="group" aria-label="Pipeline stages">
+    <p class="hand-note" aria-hidden="true">click any stage to open it ↘</p>
+    <div class="flow"><span class="flow-end">Idea</span> → <button class="chip" data-stage="interview"><i class="dot done"></i>01 Interview</button> → <button class="chip" data-stage="write"><i class="dot done"></i>02 Write</button> → <button class="chip" data-stage="breakdown"><i class="dot side"></i>03 Breakdown</button> → <button class="chip" data-stage="shotplan"><i class="dot done"></i>04 Shot plan</button></div>
+    <div class="flow"><span class="flow-end">&nbsp;&nbsp;&nbsp;</span> → <button class="chip" data-stage="reference"><i class="dot done"></i>05 Reference</button> → <button class="chip" data-stage="stills"><i class="dot wait"></i>06 Stills</button> ⇄ <button class="chip" data-stage="shotcheck"><i class="dot done"></i>07 Shotcheck</button> → <button class="chip" data-stage="animate"><i class="dot wait"></i>08 Animate</button></div>
+    <div class="flow"><span class="flow-end">&nbsp;&nbsp;&nbsp;</span> → <button class="chip" data-stage="sound"><i class="dot wait"></i>09 Voice, effects, music, edit</button> → <button class="chip" data-stage="app"><i class="dot done"></i>10 App</button> → <span class="flow-end">Film</span></div>
   </div>
   <p class="text-xs font-label text-fg-dim mb-12 flex flex-wrap gap-x-5 gap-y-1">
     <span><i class="dot done"></i>Built and run</span>
@@ -167,35 +174,35 @@
     <span><i class="dot side"></i>Scored as a finding, not in the film path yet</span>
   </p>
 
-  <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-6">Story · NLP</p>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+  <p class="eyebrow mb-6">Story · NLP</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 lane-story">
     <button class="stage-card" data-stage="interview"><span class="badge">Stage 01</span><span class="faith faith-supports">Done</span><span class="nm">Interview</span><span class="ds">Claude pitches premises and asks until the story card is pinned down.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="write"><span class="badge">Stage 02</span><span class="faith faith-supports">Done</span><span class="nm">Write</span><span class="ds">Claude writes the scene in Fountain; code checks format and copying.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="breakdown"><span class="badge">Stage 03</span><span class="faith faith-notfound">Findings stage</span><span class="nm">Breakdown</span><span class="ds">Rules, TF-IDF + LogReg, ModernBERT. Scene cuts, place, time and shot size.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="shotplan"><span class="badge">Stage 04</span><span class="faith faith-supports">Done</span><span class="nm">Shot plan</span><span class="ds">Each beat becomes shots with a size, a move and a line.</span><span class="go">Open →</span></button>
   </div>
 
-  <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-6">Picture · CV and generative</p>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+  <p class="eyebrow mb-6">Picture · CV and generative</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 lane-picture">
     <button class="stage-card" data-stage="reference"><span class="badge">Stage 05</span><span class="faith faith-supports">Done</span><span class="nm">Reference retrieval</span><span class="ds">A real frame's pose and depth for each planned shot.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="stills"><span class="badge">Stage 06</span><span class="faith faith-partial">Waiting on GPU</span><span class="nm">Stills</span><span class="ds">Zero-shot, conditioned, then a LoRA per character.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="shotcheck"><span class="badge">Stage 07</span><span class="faith faith-supports">Done</span><span class="nm">Shotcheck</span><span class="ds">Class prior, HOG + SVM, ResNet-50. Grades each frame's shot size.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="animate"><span class="badge">Stage 08</span><span class="faith faith-partial">Waiting on GPU</span><span class="nm">Animate</span><span class="ds">Ken Burns, optical flow, then a video model with the camera move.</span><span class="go">Open →</span></button>
   </div>
 
-  <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-6">Sound and screen</p>
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+  <p class="eyebrow mb-6">Sound and screen</p>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 lane-sound">
     <button class="stage-card" data-stage="sound"><span class="badge">Stage 09</span><span class="faith faith-partial">Edit done, sound waits</span><span class="nm">Voice, effects, music, edit</span><span class="ds">One voice per character, sound from each clip, then the cut.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="app"><span class="badge">Stage 10</span><span class="faith faith-supports">Built</span><span class="nm">The app</span><span class="ds">Idea in, film out, with a framing check on every shot.</span><span class="go">Open →</span></button>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div class="bg-surface-low rounded-xl p-6 border border-outline-v/30">
-      <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Deep-learning recipe · breakdown</p>
+      <p class="eyebrow mb-3">Deep-learning recipe · breakdown</p>
       <p class="font-body text-fg-muted text-sm leading-relaxed">ModernBERT-base · <strong class="text-fg">one head per task</strong> (scene start, INT/EXT, day or night, shot size) · scene headings, transitions and camera words removed from the input · full fine-tuning at <span class="font-mono bg-primary-fixed/40 px-1.5 py-0.5 rounded text-primary" data-num="breakdown.selection.selected.lr" data-fmt="sci"></span> picked over partial freezing on a <span data-num="breakdown.selection.subset_films" data-fmt="int"></span>-film subset · one epoch, <span data-num="breakdown.training.minutes" data-fmt="f1"></span> minutes on an A100.</p>
     </div>
     <div class="bg-surface-low rounded-xl p-6 border border-outline-v/30">
-      <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Deep-learning recipe · shotcheck</p>
+      <p class="eyebrow mb-3">Deep-learning recipe · shotcheck</p>
       <p class="font-body text-fg-muted text-sm leading-relaxed">ResNet-50 from ImageNet weights · <strong class="text-fg">frozen backbone, partial and full fine-tuning compared on val</strong>, full won (<span class="font-mono text-primary" data-num="shotcheck.selection.full.val_macro_f1" data-fmt="f3"></span>) · the anime grader is fine-tuned from the live-action checkpoint at <span class="font-mono bg-primary-fixed/40 px-1.5 py-0.5 rounded text-primary">9e-5</span> · AdaBN as the no-label baseline · <span data-num="shotcheck.test.resnet50_full.ms_per_image" data-fmt="f1"></span> ms per image.</p>
     </div>
   </div>
@@ -204,76 +211,76 @@
 <!-- ═══ PART 03 · The Film ═══ -->
 <section id="film" class="mb-24">
   <div class="flex items-baseline gap-4 mb-6">
-    <span class="font-mono text-xs px-2 py-1 bg-primary text-white rounded font-bold">PART 03</span>
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary">The Film</p>
+    <span class="part part-3">Part 03</span>
+    <p class="eyebrow">The Film</p>
   </div>
-  <h3 class="font-headline text-3xl md:text-4xl font-bold mb-6 leading-tight">The first film · <span class="text-primary">one scene, round one.</span></h3>
+  <h3 class="font-headline text-3xl md:text-4xl font-bold mb-6 leading-tight">The first film · <span class="hl">one scene, round one.</span></h3>
   <div class="bg-fg text-surface-lowest rounded-xl p-8 mb-10">
-    <p class="text-[10px] font-label font-bold uppercase tracking-widest text-primary-fixed-dim mb-2">Round one · anime · one scene</p>
+    <p class="eyebrow on-dark mb-2">Round one · anime · one scene</p>
     <p class="font-headline text-2xl md:text-3xl text-primary-fixed-dim font-bold mb-3">The Last Row of Stitches</p>
     <p class="font-body text-surface-lowest/80 italic max-w-3xl">A gruff retired father knits a tiny doll from his absent son's old school scarf. When it comes alive, tethered to his needles by a single red strand, he has to raise it, then cut the thread himself.</p>
     <div class="mt-6 pt-6 border-t border-surface-lowest/20">
       <div class="aspect-video max-w-2xl rounded-lg border border-dashed border-surface-lowest/30 grid place-items-center" role="img" aria-label="Video placeholder until the first film is rendered">
-        <p class="font-mono text-xs text-surface-lowest/60 text-center px-6">The film plays here after the GPU run</p>
+        <p class="font-hand text-2xl text-surface-lowest/70 text-center px-6">The film plays here after the GPU run</p>
       </div>
     </div>
   </div>
   <p class="font-body text-fg-muted leading-relaxed mb-8 max-w-4xl">The story, script and shot plan are done: <strong class="text-fg"><span data-num="story.shots" data-fmt="int"></span> shots, <span data-num="story.seconds_on_screen" data-fmt="f1"></span> seconds on screen</strong>, from <span data-num="story.calls" data-fmt="int"></span> Claude calls for <span data-num="story.dollars" data-fmt="usd2"></span>. The stills, clips, sound effects and music need one GPU session with at least 40 GB, which Colab has not had free yet.</p>
   <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl">What the app does, from one line to the film:</p>
   <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
-    <div class="bg-surface-lowest p-5 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-xs text-primary font-bold mb-2">STEP 1</p>
+    <div class="sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Step 1</p>
       <h5 class="font-headline font-bold text-base mb-2">Interview</h5>
       <p class="text-xs text-fg-muted leading-relaxed">Pick a premise or blend two, then answer up to three rounds of questions.</p>
     </div>
-    <div class="bg-surface-lowest p-5 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-xs text-primary font-bold mb-2">STEP 2</p>
+    <div class="sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Step 2</p>
       <h5 class="font-headline font-bold text-base mb-2">Script</h5>
       <p class="text-xs text-fg-muted leading-relaxed">Read the scene in Fountain, checked for format and copying.</p>
     </div>
-    <div class="bg-surface-lowest p-5 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-xs text-primary font-bold mb-2">STEP 3</p>
+    <div class="sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Step 3</p>
       <h5 class="font-headline font-bold text-base mb-2">Shot list</h5>
       <p class="text-xs text-fg-muted leading-relaxed">Each shot with its size, move, line and reference structure.</p>
     </div>
-    <div class="bg-surface-lowest p-5 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-xs text-primary font-bold mb-2">STEP 4</p>
+    <div class="sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Step 4</p>
       <h5 class="font-headline font-bold text-base mb-2">Framing check</h5>
       <p class="text-xs text-fg-muted leading-relaxed">In plain words: "matches the planned close-up" or "looks wider than planned".</p>
     </div>
-    <div class="bg-surface-lowest p-5 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-xs text-primary font-bold mb-2">STEP 5</p>
+    <div class="sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Step 5</p>
       <h5 class="font-headline font-bold text-base mb-2">Film</h5>
       <p class="text-xs text-fg-muted leading-relaxed">Clips, voices, effects and music, cut together and played.</p>
     </div>
   </div>
-  <p class="font-body text-fg-muted text-sm">Stack: <span class="font-mono text-fg">Claude Opus 5.5 · PyTorch · Animagine XL 4.0 · HunyuanVideo-1.5 · Chatterbox · ffmpeg</span>.</p>
+  <p class="font-body text-fg-muted text-sm">Stack: <span class="text-fg font-medium">Claude Opus 5.5 · PyTorch · Animagine XL 4.0 · HunyuanVideo-1.5 · Chatterbox · ffmpeg</span>.</p>
 </section>
 
 <!-- ═══ PART 04 · Results, Insights & Key Findings ═══ -->
 <section id="results" class="mb-24">
   <div class="flex items-baseline gap-4 mb-6">
-    <span class="font-mono text-xs px-2 py-1 bg-primary text-white rounded font-bold">PART 04</span>
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary">Results, Insights &amp; Key Findings</p>
+    <span class="part part-4">Part 04</span>
+    <p class="eyebrow">Results, Insights &amp; Key Findings</p>
   </div>
-  <h3 class="font-headline text-3xl md:text-4xl font-bold mb-6 leading-tight">Fine-tuning wins both scored stages, and a <span data-num="shotcheck.test.resnet50_full.params" data-fmt="si"></span>-parameter ResNet matches a 7B model at three sizes.</h3>
-  <p class="font-body text-fg-muted leading-relaxed mb-10 max-w-4xl"><span class="bg-partial/20 text-fg px-2 py-1 rounded font-bold"><span data-num="breakdown.gain.dl_over_classical_exact" data-fmt="signed3"></span> boundary F1 over classical.</span> Every row in a table below was scored on the same films or frames as the other rows in it. The best value in each column is in blue, and the selected model's row is shaded.</p>
+  <h3 class="font-headline text-3xl md:text-4xl font-bold mb-6 leading-tight"><span class="hl">Fine-tuning wins</span> both scored stages, and a <span data-num="shotcheck.test.resnet50_full.params" data-fmt="si"></span>-parameter ResNet matches a 7B model at three sizes.</h3>
+  <p class="font-body text-fg-muted leading-relaxed mb-10 max-w-4xl"><span class="hl text-fg font-bold"><span data-num="breakdown.gain.dl_over_classical_exact" data-fmt="signed3"></span> boundary F1 over classical.</span> Every row in a table below was scored on the same films or frames as the other rows in it. The best value in each column is marked in yellow, and the selected model's row is shaded green.</p>
 
   <div id="results-breakdown" class="mb-12">
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Breakdown · test split · <span data-num="breakdown.n.films" data-fmt="int"></span> films, <span data-num="breakdown.n.units" data-fmt="int"></span> units, <span data-num="breakdown.n.scenes" data-fmt="int"></span> scenes</p>
-    <div class="bg-surface-lowest rounded-xl border border-outline-v/20 editorial-shadow overflow-x-auto"><table data-table="breakdown"></table></div>
+    <p class="eyebrow mb-3">Breakdown · test split · <span data-num="breakdown.n.films" data-fmt="int"></span> films, <span data-num="breakdown.n.units" data-fmt="int"></span> units, <span data-num="breakdown.n.scenes" data-fmt="int"></span> scenes</p>
+    <div class="bg-surface-lowest rounded-xl border border-outline-v/20 overflow-x-auto"><table data-table="breakdown"></table></div>
     <p class="text-xs font-label text-fg-dim mt-3">Boundary F1 exact and within one unit; the labels are macro-F1. Shot labels exist on <span data-num="breakdown.n.shot_labeled_units" data-fmt="int"></span> units only. Source: data/outputs/breakdown_{model}_test.json.</p>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-12">
-    <div class="lg:col-span-3 bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-[10px] text-primary font-bold mb-2">TRAINING CURVE</p>
+    <div class="lg:col-span-3 bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Training curve</p>
       <h5 class="font-headline font-bold text-lg mb-3">ModernBERT keeps improving through one epoch.</h5>
       <div class="chart" data-chart="breakdown-curve"></div>
       <p class="text-xs font-label text-fg-dim mt-3">Val boundary F1 within one unit every 2,000 steps on a <span data-num="breakdown.training.curve_eval_films" data-fmt="int"></span>-film val subset. The full val split scored <span data-num="breakdown.val.deep_learning.boundary_within_1" data-fmt="f3"></span>.</p>
     </div>
-    <div class="lg:col-span-2 bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-[10px] text-primary font-bold mb-2">PICKING THE DEEP MODEL</p>
+    <div class="lg:col-span-2 bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Picking the deep model</p>
       <h5 class="font-headline font-bold text-lg mb-3">Full fine-tuning beat every partial freeze.</h5>
       <div class="overflow-x-auto -mx-6"><table data-table="breakdown-sweep"></table></div>
       <p class="text-xs font-label text-fg-dim mt-3">Four runs on a <span data-num="breakdown.selection.subset_films" data-fmt="int"></span>-film training subset, scored on <span data-num="breakdown.selection.eval_films" data-fmt="int"></span> val films. Source: breakdown_dl_selection.json.</p>
@@ -281,67 +288,67 @@
   </div>
 
   <div id="results-shotcheck" class="mb-12">
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Shotcheck, live-action · <span data-num="shotcheck.n.test.frames" data-fmt="int"></span> test frames from <span data-num="shotcheck.n.test.films" data-fmt="int"></span> held-out films · <span data-num="shotcheck.n.shotbench.frames" data-fmt="int"></span> ShotBench frames</p>
-    <div class="bg-surface-lowest rounded-xl border border-outline-v/20 editorial-shadow overflow-x-auto"><table data-table="shotcheck"></table></div>
+    <p class="eyebrow mb-3">Shotcheck, live-action · <span data-num="shotcheck.n.test.frames" data-fmt="int"></span> test frames from <span data-num="shotcheck.n.test.films" data-fmt="int"></span> held-out films · <span data-num="shotcheck.n.shotbench.frames" data-fmt="int"></span> ShotBench frames</p>
+    <div class="bg-surface-lowest rounded-xl border border-outline-v/20 overflow-x-auto"><table data-table="shotcheck"></table></div>
     <p class="text-xs font-label text-fg-dim mt-3">Macro-F1 and accuracy over 5 sizes, macro-F1 over 3. Reference rows are pretrained vision-language models, shown for scale and not one of the three tiers. Source: shotcheck_test_summary.json and shotcheck_shotbench_summary.json.</p>
   </div>
 
   <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-12">
-    <div class="lg:col-span-2 bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-[10px] text-primary font-bold mb-2">CONFUSION · RESNET-50 FULL</p>
+    <div class="lg:col-span-2 bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Confusion · ResNet-50 full</p>
       <h5 class="font-headline font-bold text-lg mb-4">Most errors are one size off.</h5>
       <table class="heat" data-heat="shotcheck"></table>
       <p class="text-xs font-label text-fg-dim mt-3">Rows are the true size, columns the predicted size, shaded by the share of each row. <span data-num="shotcheck.full_test.one_off_errors" data-fmt="int"></span> of <span data-num="shotcheck.full_test.errors" data-fmt="int"></span> errors are one size off.</p>
     </div>
-    <div class="lg:col-span-3 bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-[10px] text-primary font-bold mb-2">READING THE SHOTBENCH GAP</p>
+    <div class="lg:col-span-3 bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Reading the ShotBench gap</p>
       <h5 class="font-headline font-bold text-lg mb-3">The gap to ShotBench sits at the wide end.</h5>
-      <p class="text-sm text-fg-muted leading-relaxed">On ShotBench the ResNet drops <strong class="text-primary font-mono" data-num="shotcheck.drop_to_shotbench" data-fmt="f3"></strong> macro-F1. It stays strong on close sizes (ECS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.ECS" data-fmt="f3"></span>, CS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.CS" data-fmt="f3"></span>) and falls on wide ones (FS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.FS" data-fmt="f3"></span>, LS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.LS" data-fmt="f3"></span>), so the trailer labels seem to draw that line one step wider. <strong class="text-fg">At three sizes the gap closes:</strong> <span class="font-mono" data-num="shotcheck.shotbench.resnet50_full.macro_f1_3" data-fmt="f3"></span> against <span class="font-mono" data-num="shotcheck.shotbench.vlm_shotvl.macro_f1_3" data-fmt="f3"></span> for ShotVL-7B, from ShotBench's own authors.</p>
+      <p class="text-sm text-fg-muted leading-relaxed">On ShotBench the ResNet drops <strong class="font-mono hl" data-num="shotcheck.drop_to_shotbench" data-fmt="f3"></strong> macro-F1. It stays strong on close sizes (ECS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.ECS" data-fmt="f3"></span>, CS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.CS" data-fmt="f3"></span>) and falls on wide ones (FS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.FS" data-fmt="f3"></span>, LS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.LS" data-fmt="f3"></span>), so the trailer labels seem to draw that line one step wider. <strong class="text-fg">At three sizes the gap closes:</strong> <span class="font-mono" data-num="shotcheck.shotbench.resnet50_full.macro_f1_3" data-fmt="f3"></span> against <span class="font-mono" data-num="shotcheck.shotbench.vlm_shotvl.macro_f1_3" data-fmt="f3"></span> for ShotVL-7B, from ShotBench's own authors.</p>
     </div>
   </div>
 
   <div id="results-anime" class="mb-12">
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Shotcheck, anime · <span data-num="anime.n.frames" data-fmt="int"></span> test frames from <span data-num="anime.n.franchises" data-fmt="int"></span> unseen franchises</p>
-    <div class="bg-surface-lowest rounded-xl border border-outline-v/20 editorial-shadow overflow-x-auto"><table data-table="anime"></table></div>
+    <p class="eyebrow mb-3">Shotcheck, anime · <span data-num="anime.n.frames" data-fmt="int"></span> test frames from <span data-num="anime.n.franchises" data-fmt="int"></span> unseen franchises</p>
+    <div class="bg-surface-lowest rounded-xl border border-outline-v/20 overflow-x-auto"><table data-table="anime"></table></div>
     <p class="text-xs font-label text-fg-dim mt-3">With this few frames, gaps under about 0.1 between rows are noise. Fine-tuned rows start from the live-action ResNet. Source: shotcheck_anime_test_summary.json.</p>
   </div>
 
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-    <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-[10px] text-primary font-bold mb-2">INSIGHT 01</p>
+    <div class="sticker bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Insight 01</p>
       <h5 class="font-headline font-bold text-lg mb-3">The format carries a lot of the signal.</h5>
-      <p class="text-sm text-fg-muted leading-relaxed">The classical model with text only loses <strong class="text-primary font-mono" data-num="breakdown.gain.format_worth" data-fmt="f3"></strong> boundary F1 against the same model with line type and length, and ModernBERT adds <strong class="text-primary font-mono" data-num="breakdown.gain.dl_over_classical_exact" data-fmt="f3"></strong> on top by reading the words. The first classical run looked too good, so I audited it: lowercase transitions like "Cut to:" had slipped past the filter. Fixing them barely moved the score, so <strong class="text-fg">the score is mostly real signal.</strong></p>
+      <p class="text-sm text-fg-muted leading-relaxed">The classical model with text only loses <strong class="font-mono hl" data-num="breakdown.gain.format_worth" data-fmt="f3"></strong> boundary F1 against the same model with line type and length, and ModernBERT adds <strong class="font-mono hl" data-num="breakdown.gain.dl_over_classical_exact" data-fmt="f3"></strong> on top by reading the words. The first classical run looked too good, so I audited it: lowercase transitions like "Cut to:" had slipped past the filter. Fixing them barely moved the score, so <strong class="text-fg">the score is mostly real signal.</strong></p>
     </div>
-    <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-[10px] text-primary font-bold mb-2">INSIGHT 02</p>
+    <div class="sticker bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Insight 02</p>
       <h5 class="font-headline font-bold text-lg mb-3">Most of the anime gap is batch statistics.</h5>
-      <p class="text-sm text-fg-muted leading-relaxed">The live-action model reads anime poorly out of the box (<span class="font-mono" data-num="anime.test.zeroshot_resnet50_full.macro_f1_5" data-fmt="f3"></span>). Re-estimating its BatchNorm statistics on anime frames, <strong class="text-fg">with no labels and no training</strong>, lifts it to <strong class="text-primary font-mono" data-num="anime.test.zeroshot_adabn_resnet50_full.macro_f1_5" data-fmt="f3"></strong>. Fine-tuning on anime labels gets to <strong class="text-primary font-mono" data-num="anime.test.anime_resnet50_full_la_lr9e-05.macro_f1_5" data-fmt="f3"></strong>.</p>
+      <p class="text-sm text-fg-muted leading-relaxed">The live-action model reads anime poorly out of the box (<span class="font-mono" data-num="anime.test.zeroshot_resnet50_full.macro_f1_5" data-fmt="f3"></span>). Re-estimating its BatchNorm statistics on anime frames, <strong class="text-fg">with no labels and no training</strong>, lifts it to <strong class="font-mono hl" data-num="anime.test.zeroshot_adabn_resnet50_full.macro_f1_5" data-fmt="f3"></strong>. Fine-tuning on anime labels gets to <strong class="font-mono hl" data-num="anime.test.anime_resnet50_full_la_lr9e-05.macro_f1_5" data-fmt="f3"></strong>.</p>
     </div>
-    <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
-      <p class="font-mono text-[10px] text-primary font-bold mb-2">INSIGHT 03</p>
+    <div class="sticker bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+      <p class="hand-label">Insight 03</p>
       <h5 class="font-headline font-bold text-lg mb-3">Two graders, not one.</h5>
-      <p class="text-sm text-fg-muted leading-relaxed">The anime model drops to <span class="font-mono" data-num="anime.forgetting.anime_model" data-fmt="f3"></span> on the live-action test, <strong class="text-primary font-mono" data-num="anime.forgetting.cost" data-fmt="f3"></strong> below the live-action model. That is catastrophic forgetting, so <strong class="text-fg">the app keeps both graders and routes by the story's mode.</strong> For a human reference, my own blind labels score <span class="font-mono" data-num="anime.human_blind_vs_final.macro_f1_5" data-fmt="f3"></span> against the final labels.</p>
+      <p class="text-sm text-fg-muted leading-relaxed">The anime model drops to <span class="font-mono" data-num="anime.forgetting.anime_model" data-fmt="f3"></span> on the live-action test, <strong class="font-mono hl" data-num="anime.forgetting.cost" data-fmt="f3"></strong> below the live-action model. That is catastrophic forgetting, so <strong class="text-fg">the app keeps both graders and routes by the story's mode.</strong> For a human reference, my own blind labels score <span class="font-mono" data-num="anime.human_blind_vs_final.macro_f1_5" data-fmt="f3"></span> against the final labels.</p>
     </div>
   </div>
 
   <!-- Focused experiment -->
   <div id="experiment" class="mb-16">
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Focused experiment</p>
+    <p class="eyebrow mb-3">Focused experiment</p>
     <h4 class="font-headline text-2xl font-bold mb-4">Does starting from the live-action grader help when anime labels are scarce?</h4>
     <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl">I fine-tuned ResNet-50 on nested slices of the anime train set, once starting from the live-action grader and once from ImageNet, and scored each on the same <span data-num="anime.experiment.val_frames" data-fmt="int"></span> val frames.</p>
     <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-      <div class="lg:col-span-3 bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
+      <div class="lg:col-span-3 bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
         <div class="chart" data-chart="anime-experiment"></div>
         <p class="text-xs font-label text-fg-dim mt-3">Val macro-F1 over 5 sizes by the number of anime training frames. Slices are nested and stratified by class, seed 0.</p>
       </div>
       <div class="lg:col-span-2 space-y-6">
-        <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
-          <p class="font-mono text-[10px] text-primary font-bold mb-2">RESULT</p>
-          <p class="text-sm text-fg-muted leading-relaxed">The live-action start is ahead at every size, and <strong class="text-fg">the gap is widest when labels are scarce</strong>: at 251 frames it is ahead by <strong class="text-primary font-mono" data-num="anime.experiment.gap_251" data-fmt="f3"></strong>. One seed pair puts the noise at about <span class="font-mono" data-num="anime.seed_spread" data-fmt="f3"></span>, so only the 251-frame gap is clearly bigger than noise.</p>
+        <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
+          <p class="hand-label">Result</p>
+          <p class="text-sm text-fg-muted leading-relaxed">The live-action start is ahead at every size, and <strong class="text-fg">the gap is widest when labels are scarce</strong>: at 251 frames it is ahead by <strong class="font-mono hl" data-num="anime.experiment.gap_251" data-fmt="f3"></strong>. One seed pair puts the noise at about <span class="font-mono" data-num="anime.seed_spread" data-fmt="f3"></span>, so only the 251-frame gap is clearly bigger than noise.</p>
         </div>
         <div class="bg-surface-low rounded-xl p-6 border border-outline-v/30">
-          <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-partial mb-3">Caveat</p>
+          <p class="hand-label">Caveat</p>
           <p class="text-sm text-fg-muted leading-relaxed">The ImageNet runs used full mode's grid learning rate (3e-5) and the live-action runs used the tuned one (9e-5). At the same rate on all frames, the live-action start scores <span class="font-mono" data-num="anime.experiment.same_lr_live_action" data-fmt="f3"></span> and the gap shrinks to <span class="font-mono" data-num="anime.experiment.same_lr_gap" data-fmt="f3"></span>.</p>
         </div>
       </div>
@@ -351,7 +358,7 @@
 
   <!-- Error analysis -->
   <div id="errors" class="mb-16">
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Error analysis</p>
+    <p class="eyebrow mb-3">Error analysis</p>
     <h4 class="font-headline text-2xl font-bold mb-4">Five anime mispredictions, each a different cause.</h4>
     <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl"><span data-num="anime.errors.wrong" data-fmt="int"></span> of <span data-num="anime.errors.frames" data-fmt="int"></span> anime test frames are wrong. These five each show a different reason, with a fix for each.</p>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10" data-errors="anime"></div>
@@ -359,9 +366,9 @@
     <div class="layer">
       <header><span class="ico">BD</span><h3 class="font-headline text-xl font-bold">Breakdown · the patterns behind the errors</h3></header>
       <div class="body">
-        <div class="row"><span class="k"><b class="text-fg">Mixed INT/EXT headings.</b> F1 on scenes that are both inside and outside, <span data-num="breakdown.weak.int_ext_mixed_n" data-fmt="int"></span> of <span data-num="breakdown.weak.int_ext_n" data-fmt="int"></span> labeled scenes. With the heading removed, a scene that moves between inside and outside reads like one or the other. Class weights or oversampling are the next thing to try.</span><span class="v font-mono text-primary" data-num="breakdown.weak.int_ext_mixed_f1" data-fmt="f3"></span></div>
-        <div class="row"><span class="k"><b class="text-fg">Medium shots read as close.</b> <span data-num="breakdown.weak.shot_medium_called_close" data-fmt="int"></span> of <span data-num="breakdown.weak.shot_medium_n" data-fmt="int"></span> medium labels. These are weak labels from the scripts' own camera words, and close dominates them (<span data-num="breakdown.weak.shot_close_n" data-fmt="int"></span> close against <span data-num="breakdown.weak.shot_wide_n" data-fmt="int"></span> wide in test). The shot planner does not depend on them.</span><span class="v font-mono text-primary" data-num="breakdown.weak.shot_medium_f1" data-fmt="f3"></span></div>
-        <div class="row"><span class="k"><b class="text-fg">Night read as day.</b> Out of <span data-num="breakdown.weak.night_n" data-fmt="int"></span> night scenes. With the heading removed, the model has to find night in the action lines, and many night scenes never mention the dark (my reading, not measured).</span><span class="v font-mono text-primary" data-num="breakdown.weak.night_called_day" data-fmt="int"></span></div>
+        <div class="row"><span class="k"><b class="text-fg">Mixed INT/EXT headings.</b> F1 on scenes that are both inside and outside, <span data-num="breakdown.weak.int_ext_mixed_n" data-fmt="int"></span> of <span data-num="breakdown.weak.int_ext_n" data-fmt="int"></span> labeled scenes. With the heading removed, a scene that moves between inside and outside reads like one or the other. Class weights or oversampling are the next thing to try.</span><span class="v font-mono" data-num="breakdown.weak.int_ext_mixed_f1" data-fmt="f3"></span></div>
+        <div class="row"><span class="k"><b class="text-fg">Medium shots read as close.</b> <span data-num="breakdown.weak.shot_medium_called_close" data-fmt="int"></span> of <span data-num="breakdown.weak.shot_medium_n" data-fmt="int"></span> medium labels. These are weak labels from the scripts' own camera words, and close dominates them (<span data-num="breakdown.weak.shot_close_n" data-fmt="int"></span> close against <span data-num="breakdown.weak.shot_wide_n" data-fmt="int"></span> wide in test). The shot planner does not depend on them.</span><span class="v font-mono" data-num="breakdown.weak.shot_medium_f1" data-fmt="f3"></span></div>
+        <div class="row"><span class="k"><b class="text-fg">Night read as day.</b> Out of <span data-num="breakdown.weak.night_n" data-fmt="int"></span> night scenes. With the heading removed, the model has to find night in the action lines, and many night scenes never mention the dark (my reading, not measured).</span><span class="v font-mono" data-num="breakdown.weak.night_called_day" data-fmt="int"></span></div>
         <div class="takeaway">Five worked breakdown examples and five live-action shotcheck examples are being written up from the prediction files. <b>Stills and animate get theirs after the GPU run.</b></div>
       </div>
     </div>
@@ -369,13 +376,13 @@
 
   <!-- Commercial + dataset composition + ethics -->
   <div id="ethics" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-    <div class="bg-primary text-white rounded-xl p-6">
-      <p class="text-[10px] font-label font-bold uppercase tracking-widest text-primary-fixed-dim mb-3">Commercial Viability</p>
+    <div class="note-sun rounded-xl p-6">
+      <p class="eyebrow mb-3">Commercial Viability</p>
       <h5 class="font-headline text-lg font-bold mb-3">Sell the plan and the check.</h5>
       <p class="text-sm leading-relaxed opacity-90">The people who would pay plan shots before they shoot: indie directors, storyboard artists and small ad teams. What is worth paying for is a shot list that stays attached to the pictures and a grader that says when a picture drifted, because the open models underneath keep getting better on their own. One scene's Claude calls cost <span data-num="story.dollars" data-fmt="usd2"></span>; GPU cost per film is unknown until the first shoot runs.</p>
     </div>
     <div class="bg-surface-low rounded-xl p-6 border border-outline-v/30">
-      <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Dataset Composition</p>
+      <p class="eyebrow mb-3">Dataset Composition</p>
       <div class="space-y-2 text-sm font-body">
         <div class="flex justify-between gap-3 border-b border-outline-v/30 pb-1.5"><span class="text-fg-muted">Screenplays · train / val / test films</span><span class="font-mono text-fg font-bold whitespace-nowrap"><span data-num="breakdown.data.train.films" data-fmt="int"></span> / <span data-num="breakdown.data.val.films" data-fmt="int"></span> / <span data-num="breakdown.data.test.films" data-fmt="int"></span></span></div>
         <div class="flex justify-between gap-3 border-b border-outline-v/30 pb-1.5"><span class="text-fg-muted">Trailer frames, live-action</span><span class="font-mono text-fg font-bold" data-num="shotcheck.trailer_frames" data-fmt="int"></span></div>
@@ -385,7 +392,7 @@
       </div>
     </div>
     <div class="bg-surface-low rounded-xl p-6 border border-outline-v/30">
-      <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Ethics</p>
+      <p class="eyebrow mb-3">Ethics</p>
       <ul class="space-y-2 text-sm font-body text-fg-muted list-disc pl-4 leading-relaxed">
         <li><strong class="text-fg">Whose frames.</strong> Trailer frames have no license and anime frames belong to their studios. Both are research only; trailer frames give structure, never pixels. The few shown here are downscaled, credited and listed in one manifest.</li>
         <li><strong class="text-fg">Whose words.</strong> No 8-word run of the round-one scene appears in the examples or the acclaimed corpus.</li>
@@ -395,7 +402,7 @@
   </div>
 
   <div class="bg-surface-low rounded-xl p-6 border border-outline-v/30 mb-12">
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Limitations</p>
+    <p class="eyebrow mb-3">Limitations</p>
     <ul class="space-y-2 text-sm font-body text-fg-muted list-disc pl-4 leading-relaxed">
       <li><strong class="text-fg">Anime labels are Claude's, checked by me.</strong> I set a bar of kappa <span class="font-mono" data-num="anime.labels.trust_kappa" data-fmt="f1"></span> before labeling. Claude's labels against my blind labels reached <span class="font-mono" data-num="anime.labels.kappa_5" data-fmt="f3"></span> on 5 sizes (<span class="font-mono" data-num="anime.labels.kappa_3" data-fmt="f3"></span> on 3), on <span data-num="anime.labels.both_kept" data-fmt="int"></span> frames. I reviewed the 25 disagreements against the labeling guide and took Claude's label on all of them, so the anime test labels are Claude's labels verified by a person, not independent ones. Against my blind labels the selected model scores <span class="font-mono" data-num="anime.selected_vs_blind" data-fmt="f3"></span>.</li>
       <li><strong class="text-fg">Small anime test.</strong> <span data-num="anime.n.frames" data-fmt="int"></span> frames, so close rows are not separable.</li>
@@ -407,13 +414,13 @@
 
   <!-- Credits -->
   <div id="credits" class="mb-12">
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary mb-3">Credits</p>
+    <p class="eyebrow mb-3">Credits</p>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-      <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
+      <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
         <h5 class="font-headline font-bold text-lg mb-3">About and AI use</h5>
         <p class="text-sm text-fg-muted leading-relaxed">Built by Shreya Mendi, Duke MEng in AI for Product Innovation. The code was written with Claude Code as a pair programmer, and the story stages call Claude Opus 5.5 through the Anthropic API.</p>
       </div>
-      <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20 editorial-shadow">
+      <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
         <h5 class="font-headline font-bold text-lg mb-3">Data and models</h5>
         <ul class="space-y-1.5 text-sm text-fg-muted leading-relaxed list-disc pl-4">
           <li>MovieSum screenplays, CC BY-NC 4.0. trailerShotScale frames, no license stated, structure and evaluation only. ShotBench as a second test set. Sakugabooru for the anime frames, which belong to their studios.</li>
@@ -421,16 +428,16 @@
         </ul>
       </div>
     </div>
-    <p class="text-[10px] font-label font-bold uppercase tracking-widest text-fg-dim mb-3">Sample frames on this page</p>
-    <div class="bg-surface-lowest rounded-xl border border-outline-v/20 editorial-shadow overflow-x-auto"><table data-table="samples"></table></div>
+    <p class="eyebrow mb-3">Sample frames on this page</p>
+    <div class="bg-surface-lowest rounded-xl border border-outline-v/20 overflow-x-auto"><table data-table="samples"></table></div>
     <p class="text-xs font-label text-fg-dim mt-3" data-rule></p>
   </div>
 
   <!-- Citation -->
   <div class="bg-fg text-surface-lowest rounded-xl p-8 border border-outline-v/20">
-    <p class="text-[10px] font-label font-bold uppercase tracking-[0.22em] text-primary-fixed-dim mb-3">Cite this work</p>
+    <p class="eyebrow on-dark mb-3">Cite this work</p>
     <h4 class="font-headline text-2xl font-bold mb-5">Mendi, S. <em class="font-normal">Almighty Steven: from a one-line idea to a short film that keeps its shot plan.</em> Duke MEng AIPI project, 2026.</h4>
-<pre class="bg-black/30 p-4 rounded-lg font-mono text-xs leading-relaxed overflow-x-auto text-surface-lowest/90">@misc{mendi2026almightysteven,
+<pre class="bg-black/30 p-4 rounded-lg font-code text-xs leading-relaxed overflow-x-auto text-surface-lowest/90">@misc{mendi2026almightysteven,
   title  = {Almighty Steven: from a one-line idea to a short film that keeps its shot plan},
   author = {Mendi, Shreya},
   year   = {2026},
@@ -442,7 +449,7 @@
 </main>
 
 <footer class="border-t border-outline-v/40 py-8">
-  <div class="max-w-6xl mx-auto px-6 text-sm text-fg-dim">Every number on this page is read from <span class="font-mono">results.json</span>, which <span class="font-mono">scripts/research_page.py</span> builds from the result files in <span class="font-mono">data/outputs</span>. A test rebuilds it and fails if the two disagree.</div>
+  <div class="max-w-6xl mx-auto px-6 text-sm text-fg-dim">Every number on this page is read from <span class="font-code">results.json</span>, which <span class="font-code">scripts/research_page.py</span> builds from the result files in <span class="font-code">data/outputs</span>. A test rebuilds it and fails if the two disagree.</div>
 </footer>
 
 </div>
@@ -452,7 +459,7 @@
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
   <header>
     <div class="flex-1">
-      <p class="font-mono text-[10.5px] uppercase tracking-[0.12em] text-primary mb-1" id="drawer-kicker"></p>
+      <p class="hand-kicker" id="drawer-kicker"></p>
       <h3 class="font-headline text-2xl font-bold" id="drawer-title"></h3>
     </div>
     <button class="close" data-close aria-label="Close">✕</button>
@@ -487,7 +494,7 @@
       <div class="layer"><div class="body">
         <div class="row"><span class="k">Naive · cue words<span class="sub">boundary F1, test</span></span><span class="v font-mono" data-num="breakdown.test.naive.boundary_exact" data-fmt="f3"></span></div>
         <div class="row"><span class="k">Classical · TF-IDF + LogReg<span class="sub">boundary F1, test</span></span><span class="v font-mono" data-num="breakdown.test.classical.boundary_exact" data-fmt="f3"></span></div>
-        <div class="row"><span class="k">Deep · ModernBERT<span class="sub"><span data-num="breakdown.gain.dl_over_classical_exact" data-fmt="signed3"></span> over classical</span></span><span class="v font-mono text-primary" data-num="breakdown.test.deep_learning.boundary_exact" data-fmt="f3"></span></div>
+        <div class="row"><span class="k">Deep · ModernBERT<span class="sub"><span data-num="breakdown.gain.dl_over_classical_exact" data-fmt="signed3"></span> over classical</span></span><span class="v font-mono" data-num="breakdown.test.deep_learning.boundary_exact" data-fmt="f3"></span></div>
       </div></div>
       <p class="note">Where it sits: Claude's script already carries its scene headings, so the film path does not call breakdown yet. It is scored here as a findings stage. <a href="#results-breakdown">Full table</a> · <a href="#errors">where it fails</a></p>
       <div class="takeaway"><b>Course concepts:</b> transfer learning with partial freezing against full fine-tuning, a learning rate sweep scored on val, and macro-F1 under class imbalance.</div>
@@ -538,8 +545,8 @@
       <p><b>Three models.</b> The naive model guesses from the class priors. The classical model is HOG edges and an HSV color histogram into a linear SVM. The deep model is ResNet-50 by transfer learning, tried three ways: frozen backbone with a new head, partial fine-tuning, and full fine-tuning. Full won on val. Two vision-language models run as reference rows.</p>
       <p><b>Why these metrics.</b> Macro-F1 over five sizes, because a wrong close-up costs as much as a wrong long shot. Also macro-F1 over three sizes (close, medium, wide), which is how the anime grader is used, since the line between ECS and CS in anime is often a drawing style. Parameter count and milliseconds per image sit next to accuracy.</p>
       <div class="layer"><div class="body">
-        <div class="row"><span class="k">Live-action test · ResNet-50 full<span class="sub">n = <span data-num="shotcheck.n.test.frames" data-fmt="int"></span>; HOG + SVM <span data-num="shotcheck.test.classical.macro_f1_5" data-fmt="f3"></span></span></span><span class="v font-mono text-primary" data-num="shotcheck.test.resnet50_full.macro_f1_5" data-fmt="f3"></span></div>
-        <div class="row"><span class="k">Anime test · fine-tuned from live-action<span class="sub">n = <span data-num="anime.n.frames" data-fmt="int"></span>; HOG + SVM <span data-num="anime.test.classical.macro_f1_5" data-fmt="f3"></span></span></span><span class="v font-mono text-primary" data-num="anime.test.anime_resnet50_full_la_lr9e-05.macro_f1_5" data-fmt="f3"></span></div>
+        <div class="row"><span class="k">Live-action test · ResNet-50 full<span class="sub">n = <span data-num="shotcheck.n.test.frames" data-fmt="int"></span>; HOG + SVM <span data-num="shotcheck.test.classical.macro_f1_5" data-fmt="f3"></span></span></span><span class="v font-mono" data-num="shotcheck.test.resnet50_full.macro_f1_5" data-fmt="f3"></span></div>
+        <div class="row"><span class="k">Anime test · fine-tuned from live-action<span class="sub">n = <span data-num="anime.n.frames" data-fmt="int"></span>; HOG + SVM <span data-num="anime.test.classical.macro_f1_5" data-fmt="f3"></span></span></span><span class="v font-mono" data-num="anime.test.anime_resnet50_full_la_lr9e-05.macro_f1_5" data-fmt="f3"></span></div>
         <div class="row"><span class="k">Speed per image<span class="sub">against <span data-num="shotcheck.test.vlm_shotvl.ms_per_image" data-fmt="int"></span> ms for ShotVL-7B</span></span><span class="v font-mono"><span data-num="shotcheck.test.resnet50_full.ms_per_image" data-fmt="f1"></span> ms</span></div>
       </div></div>
       <p class="note"><a href="#results-shotcheck">Full tables</a> · <a href="#experiment">focused experiment</a> · <a href="#errors">where it fails</a></p>

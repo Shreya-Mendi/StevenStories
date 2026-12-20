@@ -1001,7 +1001,20 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
   only, like both references. The pipeline is clickable twice over: a dark flow block (PAEwall's pipeline
   `pre`) with a chip per stage, and a Module-style card per stage; either opens that stage in the drawer
   with what it does, its data, its tiers, its metric rationale and its numbers. `#stage-<name>` links open
-  the drawer directly.
+  the drawer directly. Checkpoint of this version: `b5e2790`.
+- **Reskin in portfoliobyshruti.com's look, same layout (Shreya: "change a few colours and make it more
+  [portfoliobyshruti.com] theme because its an art project"; picked option A, a reskin, over colors only or
+  her drag-around canvas, which would break top-to-bottom reading and wide tables).** Taken from her live
+  stylesheet: Clash Display headlines and Satoshi body (Fontshare, verified "100% free for personal and
+  commercial use", served from Fontshare's CDN, one family per request because a combined request drops
+  the second), Caveat for handwritten labels, the `#fafafa` canvas with a 24 px dot grid, her warm grays and
+  pastels (coral `#f37b75`, yellow `#f8c614`, sage `#a0d4a6`, sky `#6cc2ea`), white pill buttons, tag
+  pills, hairline cards with no shadows, sticker tilts and a yellow highlighter. Her illustrations and her
+  highlighter path are not used; the marker shape is drawn new. Readability changes to her values: small
+  gray text uses `#756e65` (~4.7:1 on the canvas) instead of `#8a8278` (~3.8:1), coral is a fill only
+  (coral text on white is ~2.6:1), and pill text uses a darker step of each pastel. Best value per table
+  column gets the highlighter and the selected row a sage tint, so the two never sit on the same yellow.
+  Numbers use Satoshi with tabular figures (checked: "1111" and "0000" render the same width).
 - **Numbers only from result files.** `scripts/research_page.py` (also `make_figures.py --site`) writes
   `site/results.json` from `data/outputs`; every metric on the page is a `data-num` span or a table filled
   from it. `tests/test_research_page.py` (7 tests) rebuilds the JSON and fails if the committed copy is
@@ -1016,8 +1029,10 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
   of 6 per class), the top-1 reference frame for round-one S01_03 with its pose and depth maps, and the 5
   anime test frames from the written-up mispredictions. Risk told to her: the owners can file a takedown,
   which on GitHub can pull the whole page. The app's rule is unchanged: it never serves a trailer frame.
-- **Chart colors** (dataviz skill validator, light on white): series 1 PAEwall primary `#324cce`, series 2
-  PAEwall's "partial" amber `#b45309`; all checks pass. The confusion grid is one sequential hue (primary).
+- **Chart colors** (dataviz skill validator, light on white): her sky and coral one step deeper, series 1
+  `#2b8cc4`, series 2 `#e0635d` (her own hover coral); all checks pass (CVD ΔE 15.2, normal 27.0,
+  contrast >= 3:1). The confusion grid is one sequential hue (the sky series) with ink text, which holds
+  ~4.7:1 even on the fullest cell. Before the reskin: PAEwall `#324cce` and `#b45309`, also all pass.
 - **Facts corrected while writing** (checked against the code and this log, not memory): breakdown units
   are action and dialogue lines with headings, transitions and camera words removed, so the error notes
   say the model infers place and time from scene text; the writer SFT was shelved for time and downloads
@@ -1025,7 +1040,16 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
   the page says "barely moved" instead.
 - **Not on the page yet:** five worked breakdown and live-action shotcheck mispredictions (patterns from
   the confusion matrices are shown instead and labeled as such), stills and animate numbers, the film, a
-  link to code. Hosting and publishing wait for her (no git remote yet).
+  link to code.
+- **Hosting (Shreya, 2026-12-20: gave the remote `Shreya-Mendi/StevenStories` and "enable github pages").**
+  `main` was created at `feature/site` rather than renaming it as GitHub's snippet does (`git branch -M
+  main`), so the feature branches stay for the rubric's branch history; `feature/site` already holds every
+  merged stage. Pages can only serve a branch root or `/docs`, and the page lives in `site/`, so
+  `.github/workflows/pages.yml` publishes `site/` on pushes to `main` that touch it. One-time setting on
+  GitHub: Pages source "GitHub Actions". Pre-push audit of everything reachable from `main`: no `.env`,
+  no `context/`, no weights or bulk frames, no key-shaped strings, the 13 manifest samples are the only
+  images, largest file 0.6 MB, ~3.8 MB in all. The first push is hers (no GitHub credentials on the Mac
+  for command-line git).
 
 ## Open
 
