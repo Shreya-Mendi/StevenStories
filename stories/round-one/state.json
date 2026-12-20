@@ -1,0 +1,762 @@
+{
+  "idea": "A lonely parent whose grown child has moved away makes something small by hand, and it comes to life as a tiny child they get to raise all over again, until they have to learn to let it go. Warm, funny and a little sad, magical realism, with food or a craft at its heart.",
+  "preferences": {
+    "mode": "anime",
+    "length": "one_scene",
+    "tone": "warm, funny, a little sad",
+    "genres": [
+      "family",
+      "fantasy",
+      "drama"
+    ],
+    "audience": "all ages",
+    "n_premises": 4
+  },
+  "batches": [
+    [
+      {
+        "title": "One Dumpling Short",
+        "logline": "A widowed mother folding dumplings for her daughter's care package finds one has hopped off the board as a giggling dough boy. When the box must ship, she has to decide whether he goes too.",
+        "genres": [
+          "family",
+          "fantasy",
+          "comedy"
+        ],
+        "tone": "Bright and bustling, with flour-dust slapstick and a soft, tearful ending",
+        "setting": "A cramped, sunlit apartment kitchen in a Japanese seaside town, a half-packed shipping box on the table and a photo of the daughter on the fridge",
+        "hook": "The 'child' doesn't leave by magic. He climbs into the parcel himself, and letting go means taping the box shut.",
+        "characters": [
+          {
+            "name": "Haruko",
+            "role": "The mother: plump, fifties, gray bun held with a chopstick, flour-smudged yellow apron, quick to laugh and quicker to fuss"
+          },
+          {
+            "name": "Gyo",
+            "role": "The dumpling boy: thumb-sized, pale pleated dough body with a crimped topknot, sesame-seed eyes, bounces when he talks"
+          },
+          {
+            "name": "Mika (on phone)",
+            "role": "The grown daughter: seen only as a smiling face on a propped-up phone screen, short black hair and a city office lanyard"
+          }
+        ],
+        "beats": [
+          "Setup: Haruko folds dumplings alone and tells the silent phone, 'Too many again.' The box for Mika waits half-empty.",
+          "Inciting moment: One dumpling sneezes flour, stands up and calls her 'Mama!' She shrieks, then catches him before he tumbles off the counter.",
+          "Turn: In a quick montage she raises him across the counter, teaching him to walk on chopsticks and scolding him off the hot pan. He keeps peeking into the shipping box.",
+          "Climax: Mika video-calls to say she misses home cooking. Gyo dives into the box and declares, 'I'll go keep her company!' Haruko reaches to pull him out and stops.",
+          "Resolution: She tucks him in with a napkin blanket, says 'Write to me,' and tapes the box shut. Later the phone lights up with Mika's laughing face and a tiny dough wave in the corner."
+        ]
+      },
+      {
+        "title": "The Last Row of Stitches",
+        "logline": "A gruff retired father knits a tiny doll from his son's old school scarf, and it comes alive still attached to the yarn. The farther it runs, the more the scarf unravels in his hands.",
+        "genres": [
+          "family",
+          "fantasy",
+          "drama"
+        ],
+        "tone": "Quiet and dry-humored, a stoic man slowly melting, with a bittersweet snip at the end",
+        "setting": "A small tatami living room with a low kotatsu table and a rain-streaked window, the son's empty desk still in the corner",
+        "hook": "The child is literally tethered to him by a strand of yarn, and the only way to let it grow up is to cut the thread.",
+        "characters": [
+          {
+            "name": "Tetsuo",
+            "role": "The father: lean, sixties, buzz-cut white hair, thick black glasses, gray cardigan, scowls at everything and means none of it"
+          },
+          {
+            "name": "Ami",
+            "role": "The yarn child: palm-sized, knitted from a red-and-navy striped scarf, button eyes, one long red strand trailing back to Tetsuo's needles"
+          }
+        ],
+        "beats": [
+          "Setup: Tetsuo clumsily knits beside his son's empty desk, mutters 'Waste of a good scarf,' and finishes a lumpy little figure.",
+          "Inciting moment: The doll blinks its button eyes and tugs his finger. He drops his glasses. 'Don't. Absolutely not.' It hugs his thumb anyway.",
+          "Turn: He raises it around the kotatsu, teaching it to bow and fold laundry, and grumbles through a game of hide-and-seek. Each time Ami wanders, the yarn pulls and the scarf in his lap gets shorter.",
+          "Climax: Ami runs to the window, presses against the glass toward the wide world, and the yarn pulls tight. Only a few rows of scarf remain. Tetsuo holds the scissors and his hands shake.",
+          "Resolution: He says 'Go on, then,' snips the strand and opens the window. Ami waves and slips out. Tetsuo picks up his phone, hesitates, and finally calls his son: 'It's me. Nothing's wrong.'"
+        ]
+      },
+      {
+        "title": "Paper Wings in Autumn",
+        "logline": "A mother folds an origami crane from her daughter's old letters, and it unfolds into a tiny paper girl who wants only one thing: to learn to fly.",
+        "genres": [
+          "fantasy",
+          "family",
+          "drama"
+        ],
+        "tone": "Lyrical and gentle, with playful flight-lesson comedy and a sky-wide goodbye",
+        "setting": "A wooden veranda of an old countryside house overlooking golden rice fields at sunset, a shoebox of letters on the floorboards",
+        "hook": "The mother has to teach the very thing that will take her child away, and she's terrible at it, flapping her arms like a goose.",
+        "characters": [
+          {
+            "name": "Fumiko",
+            "role": "The mother: slim, late forties, long braid over one shoulder, indigo kimono-style house coat, soft-spoken but secretly silly"
+          },
+          {
+            "name": "Tsuru",
+            "role": "The paper girl: hand-sized, folded from cream letter paper with faded handwriting across her body, crane-wing sleeves, ink-dot eyes"
+          },
+          {
+            "name": "Old Crow",
+            "role": "A big glossy crow on the fence rail who heckles the flight lessons with sarcastic caws, then helps when it counts"
+          }
+        ],
+        "beats": [
+          "Setup: Fumiko rereads her daughter's childhood letters on the veranda, smiles sadly and folds one into a crane.",
+          "Inciting moment: The crane rustles, unfolds and becomes Tsuru, who announces, 'I want to fly!' and promptly faceplants off the step.",
+          "Turn: Fumiko gives flight lessons, flapping and hopping along the veranda while the Crow caws with laughter. Tsuru learns to glide a little farther each time, and Fumiko cheers louder than she means to.",
+          "Climax: A flock of geese passes overhead. Tsuru rises, wobbles, falls, and Fumiko catches her. Tsuru looks up at the sky, then at her. Fumiko smooths her creased wings and lifts her high on an open palm.",
+          "Resolution: The Crow swoops beside her as a guide, and Tsuru soars after the flock into the sunset. Fumiko waves until she's gone, then takes a fresh sheet of paper and begins a letter: 'Dear Yui...'"
+        ]
+      },
+      {
+        "title": "Sweet as Glass",
+        "logline": "A shy candy-sculptor father pulls a tiny sugar child from hot syrup. She adores him, but every warm hug makes her drip, so loving her means keeping his distance.",
+        "genres": [
+          "family",
+          "fantasy",
+          "comedy"
+        ],
+        "tone": "Sparkly and sugary with gentle physical comedy, turning tender and a little heartbreaking",
+        "setting": "A closed-for-winter amezaiku candy stall in a snowy shrine market at night, lanterns glowing, a scissor kit and syrup pot on the counter",
+        "hook": "A reversal: the parent's warmth is exactly what harms the child, so the goodbye is setting her free into the cold where she belongs.",
+        "characters": [
+          {
+            "name": "Goro",
+            "role": "The candy maker: big and bear-like, forties, red headband, round cheeks, white happi coat, huge hands that move with surprising delicacy"
+          },
+          {
+            "name": "Kohaku",
+            "role": "The sugar girl: thumb-tall, clear amber candy body that glints in lantern light, twin pigtails of spun sugar, rings like a bell when she laughs"
+          },
+          {
+            "name": "Hana",
+            "role": "Goro's grown daughter: seen only in a framed photo on the stall and, at the end, as a cheerful voice on a crackly radio request show"
+          }
+        ],
+        "beats": [
+          "Setup: Goro sculpts candy animals alone in the closed stall beside Hana's photo, muttering, 'No customers, no kids.'",
+          "Inciting moment: With a few scissor snips, a tiny girl forms from the syrup and rings out, 'Papa!' He nearly drops the stick.",
+          "Turn: In a giddy montage he plays with her, catching snowflakes and dancing on the counter. Each time he cuddles her close, her pigtails droop and drip, and he panics and fans her with his hat.",
+          "Climax: Kohaku goes sleepy and soft in the warm stall. Goro realizes she needs the cold, carries her to the open snow and has to lower her onto it, fighting every urge to hug her.",
+          "Resolution: She sparkles back to life among the snowflakes and dances off with them into the lantern light. On the stall radio, Hana's voice requests a song 'for my dad, the candy man.' Goro laughs and wipes his eyes."
+        ]
+      }
+    ]
+  ],
+  "picked": {
+    "choices": [
+      2
+    ],
+    "premises": [
+      {
+        "title": "The Last Row of Stitches",
+        "logline": "A gruff retired father knits a tiny doll from his son's old school scarf, and it comes alive still attached to the yarn. The farther it runs, the more the scarf unravels in his hands.",
+        "genres": [
+          "family",
+          "fantasy",
+          "drama"
+        ],
+        "tone": "Quiet and dry-humored, a stoic man slowly melting, with a bittersweet snip at the end",
+        "setting": "A small tatami living room with a low kotatsu table and a rain-streaked window, the son's empty desk still in the corner",
+        "hook": "The child is literally tethered to him by a strand of yarn, and the only way to let it grow up is to cut the thread.",
+        "characters": [
+          {
+            "name": "Tetsuo",
+            "role": "The father: lean, sixties, buzz-cut white hair, thick black glasses, gray cardigan, scowls at everything and means none of it"
+          },
+          {
+            "name": "Ami",
+            "role": "The yarn child: palm-sized, knitted from a red-and-navy striped scarf, button eyes, one long red strand trailing back to Tetsuo's needles"
+          }
+        ],
+        "beats": [
+          "Setup: Tetsuo clumsily knits beside his son's empty desk, mutters 'Waste of a good scarf,' and finishes a lumpy little figure.",
+          "Inciting moment: The doll blinks its button eyes and tugs his finger. He drops his glasses. 'Don't. Absolutely not.' It hugs his thumb anyway.",
+          "Turn: He raises it around the kotatsu, teaching it to bow and fold laundry, and grumbles through a game of hide-and-seek. Each time Ami wanders, the yarn pulls and the scarf in his lap gets shorter.",
+          "Climax: Ami runs to the window, presses against the glass toward the wide world, and the yarn pulls tight. Only a few rows of scarf remain. Tetsuo holds the scissors and his hands shake.",
+          "Resolution: He says 'Go on, then,' snips the strand and opens the window. Ami waves and slips out. Tetsuo picks up his phone, hesitates, and finally calls his son: 'It's me. Nothing's wrong.'"
+        ]
+      }
+    ],
+    "note": "One scene in one room. Keep the yarn tether as the central image, and let the father be the one who cuts the thread at the end."
+  },
+  "rounds": [
+    {
+      "questions": [
+        {
+          "question": "Does Ami ever speak, or only squeak and gesture?",
+          "suggested_answer": "Ami makes only soft squeaks and gestures, except for one word at the window before leaving: 'Papa.'"
+        },
+        {
+          "question": "When Tetsuo calls his son, do we hear the son's voice?",
+          "suggested_answer": "Yes, just a surprised, warm 'Dad?' before Tetsuo says 'It's me. Nothing's wrong,' and the film ends on his small smile."
+        },
+        {
+          "question": "What does the room look like after Ami leaves, and what happens to the scarf scrap?",
+          "suggested_answer": "The rain has stopped and sunlight comes through the open window. Tetsuo wraps the few remaining rows of scarf around his own neck before picking up the phone."
+        }
+      ],
+      "answer": "Yes to all three suggestions as written."
+    }
+  ],
+  "story": {
+    "title": "The Last Row of Stitches",
+    "logline": "A gruff retired father knits a tiny doll from his absent son's old school scarf, and when it comes alive tethered to his needles by a single red strand, he must raise it, then cut the thread himself.",
+    "genres": [
+      "family",
+      "fantasy",
+      "drama"
+    ],
+    "tone": "Quiet and dry-humored: a stoic man slowly melting, warm and funny with a bittersweet snip at the end.",
+    "look": "Soft hand-painted present-day Japan: a dim tatami room in muted grays and tea browns, rain-streaked window light, with the scarf's red-and-navy stripes as the only bright color, turning to clear golden sunlight at the end.",
+    "characters": [
+      {
+        "key": "TETSUO",
+        "name": "Tetsuo",
+        "title": "The father",
+        "role": "protagonist",
+        "gender": "male",
+        "description": "Japanese man in his late sixties, lean and slightly stooped, buzz-cut white hair, deep scowl lines, thick black rectangular glasses, bushy white eyebrows; wears a worn gray knit cardigan over a white undershirt and dark brown slacks, gray socks.",
+        "anime_tags": [
+          "1boy",
+          "old man",
+          "white hair",
+          "buzz cut",
+          "black-framed eyewear",
+          "thick eyebrows",
+          "frown",
+          "grey cardigan",
+          "white undershirt",
+          "brown pants",
+          "socks"
+        ],
+        "tag_noun": "the old man in the gray cardigan and thick black glasses",
+        "voice": "en-US-RogerNeural",
+        "recurring": false
+      },
+      {
+        "key": "AMI",
+        "name": "Ami",
+        "title": "The yarn child",
+        "role": "deuteragonist",
+        "gender": "female",
+        "description": "Palm-sized knitted doll, lumpy and uneven, knitted from red-and-navy striped wool, round head with two black shiny button eyes and a tiny stitched smile, stubby arms and legs; one long red yarn strand trails from her back to the old man's knitting needles.",
+        "anime_tags": [
+          "chibi",
+          "knitted doll",
+          "red and navy stripes",
+          "button eyes",
+          "yarn",
+          "red string",
+          "tiny",
+          "no humans",
+          "cute"
+        ],
+        "tag_noun": "the tiny striped yarn doll with button eyes",
+        "voice": "en-US-AnaNeural",
+        "recurring": false
+      },
+      {
+        "key": "KENJI",
+        "name": "Kenji",
+        "title": "The son",
+        "role": "supporting (voice on phone only)",
+        "gender": "male",
+        "description": "Japanese man around thirty, short neat black hair, kind tired eyes, clean-shaven; wears a white dress shirt with loosened navy tie. Heard only over the phone, never seen on screen.",
+        "anime_tags": [
+          "1boy",
+          "black hair",
+          "short hair",
+          "brown eyes",
+          "white shirt",
+          "navy necktie",
+          "loose necktie"
+        ],
+        "tag_noun": "the son on the other end of the phone",
+        "voice": "en-US-EricNeural",
+        "recurring": false
+      }
+    ],
+    "beats": [
+      "Setup: In a rainy tatami room beside his son's empty desk, Tetsuo clumsily knits from an old red-and-navy school scarf, mutters 'Waste of a good scarf,' and finishes a lumpy little figure.",
+      "Inciting moment: The doll blinks its button eyes and tugs his finger; Tetsuo drops his glasses, says 'Don't. Absolutely not,' and it hugs his thumb anyway.",
+      "Turn: He raises Ami around the kotatsu, teaching her to bow and fold laundry and grumbling through hide-and-seek, while every time she wanders the yarn pulls and the scarf in his lap grows shorter.",
+      "Climax: Ami runs to the window and presses against the glass toward the wide world; the yarn pulls tight, only a few rows of scarf remain, and Tetsuo holds the scissors with shaking hands as she whispers 'Papa.'",
+      "Resolution: He says 'Go on, then,' snips the strand and opens the window; Ami waves and slips out into the clearing sunlight, Tetsuo wraps the last rows of scarf around his neck, calls his son, hears a warm 'Dad?' and answers 'It's me. Nothing's wrong,' with a small smile."
+    ],
+    "scenes": [
+      {
+        "int_ext": "INT",
+        "location": "TETSUO'S LIVING ROOM",
+        "time_of_day": "DAY",
+        "title": "The Last Row of Stitches",
+        "setting": "A small tatami living room with a low kotatsu table, a rain-streaked window, a basket of laundry, and the son's empty wooden desk in the corner with a faded school photo. Rain gives way to sunlight by the end.",
+        "setting_tags": [
+          "indoors",
+          "tatami",
+          "kotatsu",
+          "japanese room",
+          "rain",
+          "window",
+          "wooden desk",
+          "laundry basket",
+          "knitting needles",
+          "yarn",
+          "scissors",
+          "smartphone",
+          "dim lighting",
+          "sunlight"
+        ],
+        "summary": "Tetsuo knits a lumpy doll from his son's old scarf, muttering 'Waste of a good scarf.' It blinks and tugs his finger; he drops his glasses: 'Don't. Absolutely not.' It hugs his thumb. A montage around the kotatsu: he teaches Ami to bow, to fold a sock, grumbles through hide-and-seek, and each time she wanders the red strand pulls and the scarf in his lap shrinks. Ami runs to the window and presses her button eyes to the rainy glass; the yarn goes taut, a few rows left. Tetsuo lifts the scissors, hands shaking. Ami turns: 'Papa.' He says 'Go on, then,' snips the thread and opens the window to fresh sunlight. Ami waves and slips out. He wraps the last scrap of scarf around his neck, picks up his phone, hesitates, dials. KENJI (V.O.): 'Dad?' Tetsuo: 'It's me. Nothing's wrong.' He smiles.",
+        "speakers": [
+          "TETSUO",
+          "AMI",
+          "KENJI"
+        ],
+        "also_present": [],
+        "opening": "Rain streaks the window as Tetsuo's wrinkled hands work clumsy needles through a red-and-navy striped scarf beside an empty desk.",
+        "length": "medium",
+        "scene_id": "S01",
+        "card": {
+          "heading": "INT. TETSUO'S LIVING ROOM - DAY",
+          "int_ext": "INT",
+          "time_of_day": "DAY",
+          "location": "TETSUO'S LIVING ROOM",
+          "speakers": [
+            "TETSUO",
+            "AMI",
+            "KENJI"
+          ],
+          "also_present": [],
+          "opening": "Rain streaks the window as Tetsuo's wrinkled hands work clumsy needles through a red-and-navy striped scarf beside an empty desk.",
+          "words": 150,
+          "length": "medium"
+        },
+        "heading": "INT. TETSUO'S LIVING ROOM - DAY"
+      }
+    ]
+  },
+  "calls": [
+    {
+      "step": "pitch",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "stop_reason": "end_turn",
+      "input_tokens": 1177,
+      "output_tokens": 3893,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "dollars": 0.082568,
+      "seconds": 49.93
+    },
+    {
+      "step": "questions_1",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "stop_reason": "end_turn",
+      "input_tokens": 1589,
+      "output_tokens": 529,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "dollars": 0.016936,
+      "seconds": 9.69
+    },
+    {
+      "step": "questions_2",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "stop_reason": "end_turn",
+      "input_tokens": 1862,
+      "output_tokens": 167,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "dollars": 0.010788,
+      "seconds": 3.16
+    },
+    {
+      "step": "story_card",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "stop_reason": "end_turn",
+      "input_tokens": 3868,
+      "output_tokens": 2277,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "dollars": 0.061012,
+      "seconds": 24.37
+    },
+    {
+      "step": "write_S01",
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "stop_reason": "end_turn",
+      "input_tokens": 2577,
+      "output_tokens": 706,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "dollars": 0.024428,
+      "seconds": 7.8
+    },
+    {
+      "step": "shots_S01",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "stop_reason": "end_turn",
+      "input_tokens": 2878,
+      "output_tokens": 2115,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "dollars": 0.053812,
+      "seconds": 20.49
+    },
+    {
+      "step": "shots_S01",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "stop_reason": "end_turn",
+      "input_tokens": 2943,
+      "output_tokens": 2114,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "dollars": 0.054052,
+      "seconds": 18.5
+    }
+  ],
+  "written": [
+    {
+      "scene_id": "S01",
+      "heading": "INT. TETSUO'S LIVING ROOM - DAY",
+      "fountain": "INT. TETSUO'S LIVING ROOM - DAY\n\nRain streaks the window. TETSUO (70s) works clumsy needles through a red-and-navy striped school scarf. Beside him, an empty child's desk.\n\nTETSUO\nWaste of a good scarf.\n\nHe binds off a lumpy little doll. Button eyes. One arm longer than the other. A single red strand runs from its back to his needles.\n\nThe doll blinks. It tugs his finger.\n\nTetsuo's glasses drop into his lap.\n\nTETSUO\nDon't. Absolutely not.\n\nIt hugs his thumb anyway.\n\nAt the kotatsu, Tetsuo bows stiffly. AMI copies him and tips onto her face. He rights her with one finger.\n\nShe folds a sock badly. He refolds it. She unfolds it.\n\nShe hides behind a teacup. He looks everywhere else, grumbling. Each time she wanders, the red strand pulls, and the scarf in his lap grows shorter.\n\nAmi runs to the window and presses her button eyes to the rainy glass.\n\nThe yarn goes taut. Only a few rows of scarf remain.\n\nTetsuo lifts the scissors. His hands shake.\n\nAMI\nPapa.\n\nTETSUO\nGo on, then.\n\nHe snips the thread and opens the window. The rain has stopped. Fresh sunlight pours in.\n\nAmi waves, then slips out into the light.\n\nTetsuo wraps the last scrap of scarf around his neck. He picks up his phone. Hesitates. Dials.\n\nKENJI (V.O.)\nDad?\n\nTETSUO\nIt's me. Nothing's wrong.\n\nHe smiles.\n",
+      "format": {
+        "valid": true,
+        "parses": true,
+        "heading_match": true,
+        "errors": []
+      },
+      "repaired": false,
+      "fidelity": {
+        "speakers_covered": 1.0,
+        "heading_match": true,
+        "length_match": true,
+        "words": 221
+      },
+      "examples": [
+        {
+          "film": "Fight Club_1999",
+          "scene_idx": 81
+        },
+        {
+          "film": "Home Alone_1990",
+          "scene_idx": 198
+        },
+        {
+          "film": "Boyz n the Hood_1991",
+          "scene_idx": 40
+        }
+      ],
+      "copy_rate_examples": 0.0,
+      "elements": 27,
+      "copy_rate_corpus": 0.0
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01_01",
+      "scene_id": "S01",
+      "beat": "Rain streaks the window as Tetsuo knits the striped school scarf beside an empty child's desk.",
+      "characters": [
+        "TETSUO"
+      ],
+      "scale": "LS",
+      "coarse": "wide",
+      "angle": "high",
+      "lens": "35mm",
+      "lighting": "Dim gray rain-streaked window light, muted tea-brown tatami, red-and-navy scarf the only bright color",
+      "composition": "Tetsuo small at left on tatami, empty child's desk right, rainy window behind",
+      "camera_move": "jib_down",
+      "mood": "lonely, quiet",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "establishing",
+      "lines": [
+        {
+          "speaker": "TETSUO",
+          "text": "Waste of a good scarf."
+        }
+      ],
+      "duration_s": 5.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_02",
+      "scene_id": "S01",
+      "beat": "A lumpy striped doll blinks its button eyes and tugs Tetsuo's finger.",
+      "characters": [
+        "AMI",
+        "TETSUO"
+      ],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "85mm",
+      "lighting": "Soft gray window light catching the shiny button eyes",
+      "composition": "Doll in his palm, red strand trailing to the needles, his fingertip in her stubby hand",
+      "camera_move": "dolly_in",
+      "mood": "magical, startling",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "reveal",
+      "lines": [],
+      "duration_s": 4.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_03",
+      "scene_id": "S01",
+      "beat": "Tetsuo's glasses slip into his lap as he scowls at the living doll.",
+      "characters": [
+        "TETSUO"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "low",
+      "lens": "50mm",
+      "lighting": "Cool rain light on his scowl lines, glasses falling",
+      "composition": "Face centered, bushy eyebrows raised, glasses mid-drop at bottom of frame",
+      "camera_move": "static",
+      "mood": "gruff denial",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "reaction",
+      "lines": [
+        {
+          "speaker": "TETSUO",
+          "text": "Don't. Absolutely not."
+        }
+      ],
+      "duration_s": 4.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_04",
+      "scene_id": "S01",
+      "beat": "The doll hugs Tetsuo's thumb anyway.",
+      "characters": [
+        "AMI",
+        "TETSUO"
+      ],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "high",
+      "lens": "85mm",
+      "lighting": "Warm faint glow on the wool against gray room",
+      "composition": "Tiny arms wrapped around his big thumb, red strand curving away",
+      "camera_move": "static",
+      "mood": "tender",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "insert",
+      "lines": [],
+      "duration_s": 3.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_05",
+      "scene_id": "S01",
+      "beat": "At the kotatsu Ami copies Tetsuo's stiff bow and tips onto her face.",
+      "characters": [
+        "TETSUO",
+        "AMI"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "35mm",
+      "lighting": "Soft gray daylight, warm kotatsu quilt tones",
+      "composition": "Tetsuo bowing at left, Ami face-down on the kotatsu top right",
+      "camera_move": "static",
+      "mood": "gently comic",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage",
+      "lines": [],
+      "duration_s": 3.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_06",
+      "scene_id": "S01",
+      "beat": "Ami holds up a badly folded sock while Tetsuo reaches to refold it.",
+      "characters": [
+        "TETSUO",
+        "AMI"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "high",
+      "lens": "50mm",
+      "lighting": "Soft gray daylight on the kotatsu",
+      "composition": "Crumpled gray sock between them, his hand entering frame",
+      "camera_move": "static",
+      "mood": "patient, playful",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage",
+      "lines": [],
+      "duration_s": 3.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_07",
+      "scene_id": "S01",
+      "beat": "Ami hides behind a teacup while Tetsuo grumbles, looking the wrong way.",
+      "characters": [
+        "TETSUO",
+        "AMI"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "low",
+      "lens": "35mm",
+      "lighting": "Dim room, steam from the teacup catching window light",
+      "composition": "Ami peeking from behind teacup foreground, Tetsuo blurred behind looking away",
+      "camera_move": "pan_left",
+      "mood": "warm, mischievous",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage",
+      "lines": [],
+      "duration_s": 3.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_08",
+      "scene_id": "S01",
+      "beat": "The red strand pulls and the scarf in Tetsuo's lap unravels shorter.",
+      "characters": [],
+      "scale": "ECS",
+      "coarse": "close",
+      "angle": "overhead",
+      "lens": "85mm",
+      "lighting": "Gray light, red yarn vivid",
+      "composition": "Shrinking scarf on brown slacks, red strand leading off-frame",
+      "camera_move": "tilt_down",
+      "mood": "bittersweet foreboding",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "insert",
+      "lines": [],
+      "duration_s": 3.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_09",
+      "scene_id": "S01",
+      "beat": "Ami presses her button eyes to the rainy glass, the yarn stretched taut.",
+      "characters": [
+        "AMI"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "eye_level",
+      "lens": "50mm",
+      "lighting": "Silver rain light backlighting her silhouette",
+      "composition": "Tiny Ami on sill against rain-streaked window, taut red line across frame",
+      "camera_move": "dolly_in",
+      "mood": "longing",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage",
+      "lines": [],
+      "duration_s": 4.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_10",
+      "scene_id": "S01",
+      "beat": "Tetsuo lifts the scissors with shaking hands as Ami turns and calls him Papa.",
+      "characters": [
+        "TETSUO",
+        "AMI"
+      ],
+      "scale": "CS",
+      "coarse": "close",
+      "angle": "eye_level",
+      "lens": "85mm",
+      "lighting": "Cold window light on his glasses, Ami soft in background",
+      "composition": "Shaking scissors and his face foreground, Ami small at window behind",
+      "camera_move": "dolly_in",
+      "mood": "heartbreaking resolve",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "reaction",
+      "lines": [
+        {
+          "speaker": "AMI",
+          "text": "Papa."
+        },
+        {
+          "speaker": "TETSUO",
+          "text": "Go on, then."
+        }
+      ],
+      "duration_s": 5.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_11",
+      "scene_id": "S01",
+      "beat": "Tetsuo opens the window to sunlight as Ami waves and slips out.",
+      "characters": [
+        "TETSUO",
+        "AMI"
+      ],
+      "scale": "FS",
+      "coarse": "wide",
+      "angle": "low",
+      "lens": "24mm",
+      "lighting": "Clear golden sunlight flooding in, rain gone",
+      "composition": "Ami waving on sill, cut red thread trailing, Tetsuo's hand on window frame",
+      "camera_move": "dolly_out",
+      "mood": "release, hope",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "reveal",
+      "lines": [],
+      "duration_s": 4.0,
+      "duration_adjusted": false
+    },
+    {
+      "id": "S01_12",
+      "scene_id": "S01",
+      "beat": "Wearing the last scrap of scarf, Tetsuo calls his son and smiles.",
+      "characters": [
+        "TETSUO"
+      ],
+      "scale": "MS",
+      "coarse": "medium",
+      "angle": "eye_level",
+      "lens": "50mm",
+      "lighting": "Warm golden sunlight across his face and the red-and-navy scrap",
+      "composition": "Tetsuo by the open window, phone to ear, empty desk softly behind",
+      "camera_move": "dolly_out",
+      "mood": "quiet reconciliation",
+      "time_of_day": "DAY",
+      "int_ext": "INT",
+      "grammar": "coverage",
+      "lines": [
+        {
+          "speaker": "KENJI",
+          "text": "Dad?"
+        },
+        {
+          "speaker": "TETSUO",
+          "text": "It's me. Nothing's wrong."
+        }
+      ],
+      "duration_s": 6.0,
+      "duration_adjusted": false
+    }
+  ]
+}

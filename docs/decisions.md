@@ -591,6 +591,42 @@ skipped (the 4th is the anime checkpoint smoke test, which skips until the model
   trailer frames. It stays on disk and is now in `.gitignore`, so it never lands in history if the
   repo goes public.
 
+## 2026-12-19: P3 story stages built and test-run (Shreya: "yes go ahead with steps 0 to 5", "u can do paid calls too", "make the story picker with a little more options", "a story like the bao short film", "take ur picks and finish the test run")
+
+- **Code** on `feature/story` (from `develop`), not committed yet: `scripts/story/claude.py` (one
+  door to Claude: claude-opus-5-5, explicit effort, JSON-schema structured output, server-side
+  refusal fallback, streaming, refusal and max_tokens raise, tokens and dollars per call),
+  `interview.py`, `screenplay.py`, `shot_plan.py`, `make_story.py` (CLI, state in
+  `stories/<slug>/state.json`), `tests/test_story.py` (14 tests, fake client, $0).
+- **Story picker** (her ask for more options): mode, length (one scene or a ~3 min short), tone,
+  genres (the writer's 19), audience, number of premises (2 to 6, default 4), `more` for a new batch
+  that avoids earlier titles, and picking two premises to blend them, with a free note.
+- **Efforts** (my picks, from the plan): interview and shot plan medium, screenplay high. Up to 3
+  question rounds, each question with a suggested answer.
+- **Shot plan writes the frozen eval story's schema**, plus `lines`, `duration_s`, `voice`, `mode`,
+  `look`, `beats` and each scene's `fountain`, so `shot_list.load_story` reads it unchanged (tested).
+  Code, not the model, decides: every dialogue line voiced in exactly one shot in script order, coarse
+  from scale, INT/EXT and time from the heading, durations long enough to speak the lines (~2.5 words
+  per second, inferred), and `recurring` (a character in 2+ shots).
+- **Test run** (`data/outputs/story_round-one_run.json`, `stories/round-one/`): idea written by me in
+  the spirit of Bao (a lonely parent re-raises a handmade child, then lets it go), anime mode, one
+  scene, family / fantasy / drama, all ages. Bao looked up first (Wikipedia, NPR). Of 4 premises I
+  skipped #1 on purpose (a mother whose dumpling comes alive is Bao itself) and picked #2 "The Last
+  Row of Stitches" (a father's knitted doll tethered by yarn; two characters, one room). Took the
+  suggested answers to the one question round. Result: scene valid with no repair, card fidelity
+  speakers 1.0, heading and length match, **copy rate 0.000 against the 3 examples and against all
+  65,045 acclaimed train scenes** (9,719,616 unique 8-gram hashes, cached in
+  `data/processed/writer/ngram8_acclaimed_train.npy`).
+- **Two fixes after reading the first shot plan** (kept as `stories/round-one/story_plan_v1.json`):
+  beats packed a montage into one still (41 words, bow + sock + hide and seek), so the prompt now
+  asks for one moment per shot and the range is 6 to 12; and `recurring` came back false for every
+  character (Claude read it per scene), so code now sets it from the shots. Replan: 12 shots, 47 s,
+  beats 6 to 16 words, Tetsuo and Ami recurring.
+- **Cost:** $0.3036 over 7 calls (pitch $0.083, questions $0.028, card $0.061, scene $0.024, two shot
+  plans $0.108), 115 s of calls for the first 6.
+- **Open craft note for Shreya:** the replanned scene has no shot of the snip itself (scissors raised,
+  then the window opens), so the climax happens between cuts.
+
 ## Open
 
 - Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.
