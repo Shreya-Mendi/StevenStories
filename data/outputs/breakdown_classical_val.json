@@ -124,7 +124,7 @@
   "config": {},
   "seed": 0,
   "seconds": null,
-  "git_commit": null,
+  "git_commit": "ac6d6ef6a7d61b44e31c472a1adfcba454a9065f",
   "code_sha256": "c2f9c3c1f6d336cdbcb6fd9a8503076ee45be428bf8664f084cc3cc295fbbe24",
   "code_files": [
     "scripts/breakdown/build_features.py",
@@ -135,5 +135,5 @@
     "scripts/breakdown/train_classical.py"
   ],
   "python": "3.13.7",
-  "created": "2026-10-15T22:17:50-0400"
+  "created": "2026-12-20T01:27:07-0500"
 }

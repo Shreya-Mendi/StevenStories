@@ -1,0 +1,139 @@
+{
+  "stage": "breakdown",
+  "model": "deep_learning",
+  "split": "val",
+  "n": {
+    "films": 193,
+    "units": 264070,
+    "scenes": 26596,
+    "shot_labeled_units": 1402
+  },
+  "metrics": {
+    "boundary": {
+      "exact": {
+        "precision": 0.9198,
+        "recall": 0.8578,
+        "f1": 0.8877,
+        "tp": 22648,
+        "n_pred": 24624,
+        "n_true": 26403
+      },
+      "within_1": {
+        "precision": 0.9286,
+        "recall": 0.866,
+        "f1": 0.8962,
+        "tp": 22865,
+        "n_pred": 24624,
+        "n_true": 26403
+      }
+    },
+    "int_ext": {
+      "n": 26002,
+      "macro_f1": 0.6179,
+      "accuracy": 0.8215,
+      "per_class_f1": {
+        "INT": 0.8659,
+        "EXT": 0.8145,
+        "INT/EXT": 0.1733
+      },
+      "confusion": {
+        "labels": [
+          "INT",
+          "EXT",
+          "INT/EXT"
+        ],
+        "matrix": [
+          [
+            13175,
+            1969,
+            818
+          ],
+          [
+            1126,
+            8024,
+            354
+          ],
+          [
+            169,
+            205,
+            162
+          ]
+        ]
+      }
+    },
+    "time_of_day": {
+      "n": 21861,
+      "macro_f1": 0.7209,
+      "accuracy": 0.7295,
+      "per_class_f1": {
+        "DAY": 0.7699,
+        "NIGHT": 0.6718
+      },
+      "confusion": {
+        "labels": [
+          "DAY",
+          "NIGHT"
+        ],
+        "matrix": [
+          [
+            9895,
+            2742
+          ],
+          [
+            3171,
+            6053
+          ]
+        ]
+      }
+    },
+    "shot": {
+      "n": 1402,
+      "macro_f1": 0.5098,
+      "accuracy": 0.8124,
+      "per_class_f1": {
+        "close": 0.885,
+        "medium": 0.0,
+        "wide": 0.6444
+      },
+      "confusion": {
+        "labels": [
+          "close",
+          "medium",
+          "wide"
+        ],
+        "matrix": [
+          [
+            1004,
+            0,
+            31
+          ],
+          [
+            114,
+            0,
+            2
+          ],
+          [
+            116,
+            0,
+            135
+          ]
+        ]
+      }
+    }
+  },
+  "config": {},
+  "seed": 0,
+  "seconds": null,
+  "git_commit": "ac6d6ef6a7d61b44e31c472a1adfcba454a9065f",
+  "code_sha256": "09e79e347b1914fee2d2f14be198347232a3621587cba51cc401a59201e4a77e",
+  "code_files": [
+    "scripts/breakdown/build_features.py",
+    "scripts/breakdown/evaluate.py",
+    "scripts/breakdown/make_dataset.py",
+    "scripts/breakdown/metrics.py",
+    "scripts/breakdown/screenplay.py",
+    "scripts/breakdown/train_deep_learning.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-20T01:27:07-0500"
+}

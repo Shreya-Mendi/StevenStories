@@ -1,0 +1,40 @@
+{
+  "stage": "breakdown",
+  "model": "deep_learning",
+  "split": "val",
+  "n": {
+    "sweep_runs": 4,
+    "subset_films": 300,
+    "eval_films": 40
+  },
+  "metrics": {
+    "gate": {
+      "first": 3.3631238102912904,
+      "last": 2.158021557331085,
+      "passed": true
+    },
+    "sweep_val_f1_within_1": {
+      "dl_sweep_partial_lr1e-05": 0.8184,
+      "dl_sweep_partial_lr3e-05": 0.8529,
+      "dl_sweep_partial_lr5e-05": 0.8597,
+      "dl_sweep_full_lr2e-05": 0.8741
+    },
+    "selected": {
+      "freeze": "full",
+      "lr": 2e-05
+    },
+    "full_run_val_f1_within_1": 0.8962,
+    "full_run_threshold": 0.9
+  },
+  "config": {},
+  "seed": null,
+  "seconds": null,
+  "git_commit": null,
+  "code_sha256": "9ed615473d85e844650a42936d2e640d016180fbd57c4dc7f7c41cc26fa9b6f0",
+  "code_files": [
+    "scripts/breakdown/optimize.py",
+    "scripts/breakdown/train_deep_learning.py"
+  ],
+  "python": "3.13.18",
+  "created": "2026-12-10T07:05:39+0000"
+}

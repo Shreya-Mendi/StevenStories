@@ -50,5 +50,18 @@
       "scenes": 26596,
       "shot_labeled_units": 1402
     }
+  },
+  "deep_learning": {
+    "boundary_f1_exact": 0.8877,
+    "boundary_f1_within_1": 0.8962,
+    "int_ext_macro_f1": 0.6179,
+    "time_of_day_macro_f1": 0.7209,
+    "shot_macro_f1": 0.5098,
+    "n": {
+      "films": 193,
+      "units": 264070,
+      "scenes": 26596,
+      "shot_labeled_units": 1402
+    }
   }
 }

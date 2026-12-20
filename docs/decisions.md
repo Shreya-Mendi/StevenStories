@@ -970,6 +970,23 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
   extra memory on a G4 is a later speed-up, not part of this change.
 - **Risk.** G4 is a newer card generation than the pinned sound repos were built on. The budget cap, the
   one-clip speed test and the per-step resume limit what a failure costs.
+- **Retries, same night (Chrome):** G4 three times and A100 twice, each HTTP 503 after 180 s. A CPU runtime
+  connected in 3 s and was deleted, so the account and notebook work and the big GPUs were simply not
+  available. Nothing was billed. Retries stopped at 06:34 UTC.
+
+## 2026-12-20: breakdown deep learning results pulled from the 2026-12-10 A100 run (Shreya: "yes pull the breakdown results")
+
+- Pulled from the private repo (`runs/a100/breakdown/artifacts/`): the training, sweep, mini-fit and
+  selection JSONs into `data/outputs/`, and the four deep learning prediction parquets (val and test,
+  ~0.6 MB) into `data/processed/breakdown/preds/` (git-ignored). The 596 MB checkpoint stays in the repo
+  until the app needs it.
+- Colab's `breakdown_comparison_{split}.json` hold only the deep learning row (Colab had no naive or
+  classical predictions), so they were not copied. Instead `scripts/breakdown/evaluate.py` rescored every
+  tier on the Mac from the prediction files. The deep learning metrics match Colab's files exactly on both
+  splits (test boundary F1 exact 0.8857, within one unit 0.8893). The naive and classical metrics are
+  unchanged; their JSONs now carry the git commit they were scored at.
+- `make_figures.py` regenerated the tables: the breakdown table gains its deep learning row, and the
+  shotcheck tables gain the ResNet and ShotVL rows that were missing.
 
 ## Open
 
