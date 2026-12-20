@@ -33,8 +33,10 @@ AUDIENCES = ("all ages", "teens and up", "adults")
 GENRES = tuple(GENRE_MAP)
 WORDS_FOR_LENGTH = {"short": 50, "medium": 150, "long": 300}
 
-# edge-tts neural voices (Microsoft, free, online). Names to be checked against `edge-tts --list-voices`
-# when P7 installs edge-tts; a missing name falls back to the nearest voice of the same gender then.
+# edge-tts neural voices (Microsoft, free, online). Checked against `edge-tts --list-voices` on
+# 2026-12-19 (data/outputs/film_voice_check.json): five names were no longer served and were replaced
+# (en-GB-Sonia, en-GB-Libby, en-GB-Ryan, en-GB-Thomas, en-AU-William). scripts/film/voice.RETIRED_VOICES
+# maps those old names to the nearest live voice, so stories written before the fix still play.
 VOICES = {
     "en-US-AriaNeural": "female, adult, American",
     "en-US-JennyNeural": "female, adult, American, warm",
@@ -44,12 +46,12 @@ VOICES = {
     "en-US-ChristopherNeural": "male, adult, American, deep",
     "en-US-EricNeural": "male, adult, American, light",
     "en-US-RogerNeural": "male, older, American",
-    "en-GB-SoniaNeural": "female, adult, British",
-    "en-GB-LibbyNeural": "female, young, British",
-    "en-GB-RyanNeural": "male, adult, British, warm",
-    "en-GB-ThomasNeural": "male, adult, British",
+    "en-GB-HollieNeural": "female, adult, British",
+    "en-US-AvaNeural": "female, adult, American, caring",
+    "en-GB-OliverNeural": "male, adult, British",
+    "en-US-AndrewNeural": "male, adult, American, warm",
     "en-AU-NatashaNeural": "female, adult, Australian",
-    "en-AU-WilliamNeural": "male, adult, Australian",
+    "en-AU-WilliamMultilingualNeural": "male, adult, Australian",
     "en-IN-NeerjaNeural": "female, adult, Indian English",
     "en-IN-PrabhatNeural": "male, adult, Indian English",
     "en-IE-EmilyNeural": "female, adult, Irish",

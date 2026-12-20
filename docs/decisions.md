@@ -670,6 +670,56 @@ skipped (the 4th is the anime checkpoint smoke test, which skips until the model
 - **Installs for the parallel build:** edge-tts 7.4.2, fastapi 0.168.3, uvicorn 0.58.0, playwright
   1.66.1 with Chromium (593 MB in `~/Library/Caches/ms-playwright`; estimate was ~150 to 200 MB).
 
+## 2026-12-19: P7 tooling: voice, music and edit, proven on a round-one animatic (Shreya's go for the parallel build)
+
+- **Code** on `feature/edit` (from `feature/reference`): `scripts/film/` with `timeline.py` (one frame
+  clock for cards, shots and lines), `voice.py` (edge-tts per character, macOS `say` offline, cache,
+  measured spoken length), `music.py` (the SCAI film's numpy synth ported into
+  `score(seconds, mood, bpm, sections, hooks)`, plus ducking), `reel.py` + `reel.html` (opening and
+  closing cards in the SCAI reel look, Playwright + Chromium, ffmpeg), `edit.py` (the cut and the mix,
+  H.264 + AAC; CLI for a folder of clips or stills), `animatic.py`. Tests: `tests/test_film.py`, fakes
+  only, no network.
+- **Voice list check** (`data/outputs/film_voice_check.json`, `edge-tts --list-voices` on 2026-12-19:
+  309 voices, 44 English): 5 of the 20 names in `interview.VOICES` are no longer served:
+  en-GB-SoniaNeural, en-GB-LibbyNeural, en-GB-RyanNeural, en-GB-ThomasNeural, en-AU-WilliamNeural.
+  Replaced in the list by en-GB-HollieNeural, en-US-AvaNeural, en-GB-OliverNeural, en-US-AndrewNeural,
+  en-AU-WilliamMultilingualNeural (no second live en-GB voice of either gender exists, so two slots
+  went to US voices). `voice.RETIRED_VOICES` maps the old names to the nearest live voice so a story
+  written earlier still plays. Round-one's three voices (Roger, Ana, Eric) are all live. Reader's
+  `tts.py` narrator (en-GB-RyanNeural) is one of the retired five (inferred: Reader now falls back to
+  `say`; not tested, Reader is outside this project).
+- **Measured, not estimated, line lengths.** edge-tts pads each file with 1.0 to 1.4 s of silence on round-one, so
+  the spoken length is measured on the audio (10 ms frames within 35 dB of the loudest). Round-one
+  (`data/outputs/film_round-one_animatic.json`): 6 lines, 7.47 s spoken, 2.28 words per spoken second
+  against the shot plan's ~2.5. Largest miss: "Don't. Absolutely not." 2.21 s spoken against a 1.2 s
+  estimate (the pause between the sentences); it still ends 1.49 s before its shot does. **No line
+  runs past its shot.** A line that would is kept going over the next shot (an L-cut) and listed as an
+  overrun; two lines never overlap.
+- **Line placement:** 0.3 s after the shot's first frame (the cut lands before the voice), 0.3 s
+  between lines in one shot, both inside the shot plan's 0.6 s per line pause budget.
+- **Levels and ducking (my picks, documented in `music.py` and `voice.py`):** each line to -20 dBFS
+  active speech level (pauses left out, after P.56; plain RMS read the two lines with a pause 2.05 and
+  2.17 dB low), peaks caught by a 5 ms lookahead limiter at -2 dBFS. Music bed 4 dB under a line
+  (-24.0 dBFS RMS under the shots), louder under the cards (SCAI levels 0.9 cards, 0.55 story). Duck:
+  10 dB, offline sidechain keyed by the voice track, gate -45 dBFS, 150 ms lookahead, 50 ms attack,
+  400 ms release, 300 ms hold. Achieved on round-one: -9.92 dB under speech, mix peak -1.62 dBFS, no
+  trim.
+- **Transitions:** hard cuts inside a scene; a 0.5 s dissolve in and out of the reel cards; inside a
+  scene a dissolve only where the story says time passes. For round-one I put dissolves into S01_05
+  and S01_06, the two montage moments (the screenplay's raising-Ami montage); everything else cuts.
+  Overridable per shot (`transition_in`) or by `--dissolve`.
+- **Clip conform rule** for when the animate stage delivers clips: longer than the shot, trim the end;
+  up to 1.25x shorter, slow it down; shorter than that, play it and hold the last frame. Logged per
+  shot.
+- **Animatic** (`data/outputs/media/round-one_animatic.mp4`, git-ignored): 54.0 s (4.5 s open, 45.5 s
+  of scene, 5.0 s close; four 0.5 s dissolves overlap, two at the cards and two in the montage), 1,296 frames at 24 fps, 1280x720,
+  H.264 + AAC 48 kHz stereo. Pictures: the depth map of each shot's top-1 reference from
+  `stories/round-one/references.json` (12 of 12 found; sha256 in the results JSON), Ken Burns per
+  camera_move, slate with shot id, size, move and beat. Depth maps are derived structure, never trailer
+  pixels. Credits on the closing card say what is a placeholder.
+- **Not done here:** no `setup.py` stage entry (the film stage has no models to train); P7's two
+  finished scenes wait for P5 stills and P6 clips.
+
 ## Open
 
 - Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.
