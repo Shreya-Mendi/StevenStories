@@ -1,0 +1,1633 @@
+{
+  "stage": "shotcheck",
+  "model": "all",
+  "split": "anime_test",
+  "n": {
+    "frames": 74,
+    "franchises": 44,
+    "blind_frames": 71,
+    "live_action_test_frames": 514
+  },
+  "metrics": {
+    "rows": {
+      "naive": {
+        "macro_f1_5": 0.1276,
+        "accuracy_5": 0.1622,
+        "macro_f1_3": 0.2927,
+        "accuracy_3": 0.2973,
+        "blind_macro_f1_5": 0.1295,
+        "blind_accuracy_5": 0.169,
+        "blind_macro_f1_3": 0.2727,
+        "params": 5,
+        "ms_per_image": null
+      },
+      "classical": {
+        "macro_f1_5": 0.2382,
+        "accuracy_5": 0.2838,
+        "macro_f1_3": 0.4053,
+        "accuracy_3": 0.4189,
+        "blind_macro_f1_5": 0.1748,
+        "blind_accuracy_5": 0.2113,
+        "blind_macro_f1_3": 0.3217,
+        "params": 12241,
+        "ms_per_image": 4.934
+      },
+      "zeroshot_resnet50_full": {
+        "macro_f1_5": 0.2923,
+        "accuracy_5": 0.3514,
+        "macro_f1_3": 0.6352,
+        "accuracy_3": 0.6486,
+        "blind_macro_f1_5": 0.2828,
+        "blind_accuracy_5": 0.3944,
+        "blind_macro_f1_3": 0.6775,
+        "params": 23518277,
+        "ms_per_image": 11.366
+      },
+      "zeroshot_adabn_resnet50_full": {
+        "macro_f1_5": 0.5026,
+        "accuracy_5": 0.527,
+        "macro_f1_3": 0.6982,
+        "accuracy_3": 0.7027,
+        "blind_macro_f1_5": 0.39,
+        "blind_accuracy_5": 0.4507,
+        "blind_macro_f1_3": 0.6509,
+        "params": 23518277,
+        "ms_per_image": 11.366
+      },
+      "anime_resnet50_features_la": {
+        "macro_f1_5": 0.5405,
+        "accuracy_5": 0.5405,
+        "macro_f1_3": 0.6408,
+        "accuracy_3": 0.6622,
+        "blind_macro_f1_5": 0.5068,
+        "blind_accuracy_5": 0.507,
+        "blind_macro_f1_3": 0.6465,
+        "params": 23518277,
+        "ms_per_image": 11.387
+      },
+      "anime_resnet50_partial_la": {
+        "macro_f1_5": 0.5916,
+        "accuracy_5": 0.6216,
+        "macro_f1_3": 0.7454,
+        "accuracy_3": 0.7568,
+        "blind_macro_f1_5": 0.4368,
+        "blind_accuracy_5": 0.493,
+        "blind_macro_f1_3": 0.6508,
+        "params": 23518277,
+        "ms_per_image": 11.366
+      },
+      "anime_resnet50_full_la": {
+        "macro_f1_5": 0.6711,
+        "accuracy_5": 0.7027,
+        "macro_f1_3": 0.7868,
+        "accuracy_3": 0.7973,
+        "blind_macro_f1_5": 0.5372,
+        "blind_accuracy_5": 0.5915,
+        "blind_macro_f1_3": 0.6811,
+        "params": 23518277,
+        "ms_per_image": 11.417
+      },
+      "anime_resnet50_full_la_lr9e-05": {
+        "macro_f1_5": 0.7124,
+        "accuracy_5": 0.7432,
+        "macro_f1_3": 0.8309,
+        "accuracy_3": 0.8378,
+        "blind_macro_f1_5": 0.5691,
+        "blind_accuracy_5": 0.6056,
+        "blind_macro_f1_3": 0.7102,
+        "params": 23518277,
+        "ms_per_image": 11.411
+      }
+    },
+    "selected": "anime_resnet50_full_la_lr9e-05",
+    "live_action_test": {
+      "resnet50_full (live-action)": {
+        "macro_f1_5": 0.8574,
+        "accuracy_5": 0.856,
+        "macro_f1_3": 0.9149,
+        "n": 514
+      },
+      "anime_resnet50_full_la_lr9e-05": {
+        "macro_f1_5": 0.7225,
+        "accuracy_5": 0.7296,
+        "macro_f1_3": 0.8832,
+        "n": 514
+      }
+    },
+    "reference_blind_vs_final": {
+      "macro_f1_5": 0.6816,
+      "accuracy_5": 0.7042,
+      "macro_f1_3": 0.7892,
+      "accuracy_3": 0.7887
+    },
+    "full_scores": {
+      "naive": {
+        "final": {
+          "scale5": {
+            "n": 74,
+            "accuracy": 0.1622,
+            "macro_f1": 0.1276,
+            "per_class_f1": {
+              "ECS": 0.0,
+              "CS": 0.1463,
+              "MS": 0.2632,
+              "FS": 0.2286,
+              "LS": 0.0
+            },
+            "confusion": [
+              [
+                0,
+                1,
+                2,
+                1,
+                1
+              ],
+              [
+                3,
+                3,
+                6,
+                6,
+                4
+              ],
+              [
+                2,
+                5,
+                5,
+                5,
+                5
+              ],
+              [
+                1,
+                7,
+                1,
+                4,
+                3
+              ],
+              [
+                1,
+                3,
+                2,
+                3,
+                0
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 74,
+            "accuracy": 0.2973,
+            "macro_f1": 0.2927,
+            "per_class_f1": {
+              "close": 0.2642,
+              "medium": 0.2632,
+              "wide": 0.3509
+            },
+            "confusion": [
+              [
+                7,
+                8,
+                12
+              ],
+              [
+                7,
+                5,
+                10
+              ],
+              [
+                12,
+                3,
+                10
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        },
+        "blind": {
+          "scale5": {
+            "n": 71,
+            "accuracy": 0.169,
+            "macro_f1": 0.1295,
+            "per_class_f1": {
+              "ECS": 0.0,
+              "CS": 0.0645,
+              "MS": 0.2609,
+              "FS": 0.2222,
+              "LS": 0.1
+            },
+            "confusion": [
+              [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                4,
+                5,
+                2
+              ],
+              [
+                2,
+                8,
+                6,
+                6,
+                8
+              ],
+              [
+                2,
+                6,
+                4,
+                4,
+                2
+              ],
+              [
+                1,
+                1,
+                1,
+                3,
+                1
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 71,
+            "accuracy": 0.2817,
+            "macro_f1": 0.2727,
+            "per_class_f1": {
+              "close": 0.2,
+              "medium": 0.2609,
+              "wide": 0.3571
+            },
+            "confusion": [
+              [
+                4,
+                5,
+                7
+              ],
+              [
+                10,
+                6,
+                14
+              ],
+              [
+                10,
+                5,
+                10
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        }
+      },
+      "classical": {
+        "final": {
+          "scale5": {
+            "n": 74,
+            "accuracy": 0.2838,
+            "macro_f1": 0.2382,
+            "per_class_f1": {
+              "ECS": 0.1176,
+              "CS": 0.375,
+              "MS": 0.3333,
+              "FS": 0.2222,
+              "LS": 0.1429
+            },
+            "confusion": [
+              [
+                1,
+                3,
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                9,
+                7,
+                2,
+                1
+              ],
+              [
+                2,
+                8,
+                7,
+                4,
+                1
+              ],
+              [
+                3,
+                4,
+                4,
+                3,
+                2
+              ],
+              [
+                3,
+                2,
+                1,
+                2,
+                1
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 74,
+            "accuracy": 0.4189,
+            "macro_f1": 0.4053,
+            "per_class_f1": {
+              "close": 0.4923,
+              "medium": 0.3333,
+              "wide": 0.3902
+            },
+            "confusion": [
+              [
+                16,
+                8,
+                3
+              ],
+              [
+                10,
+                7,
+                5
+              ],
+              [
+                12,
+                5,
+                8
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        },
+        "blind": {
+          "scale5": {
+            "n": 71,
+            "accuracy": 0.2113,
+            "macro_f1": 0.1748,
+            "per_class_f1": {
+              "ECS": 0.0,
+              "CS": 0.2051,
+              "MS": 0.28,
+              "FS": 0.2222,
+              "LS": 0.1667
+            },
+            "confusion": [
+              [
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                4,
+                5,
+                0,
+                1
+              ],
+              [
+                2,
+                14,
+                7,
+                5,
+                2
+              ],
+              [
+                2,
+                5,
+                7,
+                3,
+                1
+              ],
+              [
+                4,
+                0,
+                1,
+                1,
+                1
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 71,
+            "accuracy": 0.3239,
+            "macro_f1": 0.3217,
+            "per_class_f1": {
+              "close": 0.3774,
+              "medium": 0.28,
+              "wide": 0.3077
+            },
+            "confusion": [
+              [
+                10,
+                5,
+                1
+              ],
+              [
+                16,
+                7,
+                7
+              ],
+              [
+                11,
+                8,
+                6
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        }
+      },
+      "zeroshot_resnet50_full": {
+        "final": {
+          "scale5": {
+            "n": 74,
+            "accuracy": 0.3514,
+            "macro_f1": 0.2923,
+            "per_class_f1": {
+              "ECS": 0.2778,
+              "CS": 0.2222,
+              "MS": 0.5405,
+              "FS": 0.4211,
+              "LS": 0.0
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                14,
+                3,
+                3,
+                2,
+                0
+              ],
+              [
+                6,
+                1,
+                10,
+                5,
+                0
+              ],
+              [
+                4,
+                1,
+                2,
+                8,
+                1
+              ],
+              [
+                2,
+                0,
+                0,
+                7,
+                0
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 74,
+            "accuracy": 0.6486,
+            "macro_f1": 0.6352,
+            "per_class_f1": {
+              "close": 0.6984,
+              "medium": 0.5405,
+              "wide": 0.6667
+            },
+            "confusion": [
+              [
+                22,
+                3,
+                2
+              ],
+              [
+                7,
+                10,
+                5
+              ],
+              [
+                7,
+                2,
+                16
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        },
+        "blind": {
+          "scale5": {
+            "n": 71,
+            "accuracy": 0.3944,
+            "macro_f1": 0.2828,
+            "per_class_f1": {
+              "ECS": 0.129,
+              "CS": 0.1053,
+              "MS": 0.6667,
+              "FS": 0.5128,
+              "LS": 0.0
+            },
+            "confusion": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                9,
+                3,
+                15,
+                3,
+                0
+              ],
+              [
+                6,
+                1,
+                0,
+                10,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                7,
+                0
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 71,
+            "accuracy": 0.6761,
+            "macro_f1": 0.6775,
+            "per_class_f1": {
+              "close": 0.6,
+              "medium": 0.6667,
+              "wide": 0.766
+            },
+            "confusion": [
+              [
+                15,
+                0,
+                1
+              ],
+              [
+                12,
+                15,
+                3
+              ],
+              [
+                7,
+                0,
+                18
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        }
+      },
+      "zeroshot_adabn_resnet50_full": {
+        "final": {
+          "scale5": {
+            "n": 74,
+            "accuracy": 0.527,
+            "macro_f1": 0.5026,
+            "per_class_f1": {
+              "ECS": 0.5263,
+              "CS": 0.5641,
+              "MS": 0.6087,
+              "FS": 0.4138,
+              "LS": 0.4
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                11,
+                4,
+                1,
+                0
+              ],
+              [
+                1,
+                5,
+                14,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                6,
+                6,
+                2
+              ],
+              [
+                1,
+                0,
+                0,
+                5,
+                3
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 74,
+            "accuracy": 0.7027,
+            "macro_f1": 0.6982,
+            "per_class_f1": {
+              "close": 0.7586,
+              "medium": 0.6087,
+              "wide": 0.7273
+            },
+            "confusion": [
+              [
+                22,
+                4,
+                1
+              ],
+              [
+                6,
+                14,
+                2
+              ],
+              [
+                3,
+                6,
+                16
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        },
+        "blind": {
+          "scale5": {
+            "n": 71,
+            "accuracy": 0.4507,
+            "macro_f1": 0.39,
+            "per_class_f1": {
+              "ECS": 0.2667,
+              "CS": 0.3871,
+              "MS": 0.6296,
+              "FS": 0.3333,
+              "LS": 0.3333
+            },
+            "confusion": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                6,
+                1,
+                1,
+                0
+              ],
+              [
+                2,
+                10,
+                17,
+                1,
+                0
+              ],
+              [
+                3,
+                1,
+                6,
+                5,
+                3
+              ],
+              [
+                0,
+                0,
+                0,
+                5,
+                2
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 71,
+            "accuracy": 0.6479,
+            "macro_f1": 0.6509,
+            "per_class_f1": {
+              "close": 0.6087,
+              "medium": 0.6296,
+              "wide": 0.7143
+            },
+            "confusion": [
+              [
+                14,
+                1,
+                1
+              ],
+              [
+                12,
+                17,
+                1
+              ],
+              [
+                4,
+                6,
+                15
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        }
+      },
+      "anime_resnet50_features_la": {
+        "final": {
+          "scale5": {
+            "n": 74,
+            "accuracy": 0.5405,
+            "macro_f1": 0.5405,
+            "per_class_f1": {
+              "ECS": 0.3846,
+              "CS": 0.6,
+              "MS": 0.5143,
+              "FS": 0.5882,
+              "LS": 0.6154
+            },
+            "confusion": [
+              [
+                5,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                7,
+                12,
+                2,
+                1,
+                0
+              ],
+              [
+                4,
+                4,
+                9,
+                5,
+                0
+              ],
+              [
+                2,
+                2,
+                2,
+                10,
+                0
+              ],
+              [
+                3,
+                0,
+                0,
+                2,
+                4
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 74,
+            "accuracy": 0.6622,
+            "macro_f1": 0.6408,
+            "per_class_f1": {
+              "close": 0.7273,
+              "medium": 0.5143,
+              "wide": 0.6809
+            },
+            "confusion": [
+              [
+                24,
+                2,
+                1
+              ],
+              [
+                8,
+                9,
+                5
+              ],
+              [
+                7,
+                2,
+                16
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        },
+        "blind": {
+          "scale5": {
+            "n": 71,
+            "accuracy": 0.507,
+            "macro_f1": 0.5068,
+            "per_class_f1": {
+              "ECS": 0.2,
+              "CS": 0.4375,
+              "MS": 0.5581,
+              "FS": 0.6111,
+              "LS": 0.7273
+            },
+            "confusion": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                7,
+                7,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                9,
+                12,
+                4,
+                0
+              ],
+              [
+                4,
+                2,
+                1,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                3,
+                4
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 71,
+            "accuracy": 0.6479,
+            "macro_f1": 0.6465,
+            "per_class_f1": {
+              "close": 0.6154,
+              "medium": 0.5581,
+              "wide": 0.766
+            },
+            "confusion": [
+              [
+                16,
+                0,
+                0
+              ],
+              [
+                14,
+                12,
+                4
+              ],
+              [
+                6,
+                1,
+                18
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        }
+      },
+      "anime_resnet50_partial_la": {
+        "final": {
+          "scale5": {
+            "n": 74,
+            "accuracy": 0.6216,
+            "macro_f1": 0.5916,
+            "per_class_f1": {
+              "ECS": 0.375,
+              "CS": 0.7,
+              "MS": 0.619,
+              "FS": 0.6486,
+              "LS": 0.6154
+            },
+            "confusion": [
+              [
+                3,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                14,
+                3,
+                0,
+                0
+              ],
+              [
+                2,
+                1,
+                13,
+                6,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                12,
+                0
+              ],
+              [
+                1,
+                1,
+                0,
+                3,
+                4
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 74,
+            "accuracy": 0.7568,
+            "macro_f1": 0.7454,
+            "per_class_f1": {
+              "close": 0.8571,
+              "medium": 0.619,
+              "wide": 0.76
+            },
+            "confusion": [
+              [
+                24,
+                3,
+                0
+              ],
+              [
+                3,
+                13,
+                6
+              ],
+              [
+                2,
+                4,
+                19
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        },
+        "blind": {
+          "scale5": {
+            "n": 71,
+            "accuracy": 0.493,
+            "macro_f1": 0.4368,
+            "per_class_f1": {
+              "ECS": 0.0,
+              "CS": 0.5,
+              "MS": 0.52,
+              "FS": 0.5641,
+              "LS": 0.6
+            },
+            "confusion": [
+              [
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                8,
+                1,
+                0,
+                0
+              ],
+              [
+                4,
+                7,
+                13,
+                6,
+                0
+              ],
+              [
+                0,
+                1,
+                6,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                4,
+                3
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 71,
+            "accuracy": 0.6479,
+            "macro_f1": 0.6508,
+            "per_class_f1": {
+              "close": 0.6977,
+              "medium": 0.52,
+              "wide": 0.7347
+            },
+            "confusion": [
+              [
+                15,
+                1,
+                0
+              ],
+              [
+                11,
+                13,
+                6
+              ],
+              [
+                1,
+                6,
+                18
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        }
+      },
+      "anime_resnet50_full_la": {
+        "final": {
+          "scale5": {
+            "n": 74,
+            "accuracy": 0.7027,
+            "macro_f1": 0.6711,
+            "per_class_f1": {
+              "ECS": 0.4615,
+              "CS": 0.8372,
+              "MS": 0.6818,
+              "FS": 0.625,
+              "LS": 0.75
+            },
+            "confusion": [
+              [
+                3,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                18,
+                1,
+                0,
+                0
+              ],
+              [
+                1,
+                1,
+                15,
+                5,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                10,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                6
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 74,
+            "accuracy": 0.7973,
+            "macro_f1": 0.7868,
+            "per_class_f1": {
+              "close": 0.9286,
+              "medium": 0.6818,
+              "wide": 0.75
+            },
+            "confusion": [
+              [
+                26,
+                1,
+                0
+              ],
+              [
+                2,
+                15,
+                5
+              ],
+              [
+                1,
+                6,
+                18
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        },
+        "blind": {
+          "scale5": {
+            "n": 71,
+            "accuracy": 0.5915,
+            "macro_f1": 0.5372,
+            "per_class_f1": {
+              "ECS": 0.0,
+              "CS": 0.6286,
+              "MS": 0.5769,
+              "FS": 0.6471,
+              "LS": 0.8333
+            },
+            "confusion": [
+              [
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                11,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                8,
+                15,
+                4,
+                0
+              ],
+              [
+                1,
+                0,
+                6,
+                11,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1,
+                5
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 71,
+            "accuracy": 0.6761,
+            "macro_f1": 0.6811,
+            "per_class_f1": {
+              "close": 0.7273,
+              "medium": 0.5769,
+              "wide": 0.7391
+            },
+            "confusion": [
+              [
+                16,
+                0,
+                0
+              ],
+              [
+                11,
+                15,
+                4
+              ],
+              [
+                1,
+                7,
+                17
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        }
+      },
+      "anime_resnet50_full_la_lr9e-05": {
+        "final": {
+          "scale5": {
+            "n": 74,
+            "accuracy": 0.7432,
+            "macro_f1": 0.7124,
+            "per_class_f1": {
+              "ECS": 0.5333,
+              "CS": 0.878,
+              "MS": 0.7556,
+              "FS": 0.6452,
+              "LS": 0.75
+            },
+            "confusion": [
+              [
+                4,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                18,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                0,
+                17,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                5,
+                10,
+                1
+              ],
+              [
+                1,
+                0,
+                0,
+                2,
+                6
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 74,
+            "accuracy": 0.8378,
+            "macro_f1": 0.8309,
+            "per_class_f1": {
+              "close": 0.9286,
+              "medium": 0.7556,
+              "wide": 0.8085
+            },
+            "confusion": [
+              [
+                26,
+                1,
+                0
+              ],
+              [
+                2,
+                17,
+                3
+              ],
+              [
+                1,
+                5,
+                19
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        },
+        "blind": {
+          "scale5": {
+            "n": 71,
+            "accuracy": 0.6056,
+            "macro_f1": 0.5691,
+            "per_class_f1": {
+              "ECS": 0.2,
+              "CS": 0.6667,
+              "MS": 0.6038,
+              "FS": 0.6061,
+              "LS": 0.7692
+            },
+            "confusion": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                3,
+                11,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                7,
+                16,
+                3,
+                0
+              ],
+              [
+                0,
+                0,
+                7,
+                10,
+                1
+              ],
+              [
+                0,
+                0,
+                0,
+                2,
+                5
+              ]
+            ],
+            "labels": [
+              "ECS",
+              "CS",
+              "MS",
+              "FS",
+              "LS"
+            ],
+            "n_unparsed": 0
+          },
+          "scale3": {
+            "n": 71,
+            "accuracy": 0.7042,
+            "macro_f1": 0.7102,
+            "per_class_f1": {
+              "close": 0.7442,
+              "medium": 0.6038,
+              "wide": 0.7826
+            },
+            "confusion": [
+              [
+                16,
+                0,
+                0
+              ],
+              [
+                11,
+                16,
+                3
+              ],
+              [
+                0,
+                7,
+                18
+              ]
+            ],
+            "labels": [
+              "close",
+              "medium",
+              "wide"
+            ],
+            "n_unparsed": 0
+          }
+        }
+      }
+    }
+  },
+  "config": {},
+  "seed": 0,
+  "seconds": 128.66,
+  "git_commit": null,
+  "code_sha256": "46281134baf7285acbf47d4867efbddafe915f003e5fc501e1e86558f7004a41",
+  "code_files": [
+    "scripts/shotcheck/anime_grader.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/optimize.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py",
+    "scripts/shotcheck/train_deep_learning.py",
+    "scripts/shotcheck/train_naive.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T20:09:47-0500",
+  "labels": "final = Claude's labels, human-verified (the 78 reviewed test frames equal Claude's); blind = Shreya's labels before review, on the frames she gave a class"
+}

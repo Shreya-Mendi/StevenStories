@@ -1,0 +1,169 @@
+{
+  "stage": "shotcheck",
+  "model": "none",
+  "split": "all",
+  "n": {
+    "train": 2262,
+    "val": 452,
+    "test": 74
+  },
+  "metrics": {
+    "train": {
+      "frames": 2262,
+      "franchises": 499,
+      "max_frames_per_franchise": 12,
+      "top10_franchise_share": 0.053,
+      "class_counts": {
+        "ECS": 187,
+        "CS": 605,
+        "MS": 577,
+        "FS": 558,
+        "LS": 335
+      },
+      "class_share": {
+        "ECS": 0.083,
+        "CS": 0.267,
+        "MS": 0.255,
+        "FS": 0.247,
+        "LS": 0.148
+      },
+      "label3_counts": {
+        "wide": 893,
+        "close": 792,
+        "medium": 577
+      },
+      "share_4x3": 0.255,
+      "sizes_top5": {
+        "640x360": 786,
+        "640x361": 672,
+        "640x480": 506,
+        "640x346": 32,
+        "640x362": 28
+      }
+    },
+    "val": {
+      "frames": 452,
+      "franchises": 102,
+      "max_frames_per_franchise": 12,
+      "top10_franchise_share": 0.265,
+      "class_counts": {
+        "ECS": 43,
+        "CS": 130,
+        "MS": 100,
+        "FS": 119,
+        "LS": 60
+      },
+      "class_share": {
+        "ECS": 0.095,
+        "CS": 0.288,
+        "MS": 0.221,
+        "FS": 0.263,
+        "LS": 0.133
+      },
+      "label3_counts": {
+        "wide": 179,
+        "close": 173,
+        "medium": 100
+      },
+      "share_4x3": 0.246,
+      "sizes_top5": {
+        "640x360": 160,
+        "640x361": 149,
+        "640x480": 106,
+        "640x362": 23,
+        "640x467": 5
+      }
+    },
+    "test": {
+      "frames": 74,
+      "franchises": 44,
+      "max_frames_per_franchise": 5,
+      "top10_franchise_share": 0.432,
+      "class_counts": {
+        "ECS": 5,
+        "CS": 22,
+        "MS": 22,
+        "FS": 16,
+        "LS": 9
+      },
+      "class_share": {
+        "ECS": 0.068,
+        "CS": 0.297,
+        "MS": 0.297,
+        "FS": 0.216,
+        "LS": 0.122
+      },
+      "label3_counts": {
+        "close": 27,
+        "wide": 25,
+        "medium": 22
+      },
+      "share_4x3": 0.189,
+      "sizes_top5": {
+        "640x360": 37,
+        "640x361": 13,
+        "640x480": 13,
+        "640x272": 4,
+        "640x362": 2
+      }
+    },
+    "claude_confident_share_by_class_train": {
+      "ECS": 0.444,
+      "CS": 0.681,
+      "MS": 0.445,
+      "FS": 0.435,
+      "LS": 0.537
+    },
+    "samples": [
+      {
+        "post_id": 135246,
+        "franchise": "future gpx cyber formula series",
+        "label": "ECS",
+        "claude_reason": "Single eye fills frame, with a reflected figure inside it"
+      },
+      {
+        "post_id": 122343,
+        "franchise": "gungrave",
+        "label": "CS",
+        "claude_reason": "Head and shoulders, frame cuts at upper chest; low angle."
+      },
+      {
+        "post_id": 149410,
+        "franchise": "world masterpiece theater",
+        "label": "MS",
+        "claude_reason": "Man in top hat shown from head to mid-torso, cut around waist"
+      },
+      {
+        "post_id": 26056,
+        "franchise": "to be hero",
+        "label": "FS",
+        "claude_reason": "White silhouette figure, body shown from head to below knees, cut near bottom edge"
+      },
+      {
+        "post_id": 231229,
+        "franchise": "nintama rantaro",
+        "label": "LS",
+        "claude_reason": "Three small chibi ninjas, full bodies, in a wide night sky view"
+      }
+    ]
+  },
+  "config": {},
+  "seed": 0,
+  "seconds": 1.35,
+  "git_commit": null,
+  "code_sha256": "3ee2fd5335daaa0cb4121c5aad6bfdf12921701bfc77d1297cc00befd3032402",
+  "code_files": [
+    "scripts/shotcheck/anime_grader.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/optimize.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py",
+    "scripts/shotcheck/train_deep_learning.py",
+    "scripts/shotcheck/train_naive.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T14:39:46-0500",
+  "sheet": "data/processed/anime/sheets/anime_train_samples.jpg"
+}

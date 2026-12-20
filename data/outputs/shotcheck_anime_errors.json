@@ -1,0 +1,270 @@
+{
+  "stage": "shotcheck",
+  "model": "anime_resnet50_full_la_lr9e-05",
+  "split": "anime_test",
+  "n": {
+    "frames": 74,
+    "wrong": 19
+  },
+  "metrics": {
+    "mispredictions": [
+      {
+        "number": 1,
+        "post_id": 135939,
+        "franchise": "re: zero kara hajimeru isekai seikatsu",
+        "label": "MS",
+        "pred": "ECS",
+        "classes_apart": 2,
+        "blind_label": "MS",
+        "claude_reason": "Headless partial body: arm and hands fill frame among glowing butterflies",
+        "cause": "Effects overlay: glowing butterflies cover most of the frame and the only body part is an arm, so a frame full of small bright detail reads as an extreme close-up. Sakugabooru leans toward effects animation, so frames like this are common.",
+        "mitigation": "Report error rate on effects-heavy frames as its own slice and add effect-overlaid frames to train; let the app abstain on low-confidence frames."
+      },
+      {
+        "number": 2,
+        "post_id": 176002,
+        "franchise": "mawaru penguindrum",
+        "label": "MS",
+        "pred": "FS",
+        "classes_apart": 1,
+        "blind_label": "MS",
+        "claude_reason": "Main pointing boy cut around thighs/hips; between MS and FS"
+      },
+      {
+        "number": 3,
+        "post_id": 176336,
+        "franchise": "jajauma quartet",
+        "label": "CS",
+        "pred": "ECS",
+        "classes_apart": 1,
+        "blind_label": "DROP",
+        "claude_reason": "Mecha head and upper body fill frame, cut at chest by bottom edge"
+      },
+      {
+        "number": 4,
+        "post_id": 163823,
+        "franchise": "free! series",
+        "label": "ECS",
+        "pred": "CS",
+        "classes_apart": 1,
+        "blind_label": "ECS",
+        "claude_reason": "Frame cuts across forehead and nose; eye and goggle fill frame."
+      },
+      {
+        "number": 5,
+        "post_id": 272441,
+        "franchise": "puniru wa kawaii slime",
+        "label": "CS",
+        "pred": "ECS",
+        "classes_apart": 1,
+        "blind_label": "MS",
+        "claude_reason": "Sleeping girl's face and shoulders fill frame, cut near chest.",
+        "cause": "Anime head proportions: a chibi face and shoulders fill the frame the way a live-action extreme close-up would. This is the zero-shot bias (87 of 130 val close-ups called ECS) that fine-tuning reduced but did not remove; 6 of the 19 test errors are ECS predictions.",
+        "mitigation": "Grade anime at 3 classes, where ECS and CS are both close (this error and 6 others disappear), or add stylized close-ups to train."
+      },
+      {
+        "number": 6,
+        "post_id": 245412,
+        "franchise": "yoru no yatterman",
+        "label": "CS",
+        "pred": "ECS",
+        "classes_apart": 1,
+        "blind_label": "CS",
+        "claude_reason": "Face with hat and collar fills frame, cut at shoulders."
+      },
+      {
+        "number": 7,
+        "post_id": 8505,
+        "franchise": "nichijou",
+        "label": "CS",
+        "pred": "MS",
+        "classes_apart": 1,
+        "blind_label": "FS",
+        "claude_reason": "Foreground girl's face fills right side, cut at eye/mouth; background girl knees-up"
+      },
+      {
+        "number": 8,
+        "post_id": 149710,
+        "franchise": "devilman",
+        "label": "FS",
+        "pred": "MS",
+        "classes_apart": 1,
+        "blind_label": "FS",
+        "claude_reason": "Figure shown head to about knees/shins, filling frame height amid lightning."
+      },
+      {
+        "number": 9,
+        "post_id": 26042,
+        "franchise": "nobunaga no shinobi",
+        "label": "MS",
+        "pred": "FS",
+        "classes_apart": 1,
+        "blind_label": "MS",
+        "claude_reason": "Chibi character shown head to about waist, cut by bushes at bottom",
+        "cause": "Horizontal pose: the character leans flat across the frame, cut at the waist by bushes. Shot size depends on where the frame cuts the body, but the model learned it mostly from upright figures, so a long horizontal body reads as a full figure.",
+        "mitigation": "Use pose keypoints (DWPose is already planned for stills) to read which body parts are in frame, and add non-upright poses to train."
+      },
+      {
+        "number": 10,
+        "post_id": 176990,
+        "franchise": "plastic memories",
+        "label": "MS",
+        "pred": "ECS",
+        "classes_apart": 2,
+        "blind_label": "MS",
+        "claude_reason": "Leaning boy framed from head to mid-torso, arms and hands at bottom edge."
+      },
+      {
+        "number": 11,
+        "post_id": 149606,
+        "franchise": "chihayafuru",
+        "label": "MS",
+        "pred": "FS",
+        "classes_apart": 1,
+        "blind_label": "MS",
+        "claude_reason": "Character under umbrella, frame cuts around waist/hips; head hidden by umbrella."
+      },
+      {
+        "number": 12,
+        "post_id": 176516,
+        "franchise": "ousama ranking series",
+        "label": "LS",
+        "pred": "FS",
+        "classes_apart": 1,
+        "blind_label": "FS",
+        "claude_reason": "Glowing goat small and central in wide clearing; foreground figures cut but secondary"
+      },
+      {
+        "number": 13,
+        "post_id": 258603,
+        "franchise": "eromanga sensei",
+        "label": "FS",
+        "pred": "MS",
+        "classes_apart": 1,
+        "blind_label": "MS",
+        "claude_reason": "Seated boy shown to knees/shins, cut near lower legs, occupies mid frame",
+        "cause": "Label convention: a seated figure cut at the shins. Claude called it FS, Shreya's blind label is MS, and the model agrees with her. 4 of the 19 test errors match her blind label.",
+        "mitigation": "Write the seated rule into the label guide and relabel those frames; until then, count it as label ambiguity, not model error."
+      },
+      {
+        "number": 14,
+        "post_id": 176335,
+        "franchise": "jajauma quartet",
+        "label": "FS",
+        "pred": "MS",
+        "classes_apart": 1,
+        "blind_label": "FS",
+        "claude_reason": "Running character cut at upper thighs, near knees; between MS and FS."
+      },
+      {
+        "number": 15,
+        "post_id": 204265,
+        "franchise": "naruto",
+        "label": "FS",
+        "pred": "MS",
+        "classes_apart": 1,
+        "blind_label": "MS",
+        "claude_reason": "Child character cut around mid-thigh/knees, village visible behind"
+      },
+      {
+        "number": 16,
+        "post_id": 231085,
+        "franchise": "lupin iii",
+        "label": "LS",
+        "pred": "FS",
+        "classes_apart": 1,
+        "blind_label": "LS",
+        "claude_reason": "Small gunman in alley background, hidden below waist by trash cans; place dominates."
+      },
+      {
+        "number": 17,
+        "post_id": 149310,
+        "franchise": "tokimeki wa sugu soba ni",
+        "label": "FS",
+        "pred": "MS",
+        "classes_apart": 1,
+        "blind_label": "FS",
+        "claude_reason": "Two seated characters from behind, cut around thighs/knees at bottom edge"
+      },
+      {
+        "number": 18,
+        "post_id": 245691,
+        "franchise": "burn the witch series",
+        "label": "LS",
+        "pred": "ECS",
+        "classes_apart": 4,
+        "blind_label": "DROP",
+        "claude_reason": "Alley wall view, only a sliver of a figure at left edge",
+        "cause": "No readable subject: a dark alley wall with a sliver of a figure at the edge; Shreya's blind label was DROP. The model has no way to say there is no shot size here, and the dark, low-texture frame lands on ECS, four classes from the label.",
+        "mitigation": "Train a no-subject output from the 118 frames Claude marked DROP, or show unsure for low-confidence frames, following the rule to surface uncertainty in human terms."
+      },
+      {
+        "number": 19,
+        "post_id": 108619,
+        "franchise": "seitokai yakuindomo",
+        "label": "FS",
+        "pred": "LS",
+        "classes_apart": 1,
+        "blind_label": "LS",
+        "claude_reason": "Three silhouetted full bodies on stage, filling much of frame height, with text overlay."
+      }
+    ],
+    "by_pair": [
+      [
+        "FS->MS",
+        5
+      ],
+      [
+        "MS->FS",
+        3
+      ],
+      [
+        "CS->ECS",
+        3
+      ],
+      [
+        "MS->ECS",
+        2
+      ],
+      [
+        "LS->FS",
+        2
+      ],
+      [
+        "ECS->CS",
+        1
+      ],
+      [
+        "CS->MS",
+        1
+      ],
+      [
+        "LS->ECS",
+        1
+      ],
+      [
+        "FS->LS",
+        1
+      ]
+    ]
+  },
+  "config": {},
+  "seed": 0,
+  "seconds": 0.1,
+  "git_commit": null,
+  "code_sha256": "46281134baf7285acbf47d4867efbddafe915f003e5fc501e1e86558f7004a41",
+  "code_files": [
+    "scripts/shotcheck/anime_grader.py",
+    "scripts/shotcheck/features.py",
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/optimize.py",
+    "scripts/shotcheck/scorecard.py",
+    "scripts/shotcheck/train_classical.py",
+    "scripts/shotcheck/train_deep_learning.py",
+    "scripts/shotcheck/train_naive.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T20:10:47-0500",
+  "sheet": "data/processed/anime/sheets/anime_test_errors.jpg"
+}

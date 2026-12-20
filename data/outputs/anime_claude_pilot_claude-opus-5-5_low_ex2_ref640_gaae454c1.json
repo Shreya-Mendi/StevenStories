@@ -1,0 +1,51 @@
+{
+  "stage": "shotcheck",
+  "model": "claude-opus-5-5",
+  "split": "test",
+  "n": {
+    "frames": 78
+  },
+  "metrics": {},
+  "config": {
+    "effort": "low",
+    "max_tokens": 2048,
+    "examples_per_class": 2,
+    "ref_max_side": 640
+  },
+  "seed": 0,
+  "seconds": 27.6,
+  "git_commit": null,
+  "code_sha256": "d582ba74ffed86032d6cc982629116d9954b1c12ade665d557a9a4b206737a37",
+  "code_files": [
+    "/Users/shreyamendi/almighty-steven/docs/anime_label_guide.md",
+    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_claude_labels.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-18T03:57:16-0500",
+  "run": "claude-opus-5-5_ex2_ref640_gaae454c1",
+  "effort": "low",
+  "examples_per_class": 2,
+  "ref_max_side": 640,
+  "frames": 78,
+  "labels": {
+    "CS": 22,
+    "MS": 22,
+    "FS": 16,
+    "LS": 9,
+    "ECS": 5,
+    "DROP": 4
+  },
+  "stop_reasons": {
+    "end_turn": 78
+  },
+  "mean_tokens": {
+    "input_tokens": 330.7,
+    "output_tokens": 45.1,
+    "cache_read_tokens": 4452.2,
+    "cache_write_tokens": 57.8
+  },
+  "pilot_dollars": 0.266,
+  "dollars_per_frame_sync": 0.00341,
+  "frames_in_all_splits": 3283,
+  "projected_full_batch_dollars": 5.59
+}
