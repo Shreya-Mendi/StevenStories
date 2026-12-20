@@ -1,5 +1,5 @@
 """
-One Colab A100 session that shoots a story: stills -> speed test -> clips -> sound effects -> music.
+One Colab GPU session (A100 or G4, 40 GB or more) that shoots a story: stills -> speed test -> clips -> sound effects -> music.
 
 Every step is resumable (scripts.colab_run.StageRun: a .done marker and its outputs go to the private
 Hugging Face store the moment the step ends, so a lost runtime redoes at most one step). Outputs land

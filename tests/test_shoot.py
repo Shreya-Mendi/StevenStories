@@ -228,3 +228,33 @@ def test_bundle_can_leave_checkpoints_out(tmp_path, monkeypatch):
     names = lambda z: sorted(zipfile.ZipFile(z).namelist())                    # noqa: E731
     assert names(colab_bundle.main()) == ["almighty-steven/models/g.pt", "almighty-steven/scripts/a.py"]
     assert names(colab_bundle.main(checkpoints=False)) == ["almighty-steven/scripts/a.py"]
+
+
+def _fake_torch(monkeypatch, name, total_bytes):
+    import torch
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda i=0: name)
+    monkeypatch.setattr(torch.cuda, "get_device_properties", lambda i=0: SimpleNamespace(total_memory=total_bytes))
+
+
+@pytest.mark.parametrize("name,total_bytes", [
+    ("NVIDIA A100-SXM4-40GB", 42_505_273_344),
+    ("NVIDIA RTX PRO 6000 Blackwell Server Edition", 101_970_000_000),
+])
+def test_the_shoot_takes_any_gpu_with_40_gb(monkeypatch, name, total_bytes):
+    pytest.importorskip("torch")
+    _fake_torch(monkeypatch, name, total_bytes)
+    assert colab_session.require_gpu(min_gb=40).startswith(name)
+
+
+def test_the_shoot_refuses_a_small_gpu(monkeypatch):
+    pytest.importorskip("torch")
+    _fake_torch(monkeypatch, "NVIDIA L4", 23_660_000_000)
+    with pytest.raises(RuntimeError, match="at least 40 GB"):
+        colab_session.require_gpu(min_gb=40)
+
+
+def test_the_shoot_notebook_checks_memory_not_the_card_name():
+    nb = json.loads((REPO / "notebooks" / "shoot_round_one.ipynb").read_text())
+    src = "\n".join("".join(c["source"]) for c in nb["cells"])
+    assert "cs.require_gpu(min_gb=40)" in src and "require_a100" not in src

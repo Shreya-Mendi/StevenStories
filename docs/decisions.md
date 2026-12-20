@@ -955,6 +955,22 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
 - **Stills are 1344x768 (7:4)**, the Animagine size nearest 16:9; HunyuanVideo-1.5 takes its output aspect
   from the image, and the edit scales and crops to 1280x720.
 
+## 2026-12-20: the shoot runs on any GPU with 40 GB or more (Shreya: "yes go with the G4, commit and upload")
+
+- **Why.** Colab would not give an A100. In her Chrome the runtime request (`CreateAssignment`) came back
+  HTTP 503 after 180 s, and Colab did not retry. No session was made, so nothing was billed (73.14 units left).
+  Reading the 503 as "no A100 free for pay-as-you-go right now" is inferred. The built-in browser showed
+  the same hang three times before that.
+- **What Colab offers her (Change runtime type, 2026-12-20):** G4, A100, L4, T4, two TPUs; H100 greyed out
+  (needs AI Ultra). G4 being an RTX PRO 6000 with ~96 GB is inferred; the setup cell prints the real
+  name and memory before anything runs.
+- **Change.** New `colab_session.require_gpu(min_gb=40)` checks memory, not the card name. Only the shoot
+  notebook uses it. The training notebooks keep `require_a100()`, so their timings stay comparable. The
+  video model keeps its first memory plan (model CPU offload), which runs on any card this size; using the
+  extra memory on a G4 is a later speed-up, not part of this change.
+- **Risk.** G4 is a newer card generation than the pinned sound repos were built on. The budget cap, the
+  one-clip speed test and the per-step resume limit what a failure costs.
+
 ## Open
 
 - ~~Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.~~

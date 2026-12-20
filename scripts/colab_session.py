@@ -1,7 +1,8 @@
 """
 Running everything in ONE Colab A100 session without wasting it.
 
-  require_a100()        stop at once if the runtime is not an A100
+  require_a100()        stop at once if the runtime is not an A100 (training notebooks)
+  require_gpu(min_gb)   stop at once if the GPU has less memory than that (the shoot: A100 or G4)
   status()              GPU memory, disk, elapsed time, printed between steps
   free_gpu()            drop loaded models so the next stage gets the whole GPU
   clear_model_cache()   delete downloaded weights a finished stage no longer needs (disk)
@@ -29,6 +30,21 @@ def require_a100() -> str:
     if "A100" not in name:
         raise RuntimeError(f"This session has {name}, not an A100. Switch the runtime type to A100 and rerun.")
     return name
+
+
+def require_gpu(min_gb: float = 40.0) -> str:
+    """Stop at once unless the GPU has at least min_gb of memory. The shoot needs memory, not a brand:
+    an A100 (40 or 80 GB) or a G4 (Colab's newest card, ~96 GB, inferred) both pass; L4 and T4 do not.
+    The training notebooks keep require_a100 so their timings stay comparable."""
+    import torch
+    if not torch.cuda.is_available():
+        raise RuntimeError("No GPU. Runtime -> Change runtime type -> A100 or G4 GPU.")
+    name = torch.cuda.get_device_name(0)
+    total_gb = torch.cuda.get_device_properties(0).total_memory / 1e9
+    if total_gb < min_gb:
+        raise RuntimeError(f"This session has {name} with {total_gb:.1f} GB; the shoot needs at least "
+                           f"{min_gb:.0f} GB. Switch the runtime type to A100 or G4 and rerun.")
+    return f"{name}, {total_gb:.1f} GB"
 
 
 def status(label: str = "") -> dict:
