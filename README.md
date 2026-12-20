@@ -35,6 +35,16 @@ python setup.py --install --dirs
 
 ## Running the App
 
+```bash
+.venv/bin/python -m uvicorn main:app --host 127.0.0.1 --port 8611
+```
+
+Then open http://127.0.0.1:8611. With `ANTHROPIC_API_KEY` set, Claude runs the interview, the script
+and the shot plan. Without it, saved stories still open, and you can paste your own script and get a
+shot plan by rules. `STEVEN_REHEARSAL=1` swaps Claude for a canned stand-in that costs nothing, for
+trying the screens. Stills and clips are made on Colab and played from `stories/<slug>/` and
+`data/outputs/media/`.
+
 ## Deployment
 
 ## Repository Structure

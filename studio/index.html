@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Almighty Steven</title>
+  <link rel="stylesheet" href="/studio/studio.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Almighty Steven</span>
+    </a>
+    <div class="topbar-story" id="topbar-story"></div>
+    <div class="topbar-right">
+      <span class="pill" id="claude-pill" title=""></span>
+      <span class="cost-chip" id="cost-chip" hidden></span>
+    </div>
+  </header>
+
+  <nav class="steps" id="steps" hidden>
+    <a data-view="interview">1 <span>Interview</span></a>
+    <a data-view="card">2 <span>Story card</span></a>
+    <a data-view="script">3 <span>Script</span></a>
+    <a data-view="shots">4 <span>Shot list</span></a>
+    <a data-view="film">5 <span>Film</span></a>
+  </nav>
+
+  <div class="busy" id="busy" hidden>
+    <span class="spinner" aria-hidden="true"></span>
+    <span id="busy-words"></span>
+    <span class="busy-time" id="busy-time"></span>
+  </div>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="foot">
+    Stills and clips are made on Colab and played here from the cache. References show only depth and pose,
+    never the trailer frame.
+  </footer>
+
+  <script src="/studio/studio.js"></script>
+</body>
+</html>
