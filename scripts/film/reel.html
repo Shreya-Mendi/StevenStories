@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Almighty Steven reel card</title>
+<!--
+  Opening and closing cards in the film-reel look of Shreya's SCAI 2027 film "The Questions Nobody Asked"
+  (~/LAW/scai-2027/art/film5.html): paper card, scrolling black sprocket strips on both sides, film grain
+  and scratches, a soft flicker, typewriter type with a marker highlight on the title.
+  scripts/film/reel.py calls setup(params) once and render(t) per frame; opened without #static it loops
+  so the card can be previewed in a browser.
+-->
+<style>
+  html,body{margin:0;padding:0;background:#111}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#fbfaf6;
+    font-family:"American Typewriter","Courier New",monospace;color:#2a2a2a}
+  #reel{position:absolute;inset:0;background:#fbfaf6}
+  .sprockets{position:absolute;top:0;bottom:0;width:70px;background:#161616}
+  .sprockets i{position:absolute;left:18px;width:34px;height:26px;border-radius:6px;background:#fbfaf6}
+  .abs{position:absolute}
+  .center{left:0;right:0;text-align:center}
+  .hl{background:linear-gradient(transparent 35%, #ffe14d 35%, #ffe14d 88%, transparent 88%);padding:0 14px}
+  #kicker{top:330px;font-size:28px;letter-spacing:8px;color:#8a1c1c}
+  #title{top:390px;font-size:96px;font-weight:700;line-height:1.25;padding:0 220px}
+  #sub{top:560px;font-size:34px;color:#555;padding:0 300px;line-height:1.5}
+  #grain{position:absolute;inset:0;pointer-events:none}
+  #black{position:absolute;inset:0;background:#111;opacity:0;pointer-events:none}
+</style></head>
+<body><div id="stage">
+  <div id="reel"><div class="sprockets" style="left:0" id="spL"></div><div class="sprockets" style="right:0" id="spR"></div>
+    <div id="kicker" class="abs center"></div>
+    <div id="title" class="abs center"><span class="hl" id="titleText"></span></div>
+    <div id="sub" class="abs center"></div></div>
+  <svg id="grain" width="1920" height="1080"></svg>
+  <div id="black"></div>
+</div>
+<script>
+let P = {kind:"open", kicker:"", title:"", sub:"", seconds:4.5, fade_in_s:0.4, fade_out_s:0, grain:0.5};
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+function setup(p){ P=Object.assign(P,p); $("kicker").textContent=P.kicker; $("titleText").textContent=P.title; $("sub").textContent=P.sub;
+  const long=P.title.length>28; $("title").style.fontSize=long?"78px":"96px"; $("sub").style.top=long?"600px":"560px"; }
+function grain(t,amount){ const g=$("grain"); let s=""; let seed=Math.floor(t*24)*9301+49297;
+  const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let i=0;i<40;i++) s+=`<circle cx="${rnd()*1920}" cy="${rnd()*1080}" r="${rnd()*2.2}" fill="#000" opacity="${rnd()*amount}"/>`;
+  if(rnd()<.3) s+=`<rect x="${rnd()*1920}" y="0" width="2" height="1080" fill="#000" opacity="${.15*amount}"/>`; g.innerHTML=s; }
+function sprockets(t){ ["spL","spR"].forEach(id=>{ const e=$(id); if(!e.children.length){ for(let i=0;i<16;i++) e.appendChild(document.createElement("i")); }
+  const off=(t*240)%72; [...e.children].forEach((k,i)=>k.style.top=(i*72-off)+"px"); }); }
+function render(t){
+  sprockets(t); grain(t,P.grain);
+  $("reel").style.opacity=0.93+0.07*Math.sin(t*37);
+  const open=P.kind==="open";
+  const tk=open?[.1,.6]:[.2,.7], tt=open?[.3,.9]:[.4,1.0], ts=open?[.8,1.4]:[1.0,1.6];
+  $("kicker").style.opacity=ramp(t,tk[0],tk[1]);
+  $("title").style.opacity=ramp(t,tt[0],tt[1]);
+  $("title").style.transform=`scale(${1.04-0.04*ramp(t,tt[0],tt[1])})`;
+  $("sub").style.opacity=ramp(t,ts[0],ts[1]);
+  let dark=0;
+  if(P.fade_in_s>0) dark=Math.max(dark,1-ramp(t,0,P.fade_in_s));
+  if(P.fade_out_s>0) dark=Math.max(dark,ramp(t,P.seconds-P.fade_out_s,P.seconds));
+  $("black").style.opacity=dark;
+}
+window.setup=setup; window.render=render;
+if (!location.hash.includes("static")) { const t0=performance.now(); (function loop(){ render(((performance.now()-t0)/1000)%P.seconds); requestAnimationFrame(loop); })(); }
+</script></body></html>
