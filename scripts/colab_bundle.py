@@ -29,7 +29,9 @@ STILLS_REQUIRED = {"data/processed/stills/structure"}
 SKIP_PARTS = {"__pycache__", ".pytest_cache"}
 
 
-def main() -> Path:
+def main(checkpoints: bool = True) -> Path:
+    """checkpoints=False leaves the *.pt files out (the stills and shoot code pull the grader from the
+    store and check its sha256), so the zip stays a few MB."""
     out = ROOT / "dist" / "almighty-steven-code.zip"
     out.parent.mkdir(exist_ok=True)
     n = 0
@@ -41,7 +43,7 @@ def main() -> Path:
                                         "`python -m scripts.stills.structure --slug eval` and `--slug round-one`)")
             files = [p] if p.is_file() else sorted(f for f in p.rglob("*") if f.is_file())
             for f in files:
-                if SKIP_PARTS & set(f.parts):
+                if SKIP_PARTS & set(f.parts) or (not checkpoints and f.suffix == ".pt"):
                     continue
                 z.write(f, Path("almighty-steven") / f.relative_to(ROOT))
                 n += 1
@@ -50,4 +52,5 @@ def main() -> Path:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(checkpoints="--no-checkpoints" not in sys.argv[1:])

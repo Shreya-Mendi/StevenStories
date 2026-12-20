@@ -894,6 +894,67 @@ GPU yet: every number below marked inferred is arithmetic, not a measurement.
 - **Store:** `runs/a100/round-one/stills/` (done markers, log, `artifacts/<repo path>`); tested twice on a
   CPU with a fake renderer, the second time from a fresh runtime (every step skipped, files restored).
 
+## 2026-12-19: round-one shoot and recut, one model per step (Shreya: "Keep the plan, shrink the GPU work... lets do this and see if it's good, and then we can improve", "lets do chatter box and the audio effects are akso the worst", "yes build it and run the a100, cap too. i like the emtional soud")
+
+Why: the animatic (depth-map placeholders under Ken Burns, edge-tts voices, code music) was a timing check,
+not a film. This turns round-one into real footage and sound in one A100 session, one model per step and no
+bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
+
+- **Code.** `scripts/shoot/` (call sheet, sound models, Colab driver), `notebooks/shoot_round_one.ipynb`,
+  `scripts/film/expressive_voice.py` (+ its runner), and in `scripts/film/edit.py` a music-file bed and
+  per-shot effects. With neither given, `edit.py` makes the same film as before (its 28 tests unchanged).
+- **One diffusers for image and video.** 0.43.0 (PyPI, 2026-11-12) has both
+  `pipeline_controlnet_union_sd_xl.py` and `hunyuan_video1_5/pipeline_hunyuan_video1_5_image2video.py`
+  (checked in the v0.43.0 source tree), so the stills pin serves the video step too.
+- **Video prompts.** The beat with every character name swapped for the character's tag noun (the same
+  `find_reference.query_text` the retrieval uses; a video model has never heard of "Tetsuo"), then the shot's
+  lighting and the first clause of the story's look; the camera-move and style sentences come from
+  `animate.bakeoff.video_prompt`, so the shoot and the bake-off prompt the same way.
+- **Budget guard.** Colab's hourly rate is typed in from Runtime -> View resources; minutes already connected
+  come from the VM's uptime. Before each step the driver projects its cost and raises `BudgetStop` instead
+  of starting a step that would cross the cap (40 units, Shreya). The speed test times one real clip and
+  projects the other 11 (+10% for loading). Step minutes before anything is measured are guesses (inferred):
+  stills 25, effects 25, music 15.
+- **The video model loads once.** The speed test and the clips step share one loaded generator; it is
+  released and its Hugging Face cache deleted before the sound models run.
+- **Sound effects: HunyuanVideo-Foley xxl** (tencent-hunyuan-community, not gated), code pinned to commit
+  df7b005 (main on 2026-12-19). Video-to-audio: it watches the clip (SigLIP2 features, Synchformer for sync)
+  and reads a text hint (CLAP). Run as its own `infer.py` over a CSV. Its help text says the columns are
+  `video, text`, but at that commit the code reads `row['video']` and `row['prompt']`, so the CSV is
+  `index, video, prompt` (a test pins this). The negative prompt adds speech, talking, voices, singing and
+  music to its default "noisy, harsh", because voices and score are separate tracks. Steps 50 and guidance
+  4.5 are `infer.py`'s defaults. It also downloads `google/siglip2-base-patch16-512` and
+  `laion/larger_clap_general` at load.
+- **Music: ACE-Step v1 3.5B** (Apache-2.0), package pinned to commit 2571b81. `"[instrumental]"` as the
+  lyrics makes an instrumental (its UI help text). Tags fixed for now: film score, solo piano, soft strings,
+  warm, gentle, bittersweet, slow tempo, 68 bpm. Three seeds, because its card calls results seed-sensitive;
+  Shreya picks one by ear. Length = cards + shots = 4.5 + 46.5 + 5.0 = 56.0 s. Steps 60 and guidance 15
+  are the pipeline's defaults.
+- **Sound models get their own venvs** (made with `uv`), because Foley pins a SigLIP-2 build of
+  transformers 4.49 and ACE-Step pins 4.50.0. Each venv's torch is pinned to the Colab host's own build and
+  CUDA index, so no newer CUDA build meets an older driver.
+- **The mix.** A music file is cut or padded (never looped) to the film, louder under the cards than under
+  the story by the same card_level / scene_level (0.9 / 0.55) the code score uses, then levelled and ducked
+  exactly like the code score. Effects sit under their own shot, cut to it, at -30 dBFS RMS (lines are at
+  -20), boost capped at +6 dB so near-silent room tone is not pumped up, and dip under a line by half the
+  music's duck in dB. The -30 and the half duck are my assumptions; tune by ear. Effects are not
+  time-stretched when a clip is retimed; Hunyuan clips are planned at least as long as the shot (frames
+  4k+1), so they trim, and trimming keeps sync.
+- **Voices: Chatterbox take B** (exaggeration 0.8, cfg_weight 0.3, Shreya by ear). All lines in one
+  subprocess in `.venv-voice` (the model loads once). Each line is seeded on its own (seed 0), so the film's
+  lines are not bit-identical to the takes she heard (those used one seed for the whole sequence). Each
+  character's reference clip is their edge voice reading a neutral sentence, so no real person's voice is
+  cloned. Perth watermark left on. If Chatterbox fails, each line falls back to edge-tts, then `say`.
+- **Merged feature/stills (2fc44ef) into feature/round-one-film.** Conflicts in `docs/decisions.md` and
+  `scripts/colab_bundle.py`, both resolved by keeping both sides. Round-one control images built in the main
+  checkout: 12 shots, 6 with a drawn pose (`structure.json`).
+- **Known risk, kept for v1.** S01_01's reference (P4) is an outdoor night shot with a walking figure, and the
+  story shot is an interior tatami room with a seated man knitting. Depth control runs at 1.0 for every
+  step, so this still may take an outdoor layout. Fixes for v2: a better reference, or end the control
+  early (`control_guidance_end`) so the prompt sets the content.
+- **Stills are 1344x768 (7:4)**, the Animagine size nearest 16:9; HunyuanVideo-1.5 takes its output aspect
+  from the image, and the edit scales and crops to 1280x720.
+
 ## Open
 
 - ~~Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.~~

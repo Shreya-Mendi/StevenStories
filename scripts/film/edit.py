@@ -71,6 +71,10 @@ class FilmConfig:
     crf: int = 18
     slate: bool = False
     offline: bool = False               # skip edge-tts, use macOS `say`
+    score_path: str | None = None       # a music file (the shoot's generated cue) in place of the code score
+    effects_rms_db: float = -30.0       # each shot's sound effects, RMS over the shot (lines sit at -20)
+    effects_max_boost_db: float = 6.0   # a near-silent effects track is room tone; never pump it up more than this
+    effects_duck: float = 0.5           # effects dip under a line by this fraction of the music's duck, in dB
     kicker: str = "ALMIGHTY STEVEN PRESENTS"
     open_sub: str = ""
     close_title: str = "The End"
@@ -259,8 +263,44 @@ def rms_db(x: np.ndarray) -> float:
     return voice.db(float(np.sqrt(np.mean(x ** 2)))) if len(x) else float("-inf")
 
 
+def score_bed(path, total_s: float, open_end_s: float, close_start_s: float, cfg: FilmConfig, sr: int = voice.SR,
+              ramp_s: float = 0.5) -> np.ndarray:
+    """A music file as the film's bed: cut or padded to the film, louder under the cards than under the
+    story (card_level / scene_level, the same balance the code score uses), with short ramps between."""
+    x = voice.decode(Path(path), sr)
+    n = int(round(total_s * sr))
+    x = np.concatenate([x, np.zeros(max(0, n - len(x)))])[:n]
+    r = max(0.01, min(ramp_s, open_end_s / 2, (close_start_s - open_end_s) / 2))
+    t = np.arange(n) / sr
+    env = np.interp(t, [0.0, open_end_s - r, open_end_s + r, close_start_s - r, close_start_s + r, total_s + 1.0],
+                    [cfg.card_level, cfg.card_level, cfg.scene_level, cfg.scene_level, cfg.card_level, cfg.card_level])
+    return x * env
+
+
+def effects_track(effects, n: int, cfg: FilmConfig, sr: int = voice.SR) -> tuple[np.ndarray, list[dict]]:
+    """effects = [(shot_id, start_s, held_s, audio)]: each shot's effects placed under its own picture,
+    cut to the shot, levelled to cfg.effects_rms_db (boost capped) with short fades at the cuts."""
+    fx, rows = np.zeros(n), []
+    target = 10 ** (cfg.effects_rms_db / 20)
+    for shot_id, start_s, held_s, audio in effects:
+        a = np.asarray(audio, dtype=np.float64)[: int(round(held_s * sr))]
+        rms = float(np.sqrt(np.mean(a ** 2))) if len(a) else 0.0
+        if rms <= 0:
+            rows.append({"shot_id": shot_id, "used": False, "reason": "silent"})
+            continue
+        g = min(target / rms, 10 ** (cfg.effects_max_boost_db / 20))
+        a = music.fade(a * g, sr, in_s=0.03, out_s=0.12)
+        i = int(round(start_s * sr))
+        j = min(n, i + len(a))
+        if i < n:
+            fx[i:j] += a[: j - i]
+        rows.append({"shot_id": shot_id, "used": True, "source_rms_dbfs": round(voice.db(rms), 2),
+                     "gain_db": round(voice.db(g), 2)})
+    return fx, rows
+
+
 def build_mix(cues, lines, total_s: float, open_end_s: float, close_start_s: float, cfg: FilmConfig,
-              sr: int = voice.SR) -> tuple[np.ndarray, dict]:
+              sr: int = voice.SR, effects=()) -> tuple[np.ndarray, dict]:
     """cues[i] and lines[i] are the same spoken line. Returns (mono mix, level report)."""
     n = int(round(total_s * sr))
     vox = np.zeros(n)
@@ -270,22 +310,26 @@ def build_mix(cues, lines, total_s: float, open_end_s: float, close_start_s: flo
         if i < n:
             vox[i:j] += ln.audio[: j - i]
 
-    sections = [(0.0, open_end_s, cfg.card_level, True), (open_end_s, close_start_s, cfg.scene_level, True),
-                (close_start_s, total_s + 1, cfg.card_level, True)]
-    # the whistled hook only where it fits: over the opening card before the first line can start, and
-    # over the closing card before the film ends
-    tune = music.hook_seconds(cfg.mood, cfg.bpm)
-    hooks = [t for t, room in ((0.2, open_end_s + cfg.lead_in_s), (close_start_s + 0.4, total_s))
-             if t + tune <= room]
-    bed = music.score(total_s, mood=cfg.mood, bpm=cfg.bpm, sections=sections, hooks=hooks, seed=cfg.music_seed,
-                      sr=sr)
+    if cfg.score_path:
+        bed = score_bed(cfg.score_path, total_s, open_end_s, close_start_s, cfg, sr)
+    else:
+        sections = [(0.0, open_end_s, cfg.card_level, True), (open_end_s, close_start_s, cfg.scene_level, True),
+                    (close_start_s, total_s + 1, cfg.card_level, True)]
+        # the whistled hook only where it fits: over the opening card before the first line can start, and
+        # over the closing card before the film ends
+        tune = music.hook_seconds(cfg.mood, cfg.bpm)
+        hooks = [t for t, room in ((0.2, open_end_s + cfg.lead_in_s), (close_start_s + 0.4, total_s))
+                 if t + tune <= room]
+        bed = music.score(total_s, mood=cfg.mood, bpm=cfg.bpm, sections=sections, hooks=hooks,
+                          seed=cfg.music_seed, sr=sr)
     scene = bed[int(open_end_s * sr): int(close_start_s * sr)]
     target = 10 ** ((voice.LINE_RMS_DB - music.MUSIC_UNDER_VOICE_DB) / 20)
     scene_rms = float(np.sqrt(np.mean(scene ** 2))) if len(scene) else 0.0
     bed = bed * (target / scene_rms if scene_rms > 0 else 1.0)
     gain = music.duck_gain(vox, sr)
     ducked = music.fade(bed * gain, sr, in_s=0.05, out_s=1.5)
-    mix = vox + ducked
+    fx, fx_rows = effects_track(effects, n, cfg, sr)
+    mix = vox + ducked + fx * gain ** cfg.effects_duck
     peak = float(np.max(np.abs(mix))) if n else 0.0
     limit = 10 ** (cfg.mix_peak_db / 20)
     trim_db = 0.0
@@ -306,6 +350,8 @@ def build_mix(cues, lines, total_s: float, open_end_s: float, close_start_s: flo
         "mix_peak_dbfs_before_trim": round(voice.db(peak), 2) if peak > 0 else None,
         "mix_trim_db": round(trim_db, 2),
         "mix_rms_dbfs": round(rms_db(mix), 2),
+        "music_source": "score file" if cfg.score_path else "code score",
+        "effects": fx_rows,
     }
     if voiced.any():
         report["duck_achieved_db"] = round(report["music_rms_dbfs_under_voice_after_duck"]
@@ -343,7 +389,7 @@ def _voice_for(story: dict, speaker: str) -> tuple[str, str | None]:
 
 def make_film(story: dict, pictures: dict, out_path: Path, work_dir: Path, cfg: FilmConfig | None = None, *,
               transitions: dict[str, str] | None = None, synth=voice.synthesize_line,
-              card_renderer=reel.render_card) -> dict:
+              card_renderer=reel.render_card, effects: dict | None = None) -> dict:
     """Cut the story's shots into one MP4 at out_path. pictures[shot_id] is a clip path, a still path,
     a PIL image or an RGB array. transitions[shot_id] = "dissolve" overrides a shot's transition_in.
     Returns a report (layout, lines, overruns, levels, output probe)."""
@@ -393,8 +439,16 @@ def make_film(story: dict, pictures: dict, out_path: Path, work_dir: Path, cfg: 
                                                 seconds=cfg.close_s, fade_out_s=0.8, grain=0.3), work_dir / "reel",
                                fps=cfg.fps, size=cfg.size)
 
-    # 4. mix
-    mix, levels = build_mix(cues, prepared, total_s, open_end_s, close_start_s, cfg)
+    # 4. mix (each shot's effects sit under that shot's picture)
+    fx_in = []
+    for s in shots:
+        if (effects or {}).get(s["id"]):
+            try:
+                fx_in.append((s["id"], by_key[s["id"]].start / cfg.fps, by_key[s["id"]].frames / cfg.fps,
+                              voice.decode(Path(effects[s["id"]]))))
+            except Exception:           # an unreadable effects file: the shot plays without effects
+                pass
+    mix, levels = build_mix(cues, prepared, total_s, open_end_s, close_start_s, cfg, effects=fx_in)
     wav = write_wav(mix, work_dir / "mix.wav")
 
     # 5. picture and mux
@@ -487,13 +541,25 @@ def main(argv=None):
     ap.add_argument("--mood", default="upbeat", choices=sorted(music.MOODS))
     ap.add_argument("--credit", default="", help="line under The End")
     ap.add_argument("--offline", action="store_true", help="macOS say instead of edge-tts")
+    ap.add_argument("--voices", default="edge", choices=["edge", "chatterbox"],
+                    help="chatterbox: expressive cloned voices from .venv-voice, edge-tts where it fails")
+    ap.add_argument("--score", type=Path, help="a music file to use in place of the code score")
+    ap.add_argument("--effects", type=Path, help="folder of <shot_id>.wav sound effects")
     a = ap.parse_args(argv)
     story = json.loads(a.story.read_text())
-    cfg = FilmConfig(mood=a.mood, offline=a.offline, close_credit=a.credit)
+    cfg = FilmConfig(mood=a.mood, offline=a.offline, close_credit=a.credit,
+                     score_path=str(a.score) if a.score else None)
     pictures, sources = pictures_from_dir(story, a.pictures, cfg.size)
     work = a.work_dir or a.out.with_name(a.out.stem + "_work")
     transitions = {x.strip(): "dissolve" for x in a.dissolve.split(",") if x.strip()}
-    report = make_film(story, pictures, a.out, work, cfg, transitions=transitions)
+    synth, voices = voice.synthesize_line, None
+    if a.voices == "chatterbox":
+        from scripts.film import expressive_voice
+        voices = expressive_voice.render_lines(story, work / "voice")
+        synth = expressive_voice.synth_for()
+    fx = {p.stem: p for p in sorted(a.effects.glob("*.wav"))} if a.effects else None
+    report = make_film(story, pictures, a.out, work, cfg, transitions=transitions, synth=synth, effects=fx)
+    report["voice_render"] = voices
     for row in report["shots"]:
         row["source"] = sources[row["shot_id"]]
     (work / "report.json").write_text(json.dumps(report, indent=1))
