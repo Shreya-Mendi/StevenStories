@@ -1,12 +1,10 @@
-"""Track C stills: frozen eval set, prompt compiler, model registry, metrics and the bake-off loop.
+"""Stills: the frozen eval set, the prompt compiler and the CLIP-based metrics.
 
-Expected outputs are written before running. Nothing here needs torch or model weights: the bake-off
-and grading loops run with fake renderers, embedders and graders. The one diffusers check is skipped
-unless diffusers is installed (Colab).
+The plan-v2 registry, render loop, graders and Colab driver are tested in test_stills_pipeline.py,
+test_stills_graders.py and test_stills_structure.py. Nothing here needs torch or model weights.
 """
 
 import copy
-import json
 import re
 import sys
 import types
@@ -15,10 +13,9 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from PIL import Image
 
-from scripts.stills import bakeoff, evaluate_bakeoff, graders
-from scripts.stills.models import MODELS, get_model, models_for_style
+from scripts.stills import bakeoff, graders
+from scripts.stills.models import get_candidate
 from scripts.stills.prompts import (
     ANGLE_PHRASE, ANIMAGINE_NEGATIVE, ANIMAGINE_QUALITY, STYLES, TIERS, animagine_tags, build_prompt,
     cinematic_prompt, naive_prompt,
@@ -27,7 +24,6 @@ from scripts.stills.shot_list import (
     CAMERA_MOVES, COARSE, GRAMMAR, LENSES, ANGLES, LTX2_LORA_MOVES, SCALES, SHOT_FIELDS, load_story,
     recurring_cast, shots_by_id,
 )
-from src.almighty import runlog
 
 STORY = load_story()
 SHOTS = STORY["shots"]
@@ -175,8 +171,8 @@ def test_animagine_tag_order():
 
 def test_negative_prompts_follow_the_model():
     s = BY_ID["S02_03"]
-    flux, anim = get_model("flux2_klein_9b"), get_model("animagine_xl_4")
-    assert build_prompt(s, "live_action", "cinematic", flux.prompt_format, flux.uses_negative_prompt,
+    z, anim = get_candidate("z_image_turbo"), get_candidate("animagine_xl_4")
+    assert build_prompt(s, "live_action", "cinematic", z.prompt_format, z.uses_negative_prompt,
                         STORY)["negative_prompt"] is None
     negs = {build_prompt(s, "anime", t, anim.prompt_format, anim.uses_negative_prompt, STORY)["negative_prompt"]
             for t in TIERS}
@@ -185,41 +181,24 @@ def test_negative_prompts_follow_the_model():
         build_prompt(s, "live_action", "cinematic", "tags", True, STORY)
 
 
-# --- model registry ---------------------------------------------------------------------------
-
-def test_registry_is_complete():
-    assert set(MODELS) == {"flux2_klein_9b", "qwen_image_2_1", "z_image_turbo", "animagine_xl_4"}
-    expected = {
-        "flux2_klein_9b": ("black-forest-labs/FLUX.2-klein-9B", "Flux2KleinPipeline", 4),
-        "qwen_image_2_1": ("Qwen/Qwen-Image-2.1", "QwenImage21Pipeline", 40),
-        "z_image_turbo": ("Tongyi-MAI/Z-Image-Turbo", "ZImagePipeline", 9),
-        "animagine_xl_4": ("cagliostrolab/animagine-xl-4.0", "StableDiffusionXLPipeline", 28),
-    }
-    for key, (repo, cls, steps) in expected.items():
-        m = MODELS[key]
-        assert (m.repo_id, m.pipeline_class, m.steps) == (repo, cls, steps)
-        assert m.card_url == f"https://huggingface.co/{repo}"
-        assert m.license and m.vram and m.install
-        assert m.dtype in ("bfloat16", "float16")
-        assert m.placement in ("cuda", "model_cpu_offload", "group_offload")
-        assert m.width % 16 == 0 and m.height % 16 == 0
-        assert m.prompt_format in ("natural", "tags")
-    assert MODELS["flux2_klein_9b"].guidance == {"guidance_scale": 1.0}
-    assert MODELS["z_image_turbo"].guidance == {"guidance_scale": 0.0}
-    assert MODELS["animagine_xl_4"].guidance == {"guidance_scale": 5.0}
-    assert MODELS["qwen_image_2_1"].max_reference_images == 10
-    assert MODELS["animagine_xl_4"].styles == ("anime",)
-    assert [m.key for m in MODELS.values() if m.prompt_format == "tags"] == ["animagine_xl_4"]
-    assert len(models_for_style("live_action")) == 3 and len(models_for_style("anime")) == 4
-    assert MODELS["qwen_image_2_1"].unverified                              # CFG not on its card
+def test_lora_triggers_sit_next_to_their_character_only():
+    s = BY_ID["S04_02"]                                                     # Theo and Mara
+    plain = cinematic_prompt(s, "live_action", STORY)
+    trig = cinematic_prompt(s, "live_action", STORY, triggers={"THEO": "zqtheo"})
+    assert "zqtheo" not in plain and trig.count("zqtheo") == 1
+    assert "Theo Lindqvist, zqtheo, is" in trig and "Mara Okafor is" in trig
+    tags = animagine_tags(s, STORY, triggers={"MARA": "zqmara"}).split(", ")
+    assert tags.count("zqmara") == 1 and tags.index("zqmara") < tags.index("yellow coat")
+    assert naive_prompt(s, "live_action", STORY) == build_prompt(s, "live_action", "naive", "natural", False, STORY,
+                                                                 triggers={"THEO": "zqtheo"})["prompt"]
 
 
-def test_registry_pipeline_classes_exist_in_installed_diffusers():
-    diffusers = pytest.importorskip("diffusers")
-    for m in MODELS.values():
-        assert hasattr(diffusers, m.pipeline_class), m.pipeline_class
-        if m.scheduler:
-            assert hasattr(diffusers, m.scheduler)
+def test_story_look_goes_last_so_the_shot_size_survives_77_tokens():
+    s = BY_ID["S01_02"]
+    story = {**STORY, "look": "Muted teal night, sodium-orange practicals."}
+    p = cinematic_prompt(s, "live_action", story)
+    assert p.endswith("Look: Muted teal night, sodium-orange practicals.")
+    assert "Look:" not in cinematic_prompt(s, "live_action", STORY)
 
 
 # --- metrics ----------------------------------------------------------------------------------
@@ -276,156 +255,7 @@ def test_grade_scale_dispatches_lazily(monkeypatch):
         graders.grade_scale(["a.png"], grader="nope")
 
 
-# --- bake-off loop with a fake renderer -------------------------------------------------------
-
-class FakeRenderer:
-    def __init__(self):
-        self.calls = []
-
-    def __call__(self, prompt, negative_prompt, seed):
-        self.calls.append((prompt, negative_prompt, seed))
-        return Image.new("RGB", (16, 9), (seed % 256, 0, 0))
-
-
-def _factory(made):
-    def factory(model, device="cuda", placement=None):
-        made.append(FakeRenderer())
-        return made[-1]
-    return factory
-
-
-IDS = ["S01_01", "S04_02", "S04_04"]
-
-
 def test_seed_is_fixed_per_shot():
     assert bakeoff.seed_for("S01_01") == bakeoff.seed_for("S01_01")
     assert bakeoff.seed_for("S01_01") != bakeoff.seed_for("S01_02")
     assert 0 <= bakeoff.seed_for("S10_05") < 2**31 - 1
-
-
-def test_accepted_kwargs_drops_what_the_pipeline_lacks():
-    def pipe(prompt, num_inference_steps=1, guidance_scale=1.0):
-        pass
-
-    def open_pipe(prompt, **kwargs):
-        pass
-
-    kw = {"prompt": "x", "num_inference_steps": 4, "true_cfg_scale": 4.0, "negative_prompt": "y"}
-    kept, dropped = bakeoff.accepted_kwargs(pipe, kw)
-    assert kept == {"prompt": "x", "num_inference_steps": 4}
-    assert dropped == ["negative_prompt", "true_cfg_scale"]
-    assert bakeoff.accepted_kwargs(open_pipe, kw) == (kw, [])
-
-
-def test_bakeoff_is_resumable_with_a_fake_pipeline(tmp_path):
-    made, quiet = [], (lambda *a: None)
-    out = bakeoff.run_bakeoff("z_image_turbo", tmp_path, shot_ids=IDS, renderer_factory=_factory(made),
-                              log=quiet)
-    assert out == {"planned": 12, "rendered": 12, "already_done": 0}      # 3 shots x 2 styles x 2 tiers
-    model_dir = tmp_path / "z_image_turbo"
-    assert len(list(model_dir.glob("*/*/*.png"))) == 12
-    assert (model_dir / "live_action" / "cinematic" / "S04_02.png").exists()
-    timings = json.loads((model_dir / "timings.json").read_text())
-    assert len(timings["images"]) == 12 and len(timings["runs"]) == 1
-    assert sum(r["warmup"] for r in timings["images"].values()) == 1
-    assert all(r["seed"] == bakeoff.seed_for(r["shot_id"]) for r in timings["images"].values())
-    calls = made[0].calls
-    assert len({seed for _, _, seed in calls}) == 3                         # one seed per shot
-    assert all(neg is None for _, neg, _ in calls)                          # Z-Image Turbo: CFG off
-
-    out = bakeoff.run_bakeoff("z_image_turbo", tmp_path, shot_ids=IDS, renderer_factory=_factory(made),
-                              log=quiet)
-    assert out == {"planned": 12, "rendered": 0, "already_done": 12}
-    assert len(made) == 1                                                   # model never reloaded
-
-    (model_dir / "anime" / "naive" / "S04_04.png").unlink()
-    out = bakeoff.run_bakeoff("z_image_turbo", tmp_path, shot_ids=IDS, renderer_factory=_factory(made),
-                              log=quiet)
-    assert out == {"planned": 12, "rendered": 1, "already_done": 11}
-    timings = json.loads((model_dir / "timings.json").read_text())
-    assert len(timings["images"]) == 12 and len(timings["runs"]) == 2
-    assert not list(model_dir.glob("**/*.tmp*"))                           # no temp files left
-
-
-def test_bakeoff_limit_and_style_filter(tmp_path):
-    made, quiet = [], (lambda *a: None)
-    out = bakeoff.run_bakeoff("animagine_xl_4", tmp_path, shot_ids=IDS, limit=2,
-                              renderer_factory=_factory(made), log=quiet)
-    assert out == {"planned": 6, "rendered": 2, "already_done": 0}         # anime only
-    out = bakeoff.run_bakeoff("animagine_xl_4", tmp_path, shot_ids=IDS, renderer_factory=_factory(made),
-                              log=quiet)
-    assert out == {"planned": 6, "rendered": 4, "already_done": 2}
-    assert not (tmp_path / "animagine_xl_4" / "live_action").exists()
-    assert {neg for r in made for _, neg, _ in r.calls} == {ANIMAGINE_NEGATIVE}
-
-
-# --- grading and the summary table, with fakes ------------------------------------------------
-
-class FakeEmbedder:
-    model_id = "fake-clip"
-
-    def __init__(self):
-        self.image_calls = 0
-
-    def images(self, paths):
-        self.image_calls += 1
-        return np.tile([1.0, 0.0, 0.0], (len(paths), 1))
-
-    def texts(self, texts):
-        return np.tile([1.0, 0.0, 0.0], (len(texts), 1))
-
-
-def test_grade_and_summarize_with_fakes(tmp_path):
-    bakeoff.run_bakeoff("z_image_turbo", tmp_path, shot_ids=IDS, renderer_factory=_factory([]),
-                        log=lambda *a: None)
-    emb = FakeEmbedder()
-    seen = []
-
-    def fake_scale(paths, grader):
-        seen.append(grader)
-        return ["LS"] * len(paths)
-
-    model_dir = tmp_path / "z_image_turbo"
-    quiet = lambda *a: None                                                 # noqa: E731
-    # CLIP only, before the scale grader exists
-    g = evaluate_bakeoff.grade_model_dir(model_dir, STORY, grader=None, embedder=emb,
-                                         scale_fn=fake_scale, log=quiet)
-    assert len(g["images"]) == 12 and seen == [] and emb.image_calls == 1
-    assert evaluate_bakeoff.summarize(tmp_path, STORY)[0]["scale_acc_5class"] is None
-    # scale later: no re-embedding
-    g = evaluate_bakeoff.grade_model_dir(model_dir, STORY, embedder=emb, scale_fn=fake_scale, log=quiet)
-    assert seen == ["vlm_reference"] and emb.image_calls == 1
-    evaluate_bakeoff.grade_model_dir(model_dir, STORY, embedder=emb, scale_fn=fake_scale, log=quiet)
-    assert seen == ["vlm_reference"] and emb.image_calls == 1              # nothing graded twice
-
-    rows = evaluate_bakeoff.summarize(tmp_path, STORY)
-    assert [(r["style"], r["tier"]) for r in rows] == [("anime", "cinematic"), ("anime", "naive"),
-                                                       ("live_action", "cinematic"), ("live_action", "naive")]
-    for r in rows:
-        # gold: S01_01 LS, S04_02 MS, S04_04 CS; every prediction is LS
-        assert r["n_scale_graded"] == 3 and r["n_clip_graded"] == 3 and r["complete"] is False
-        assert r["scale_grader"] == "vlm_reference"
-        assert r["scale_acc_5class"] == pytest.approx(1 / 3)
-        assert r["scale_acc_coarse"] == pytest.approx(1 / 3)
-        assert r["clip_score_beat"] == pytest.approx(100.0)
-        # Theo is in S04_02 (MS) and S04_04 (CS): one pair, identical embeddings. Mara has one shot.
-        assert r["consistency_by_character"]["THEO"] == pytest.approx(100.0)
-        assert r["consistency_by_character"]["MARA"] is None
-        assert r["consistency"] == pytest.approx(100.0)
-    warm = [r for r in rows if (r["style"], r["tier"]) == ("live_action", "naive")][0]
-    assert warm["n_timed"] == 2                                             # warm-up render left out
-
-
-def test_evaluation_code_files_hash():
-    assert len(runlog.code_hash(evaluate_bakeoff.CODE_FILES)) == 64
-
-
-# --- notebook holds no model code -------------------------------------------------------------
-
-def test_notebook_calls_scripts_and_holds_no_model_code():
-    nb = json.loads((ROOT / "notebooks" / "stills_bakeoff.ipynb").read_text())
-    code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
-    assert "/content/drive/MyDrive/almighty-steven" in code
-    assert "run_bakeoff(" in code and "grade_model_dir(" in code and "summarize(" in code
-    for banned in ("from_pretrained", "import diffusers", "def ", "class ", "torch.Generator"):
-        assert banned not in code, banned

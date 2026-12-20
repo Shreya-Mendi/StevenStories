@@ -627,6 +627,59 @@ skipped (the 4th is the anime checkpoint smoke test, which skips until the model
 - **Open craft note for Shreya:** the replanned scene has no shot of the snip itself (scissors raised,
   then the window opens), so the climax happens between cuts.
 
+## 2026-12-19: P5 stills code, ready for one A100 session (approved build; storage rule: "no Google Drive anywhere", push to her private Hugging Face repo)
+
+Built on `feature/stills` (merged `feature/shotcheck-anime` first for the anime grader). Not run on a
+GPU yet: every number below marked inferred is arithmetic, not a measurement.
+
+- **Lineup** (`scripts/stills/models.py`, read from the Hugging Face API and model cards 2026-12-19,
+  revisions pinned): live-action Qwen-Image-2.1 + alibaba-pai Fun ControlNet Union (40.7 GB),
+  Z-Image-Turbo + Fun ControlNet Union 2.1, file `...-2602-8steps` (39.6 GB), SDXL base fp16 +
+  fp16-fix VAE + xinsir ControlNet Union (9.8 GB); anime the same two plus Animagine XL 4.0 + xinsir
+  (9.5 GB). FLUX.2 klein dropped. Licenses: Qwen Research License for both Qwen files (not
+  commercial), Apache-2.0 for Z-Image and xinsir, Open RAIL++-M for SDXL and Animagine. The Fun
+  ControlNets load through VideoX-Fun (pinned commit ad03d88, 2026-12-16), as their cards say;
+  xinsir through diffusers 0.43.0's union pipeline.
+- **One output size for all, 1344 x 768** (divisible by 32 for Qwen-Image's latent grid, 1.75:1), so
+  one set of control images serves every candidate.
+- **Control images** (`scripts/stills/structure.py`). Keep the reference's full height (shot size
+  lives on the vertical axis); crop the sides of wider references around the main people (98.6% of
+  the 2,813 index pictures are wider than 1.75:1, measured from `index.parquet`), pad narrower ones
+  (1.35%). Pose draws main people only, drops points outside the frame or within 2% of its edge,
+  drops hips and below on ECS and CS (DWPose invents them), and drops a person left with under 3
+  body points (an arm at the edge after the crop, seen on S05_02). Real build from the finished
+  index: 50 eval shots in under 2 s (1.8 s measured), drawn people equal planned people on 46 of 50,
+  15 shots with no pose (verified, `structure.json`).
+- **Bake-off setting:** cinematic prompt + reference **depth** at each card's strength (Qwen 1.0,
+  Z 0.90, xinsir 1.0). Depth, because every shot has one while pose is empty on 15 of 50. Deviation
+  from the plan's "middle-tier setting": no character reference image in the bake-off, because the
+  two Fun ControlNet pipelines cannot take one (VideoX-Fun's own comment) and the sheets that make it
+  come from the winner.
+- **Graders.** Shot size by our ResNet-50s (live-action at 5 classes, anime at 3 by summing softmax
+  probabilities, never relabeling the top class); both checkpoints load with 5-row heads matching
+  their class lists (checked on CPU, sha256 36c00156... and 9dc18d3d...). Pose agreement is PCK@0.2
+  of the reference person's box, body points only, people matched one to one (Hungarian), unmatched
+  reference people score 0, shots with no drawn pose left out, invented people counted apart.
+  Character identity on person crops of single-character shots, as the plan says.
+- **Pick rule:** prompt-match floor = 90% of the best mean CLIPScore (relative, inferred: there is no
+  published absolute bar); then highest shot-size match; a tie is one shot or less; ties go to speed
+  in the bake-off and to character identity among tiers.
+- **Experiment in two stages** (6 arms, not a 10-arm grid): text / pose / depth / both at 0.75, then
+  the best structure at 0.5 and 1.0. "Both" is native for xinsir and a pose-over-depth composite for
+  the one-image Fun ControlNets, which is off their training data; the experiment measures it.
+- **Tiers:** naive = beat text, no control; middle = bake-off recipe + character reference
+  (IP-Adapter Plus for SDXL models; text only for Qwen and Z, where middle equals the bake-off and is
+  copied, not redrawn); deep = middle + one LoRA per recurring character (diffusers DreamBooth
+  scripts at v0.43.0, rank 16, alpha 16, lr 1e-4, 500 steps, 1024 px; rank 16 is our pick over the
+  README's 4, inferred) on 3 views cut from the most self-consistent of 4 sheets the winner draws.
+- **Storage.** No Drive. Every step pushes to `ShreyaMendi/almighty-steven-runs` (private) through
+  HubStore: result JSONs, stills, grades, and the LoRAs right after training (needed to resume, and
+  CLAUDE.md says checkpoints leave Colab at once). Base weights and frames are never pushed. Control
+  images ride in the code zip with the two shotcheck checkpoints (94 MB each).
+- **Time (inferred):** ~5 h if Z-Image or an SDXL model wins both modes, ~12 h if Qwen-Image wins both
+  (its ~30 to 35 s per image makes the 300-image experiment ~2.7 h per mode). Every part resumes.
+- **Not built:** the ~100 hand-labeled stills per mode for checking the grader on generated images.
+
 ## Open
 
 - Whether the Blender layout path (LTX-2.5 Layout-To-Render) is in scope for the animate stage.

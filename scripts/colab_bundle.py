@@ -15,7 +15,14 @@ INCLUDE = ["scripts", "src", "tests", "notebooks", "docs", "setup.py", "requirem
            "data/processed/shotcheck/train.csv", "data/processed/shotcheck/val.csv",
            "data/processed/shotcheck/test.csv", "data/processed/shotcheck/shotbench.csv",
            "data/outputs/shotcheck_dataset_stats.json", "data/outputs/breakdown_dataset_stats.json",
-           "data/outputs/shotcheck_naive_train.json", "data/examples"]
+           "data/outputs/shotcheck_naive_train.json", "data/examples",
+           # stills: the two shot-size graders (94 MB each; *.pt is git-ignored, so they are listed here),
+           # the round-one story, and the control images built on the Mac by scripts.stills.structure.
+           # Control images are pose skeletons and depth maps only: no trailer pixel is ever bundled.
+           "models/shotcheck_resnet50_full.pt", "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
+           "stories/round-one", "data/processed/stills/structure"]
+STILLS_REQUIRED = {"models/shotcheck_resnet50_full.pt", "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
+                   "data/processed/stills/structure"}
 SKIP_PARTS = {"__pycache__", ".pytest_cache"}
 
 
@@ -26,6 +33,9 @@ def main() -> Path:
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for item in INCLUDE:
             p = ROOT / item
+            if not p.exists() and item in STILLS_REQUIRED:
+                raise FileNotFoundError(f"{item} is missing; the stills notebook needs it (control images: "
+                                        "`python -m scripts.stills.structure --slug eval` and `--slug round-one`)")
             files = [p] if p.is_file() else sorted(f for f in p.rglob("*") if f.is_file())
             for f in files:
                 if SKIP_PARTS & set(f.parts):
