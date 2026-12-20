@@ -3,14 +3,14 @@
   "model": "claude-opus-5-5",
   "split": "none",
   "n": {
-    "calls": 7,
+    "calls": 8,
     "scenes": 1,
     "shots": 12
   },
   "metrics": {
-    "dollars": 0.3036,
-    "calls": 7,
-    "seconds_in_calls": 133.9,
+    "dollars": 0.3781,
+    "calls": 8,
+    "seconds_in_calls": 163.5,
     "scenes": [
       {
         "scene_id": "S01",
@@ -26,7 +26,7 @@
     ],
     "shots": {
       "count": 12,
-      "seconds_on_screen": 47.0,
+      "seconds_on_screen": 46.5,
       "durations_adjusted": 0,
       "scales": {
         "ECS": 3,
@@ -59,8 +59,8 @@
   },
   "seed": null,
   "seconds": null,
-  "git_commit": "3d1b4c3d1ce7fd45e06d90defe35dc0767a56f31",
-  "code_sha256": "4c94e545e1052180d8a68035e42d08675cc52708c1490e8eac030ad217bd910f",
+  "git_commit": "2d2865294d7b94948a1c1f1d35d31407b0832488",
+  "code_sha256": "4581c64abc4c4b38a696b114ff6cff386d99316401131d8d91724446c6033587",
   "code_files": [
     "/Users/shreyamendi/almighty-steven/scripts/story/claude.py",
     "/Users/shreyamendi/almighty-steven/scripts/story/interview.py",
@@ -69,7 +69,7 @@
     "/Users/shreyamendi/almighty-steven/scripts/story/shot_plan.py"
   ],
   "python": "3.13.7",
-  "created": "2026-12-19T07:32:38-0500",
+  "created": "2026-12-19T22:27:04-0500",
   "calls": [
     {
       "step": "pitch",
@@ -154,6 +154,18 @@
       "cache_write_tokens": 0,
       "dollars": 0.054052,
       "seconds": 18.5
+    },
+    {
+      "step": "shots_S01",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "stop_reason": "end_turn",
+      "input_tokens": 3042,
+      "output_tokens": 3119,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "dollars": 0.074548,
+      "seconds": 29.52
     }
   ]
 }

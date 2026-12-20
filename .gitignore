@@ -44,3 +44,9 @@ runs/
 
 # Contact sheets of unlicensed trailer frames stay local
 data/outputs/figures/shotcheck_samples.jpg
+
+# Reference contact sheets show trailer frames (unlicensed): local only
+data/outputs/figures/reference_*.jpg
+
+# Generated audio and video (animatics, scenes, films): large, regenerated from code
+data/outputs/media/

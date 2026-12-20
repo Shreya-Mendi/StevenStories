@@ -150,7 +150,7 @@ go on that item.
 | P1 | Findings A100 run (prepared notebook): ShotVL regrade, ResNet experiment, breakdown ModernBERT | `evaluate_r2` results and breakdown `full.done` in the store | ~2 to 2.5 h A100 |
 | P2 | Anime shotcheck: our own set (built), her test labels (~40 min, inferred), Claude labels, zero-shot, fine-tune | Results JSON for both domains, same n; kappa JSON | Claude credentials on the Mac (she sets them); ~$ from the pilot; ~1 h A100 |
 | P3 | Interview, write, shot plan with Claude; CPU tests with a fake client first | Scene parses as Fountain, card fidelity and copy rate printed, shot plan validates | ~$0.20 per scene (Opus 5.5 at $4 / $20 per M tokens) |
-| P4 | Retrieval index | Contact sheet of 10 queries | Depth-Anything-V2-Small 0.10 GB, DWPose ~0.6 GB, CLIP (cached locally, 1.21 GB, if kept); ~0.5 h A100 or a Mac run |
+| P4 | Retrieval index | Contact sheet of 10 queries | Depth-Anything-V2-Small 0.10 GB, DWPose ONNX 0.35 GB (yolox_l + dw-ll_ucoco_384), CLIP ViT-L/14 1.71 GB (the 1.21 GB base model from October was deleted), onnxruntime; a Mac run (2026-12-19) |
 | P5 | Stills: registry update, bake-offs, tiers, experiment, mispredictions; she hand-labels ~100 stills per mode | Results JSONs; contact sheets | Qwen-Image-2.1 33.1 + 7.6 GB, Z-Image-Turbo 32.9 + 6.7 GB, Animagine ~7 + 2.5 GB, SDXL base (to measure), VideoX-Fun code; ~4 to 6 h A100 |
 | P6 | Animate: lineup update, timing probe, bake-off, tiers | Results JSONs; clips | LTX-2.5 needed files 69.8 GB bf16 (38.3 GB int8), Wan2.1-VACE-14B 75.1 GB repo, HunyuanVideo-1.5 34.6 GB; A100 hours sized after the probe |
 | P7 | One scene in each mode, with voice, music, edit | Two MP4s she watches | Small |

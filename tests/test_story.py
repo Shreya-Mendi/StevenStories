@@ -63,7 +63,7 @@ def shots_reply(groups):
     def build(request):
         return {"shots": [{"beat": f"shot {i}", "characters": ["ODA"], "scale": scale, "angle": "eye_level",
                            "lens": "50mm", "lighting": "lamp", "composition": "center", "camera_move": "static",
-                           "mood": "warm", "grammar": "coverage", "line_numbers": g, "duration_s": 2.0}
+                           "mood": "warm", "grammar": "coverage", "line_numbers": g, "duration_s": 2.0, "people_in_frame": 1}
                           for i, (g, scale) in enumerate(zip(groups, ["LS", "CS", "ECS", "MS"]))]}
     return build
 
@@ -215,12 +215,14 @@ def test_plan_scene_repairs_line_order_and_fixes_durations():
 
 def test_check_shots_rejects_missing_repeated_and_out_of_order_lines():
     lines = shot_plan.dialogue_lines(FOUNTAIN)
-    mk = lambda groups: [{"characters": [], "line_numbers": g} for g in groups]
+    mk = lambda groups: [{"characters": [], "line_numbers": g, "people_in_frame": 1} for g in groups]
     assert shot_plan.check_shots(mk([[1], [2], [3]]), lines, ["ODA"]) == []
     assert shot_plan.check_shots(mk([[1], [2]]), lines, ["ODA"])
     assert shot_plan.check_shots(mk([[1, 1], [2], [3]]), lines, ["ODA"])
     assert shot_plan.check_shots(mk([[2], [1], [3]]), lines, ["ODA"]) == [
         "lines must be voiced in script order across the shots"]
+    crowd = mk([[1], [2], [3]]); crowd[0]["people_in_frame"] = 40
+    assert shot_plan.check_shots(crowd, lines, ["ODA"]) == ["shot 1 people_in_frame must be 0 to 12"]
 
 
 def test_assembled_story_loads_in_the_stills_code(tmp_path):
@@ -238,6 +240,7 @@ def test_assembled_story_loads_in_the_stills_code(tmp_path):
     assert shot_list.recurring_cast(story) == ["ODA"]       # in 2+ shots; PIP is in none
     assert story["characters"]["PIP"]["voice"] == "en-US-AnaNeural"
     assert set(s["grammar"] for s in story["shots"]) <= set(shot_list.GRAMMAR)
+    assert [s["people_in_frame"] for s in story["shots"]] == [1, 1, 1]
 
 
 # --- the command line ---------------------------------------------------------------------------

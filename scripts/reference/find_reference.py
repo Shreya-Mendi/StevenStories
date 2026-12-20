@@ -1,0 +1,146 @@
+"""Find a real trailer frame for each planned shot: same size, same people count, closest content.
+
+1. Filter the index by the planned shot size (gold labels).
+2. Filter by people: buckets 0, 1, 2, 3+ (main people, see people.main_people). For ECS, 0 and 1 are
+   one bucket, because an extreme close-up of hands or a face part often has no detectable person
+   (2026-12-19 probe: 3 of 20 ECS frames had no box). If the bucket is empty: +-1, then any count.
+3. Rank by CLIP cosine between the beat text and the frame. CLIP has never seen our character names,
+   so each name is replaced by the character's tag noun ("Tetsuo" -> "the old man in the gray
+   cardigan and thick black glasses") before encoding.
+
+Top 1 drives the still; the top 5 are kept for error analysis.
+
+    python -m scripts.reference.find_reference --story stories/round-one/story.json --slug round-one
+    python -m scripts.reference.find_reference --story data/examples/eval_shots.json --slug eval
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from scripts.reference.build_index import CLASSES, OUT, paths
+from scripts.stills import shot_list
+from src.almighty.runlog import save_results
+
+TOP_K = 5
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def aliases(key: str, character: dict) -> list[str]:
+    """Ways a beat names a character: full name, title + surname, first name, surname, key."""
+    parts = (character.get("name") or "").split()
+    out = {key, key.title(), " ".join(parts)}
+    if parts:
+        out.add(parts[0])
+        if len(parts) > 1:
+            out.add(parts[-1])
+            if character.get("title"):
+                out.add(f"{character['title']} {parts[-1]}")
+    return [a for a in out if len(a) > 1]
+
+
+def query_text(beat: str, characters: dict) -> str:
+    """The beat with every character name replaced by the character's tag noun, in one pass."""
+    lookup = {a: c["tag_noun"] for k, c in characters.items() if c.get("tag_noun") for a in aliases(k, c)}
+    if not lookup:
+        return beat
+    pattern = re.compile(r"\b(" + "|".join(re.escape(a) for a in sorted(lookup, key=len, reverse=True)) + r")\b")
+    return pattern.sub(lambda m: lookup[m.group(1)], beat)
+
+
+def planned_people(shot: dict) -> int:
+    """The planner's people_in_frame; older stories fall back to the characters in frame."""
+    return int(shot["people_in_frame"]) if "people_in_frame" in shot else len(shot["characters"])
+
+
+def bucket(n: int, scale: str) -> int:
+    b = min(int(n), 3)
+    return 0 if scale == "ECS" and b == 1 else b
+
+
+def candidates(index: pd.DataFrame, scale: str, people: int) -> tuple[pd.DataFrame, str]:
+    same = index[index.label5 == scale]
+    want = bucket(people, scale)
+    got = same.people.map(lambda k: bucket(k, scale))
+    for level, mask in (("exact", got == want), ("near", (got - want).abs() <= 1)):
+        if mask.any():
+            return same[mask], level
+    return same, "any"
+
+
+def rank(index: pd.DataFrame, image_emb: np.ndarray, shot: dict, text_emb: np.ndarray, query: str,
+         k: int = TOP_K) -> dict:
+    people = planned_people(shot)
+    pool, level = candidates(index, shot["scale"], people)
+    sims = image_emb[pool.index.to_numpy()] @ text_emb
+    order = np.argsort(-sims, kind="stable")[:k]
+    return {"shot_id": shot["id"], "scale": shot["scale"], "people": people, "beat": shot["beat"],
+            "query": query, "size_pool": int((index.label5 == shot["scale"]).sum()), "candidates": len(pool),
+            "fallback": level,
+            "refs": [{"ref_id": pool.ref_id.iloc[j], "film": pool.film.iloc[j], "clip": round(float(sims[j]), 4),
+                      "people": int(pool.people.iloc[j])} for j in order]}
+
+
+def load_index(out: Path = OUT) -> tuple[pd.DataFrame, np.ndarray]:
+    p = paths(out)
+    index = pd.read_parquet(p["index"]).merge(pd.read_parquet(p["people"]), on="ref_id", how="left")
+    emb = np.load(p["clip"])
+    if len(index) != len(emb) or index.people.isna().any():
+        raise RuntimeError("reference index is incomplete; run scripts.reference.build_index")
+    return index.reset_index(drop=True), emb
+
+
+def find_all(story: dict, index: pd.DataFrame, image_emb: np.ndarray, embed_texts) -> list[dict]:
+    queries = [query_text(s["beat"], story["characters"]) for s in story["shots"]]
+    texts = embed_texts(queries)
+    return [rank(index, image_emb, s, t, q) for s, t, q in zip(story["shots"], texts, queries)]
+
+
+def summarize(results: list[dict]) -> dict:
+    top1 = [r["refs"][0]["ref_id"] for r in results]
+    return {"shots": len(results),
+            "fallback": {lvl: sum(r["fallback"] == lvl for r in results) for lvl in ("exact", "near", "any")},
+            "median_top1_clip": round(float(np.median([r["refs"][0]["clip"] for r in results])), 4),
+            "median_candidates": float(np.median([r["candidates"] for r in results])),
+            "top1_frames_reused": len(top1) - len(set(top1)),
+            "top1_films": len({r["refs"][0]["film"] for r in results}),
+            "by_scale": {c: sum(r["scale"] == c for r in results) for c in CLASSES}}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--story", type=Path, required=True)
+    ap.add_argument("--slug", required=True)
+    a = ap.parse_args(argv)
+    from scripts.reference.build_index import device
+    from scripts.stills.graders import CLIP_MODEL_ID, ClipEmbedder
+
+    story = shot_list.load_story(a.story)
+    index, emb = load_index()
+    clip = ClipEmbedder(device=device())
+    results = find_all(story, index, emb, clip.texts)
+    metrics = summarize(results)
+    story_dir = a.story.resolve().parent
+    if story_dir.parent == ROOT / "stories":
+        (story_dir / "references.json").write_text(json.dumps(
+            {r["shot_id"]: {"ref_id": r["refs"][0]["ref_id"], "top5": [x["ref_id"] for x in r["refs"]],
+                            "fallback": r["fallback"]} for r in results}, indent=1))
+    save_results(f"reference_{a.slug}_queries", stage="reference", model=f"{CLIP_MODEL_ID} text-image cosine",
+                 split="index: train+val middle frames", n={"shots": len(results), "index": len(index)},
+                 metrics=metrics, code_files=[Path(__file__)], config={"top_k": TOP_K, "story": str(a.story)},
+                 extra={"shots": results})
+    for r in results:
+        t = r["refs"][0]
+        print(f"{r['shot_id']} {r['scale']:3s} p{r['people']} {r['fallback']:5s} {r['candidates']:4d} cand  "
+              f"top1 {t['ref_id']} clip {t['clip']:.3f}  | {r['query'][:70]}")
+    print(json.dumps(metrics))
+
+
+if __name__ == "__main__":
+    main()

@@ -143,12 +143,24 @@ class ClipEmbedder:
     def images(self, paths) -> np.ndarray:
         from PIL import Image
 
-        rows = []
-        for k in range(0, len(paths), self.batch_size):
-            batch = [Image.open(p).convert("RGB") for p in paths[k:k + self.batch_size]]
+        return self.pictures(Image.open(p).convert("RGB") for p in paths)
+
+    def pictures(self, pictures) -> np.ndarray:
+        """Embed PIL images (any iterable), loading at most one batch at a time."""
+        rows, batch = [], []
+
+        def flush():
             inputs = self.processor(images=batch, return_tensors="pt").to(self.device)
             with self.torch.no_grad():
                 rows.append(_features(self.model.get_image_features(**inputs)).float().cpu().numpy())
+            batch.clear()
+
+        for im in pictures:
+            batch.append(im)
+            if len(batch) == self.batch_size:
+                flush()
+        if batch:
+            flush()
         return l2_normalize(np.concatenate(rows))
 
     def texts(self, texts) -> np.ndarray:

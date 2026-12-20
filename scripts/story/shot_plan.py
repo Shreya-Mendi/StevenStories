@@ -32,6 +32,7 @@ from scripts.writer.fountain import cue_name, parse_fountain
 EFFORT = "medium"
 GRAMMAR = ("establishing", "coverage", "reaction", "insert", "reveal")   # the general part of shot_list.GRAMMAR
 SHOTS_PER_SCENE = {"one_scene": (6, 12), "short": (5, 10)}
+MAX_PEOPLE = 12
 WORDS_PER_SECOND = 2.5
 PAUSE_S = 0.6
 MIN_SHOT_S = 2.0
@@ -47,6 +48,8 @@ For each shot:
 - beat: the one moment in the shot, as story action only, in one sentence of at most 20 words, no camera \
 words.
 - characters: keys of the characters visible in frame; empty for a place or object.
+- people_in_frame: how many human people are visible, even partly (a shoulder in the foreground, a \
+pair of hands), extras included. A doll, a creature, an object or a voice on a phone is not a person.
 - scale: ECS extreme close-up (eyes, hands, an object detail), CS close-up (one face), MS medium (waist \
 up), FS full (whole body in the place), LS long (people small in the place).
 - angle, lens, lighting, composition, camera_move, mood.
@@ -82,6 +85,7 @@ def schema(cast_keys: list[str]) -> dict:
     shot = {"type": "object", "additionalProperties": False, "properties": {
         "beat": {"type": "string"},
         "characters": {"type": "array", "items": enum(cast_keys)},
+        "people_in_frame": {"type": "integer"},
         "scale": enum(SCALES), "angle": enum(ANGLES), "lens": enum(LENSES),
         "lighting": {"type": "string"}, "composition": {"type": "string"},
         "camera_move": enum(CAMERA_MOVES), "mood": {"type": "string"}, "grammar": enum(GRAMMAR),
@@ -117,6 +121,8 @@ def check_shots(shots: list[dict], lines: list[dict], cast_keys: list[str]) -> l
         unknown = [k for k in s["characters"] if k not in cast_keys]
         if unknown:
             problems.append(f"shot {i} has characters not in the cast: {unknown}")
+        if not 0 <= s["people_in_frame"] <= MAX_PEOPLE:
+            problems.append(f"shot {i} people_in_frame must be 0 to {MAX_PEOPLE}")
     return problems
 
 
@@ -135,7 +141,8 @@ def finish_shots(raw: list[dict], scene: dict, lines: list[dict]) -> list[dict]:
         duration = round(max(float(s["duration_s"]), need), 1)
         out.append({
             "id": f"{scene['scene_id']}_{i:02d}", "scene_id": scene["scene_id"], "beat": s["beat"].strip(),
-            "characters": list(dict.fromkeys(s["characters"])), "scale": s["scale"], "coarse": COARSE[s["scale"]],
+            "characters": list(dict.fromkeys(s["characters"])), "people_in_frame": int(s["people_in_frame"]),
+            "scale": s["scale"], "coarse": COARSE[s["scale"]],
             "angle": s["angle"], "lens": s["lens"], "lighting": s["lighting"], "composition": s["composition"],
             "camera_move": s["camera_move"], "mood": s["mood"], "time_of_day": card["time_of_day"],
             "int_ext": card["int_ext"], "grammar": s["grammar"],
