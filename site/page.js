@@ -3,7 +3,6 @@
 "use strict";
 
 const SIZE_NAMES = { ECS: "Extreme close-up", CS: "Close-up", MS: "Medium shot", FS: "Full shot", LS: "Long shot" };
-const TIER_NAMES = { naive: "Naive", classical: "Classical", deep: "Deep", reference: "Reference" };
 
 // --- data access and formatting ------------------------------------------------------------------
 
@@ -14,7 +13,7 @@ function get(obj, path) {
 function fmt(v, kind) {
   if (v === undefined || v === null) return "n/a";
   switch (kind) {
-    case "int": return Number(v).toLocaleString("en-US");
+    case "int": return Math.round(Number(v)).toLocaleString("en-US");
     case "f1": return Number(v).toFixed(1);
     case "f2": return Number(v).toFixed(2);
     case "f3": return Number(v).toFixed(3);
@@ -56,35 +55,43 @@ function fillNumbers(R) {
   });
 }
 
-// --- tables --------------------------------------------------------------------------------------
+// --- tables: PAEwall's results-table markup ------------------------------------------------------
 
-function tierCell(m) {
-  return el("td", {}, el("span", { class: "tag" }, TIER_NAMES[m.tier] || m.tier), m.label);
+const TH = "px-6 py-3 font-label text-[10px] uppercase tracking-widest text-fg-dim whitespace-nowrap";
+const TD = "px-6 py-3 whitespace-nowrap";
+const TIER_TAG = { naive: "naive", classical: "classical", deep: "deep learning", reference: "reference" };
+
+function modelCell(m, picked, stacked = false) {
+  // the tier tag sits after the name, or under it in wide tables
+  const tag = el("span", { class: "font-mono text-xs font-normal " + (stacked ? "block mt-0.5 " : "ml-1.5 ") + (picked ? "text-primary" : "text-fg-dim") },
+    `(${TIER_TAG[m.tier] || m.tier})`);
+  return el("td", { class: "px-6 py-3 font-body whitespace-nowrap " + (picked ? "text-fg font-bold" : "text-fg-muted") }, m.label, tag);
 }
 
-function buildTable(table, head, rows, caption) {
-  // rows: [{cells: [td, ...], values: [number|null,...]}]; best marks per numeric column (higher is better)
-  const thead = el("thead", {}, el("tr", {}, ...head.map((h) => el("th", { scope: "col" }, h.label))));
+function buildTable(table, head, rows, { text = false } = {}) {
+  // rows: [{cells: [td, ...], values: [number|null, ...], picked: bool}]; the best value per numeric column
+  // (higher is better, compared as displayed to 3 decimals) is drawn in primary, and the picked row is shaded
+  table.className = "w-full text-sm";
+  const thead = el("thead", { class: "bg-surface-low" },
+    el("tr", { class: "text-left" }, ...head.map((h) => el("th", { scope: "col", class: TH }, h.label))));
   const best = head.map((h, i) => {
     if (!h.best) return null;
-    // compare on the value as displayed (3 decimals), so rows that print the same are bold together
     const vals = rows.map((r) => r.values[i]).filter((v) => typeof v === "number").map((v) => +v.toFixed(3));
     return vals.length ? Math.max(...vals) : null;
   });
-  const tbody = el("tbody");
+  const tbody = el("tbody", { class: text ? "font-body" : "font-mono" });
   rows.forEach((r) => {
-    const tr = el("tr");
+    const tr = el("tr", { class: "border-t border-outline-v/30" + (r.picked ? " bg-primary-fixed/30" : "") });
     r.cells.forEach((cell, i) => {
-      if (best[i] !== null && typeof r.values[i] === "number" && +r.values[i].toFixed(3) === best[i]) cell.classList.add("best");
+      if (best[i] !== null && typeof r.values[i] === "number" && +r.values[i].toFixed(3) === best[i]) cell.classList.add("text-primary", "font-bold");
       tr.append(cell);
     });
     tbody.append(tr);
   });
   table.replaceChildren(thead, tbody);
-  if (caption) table.append(el("caption", {}, caption));
 }
 
-function numCell(v, kind) { return el("td", {}, fmt(v, kind)); }
+function numCell(v, kind) { return el("td", { class: TD }, fmt(v, kind)); }
 
 function tableBreakdown(R, table) {
   const b = R.breakdown;
@@ -92,21 +99,24 @@ function tableBreakdown(R, table) {
                 ["time_of_day", "Day / night"], ["shot", "Shot size"]];
   const head = [{ label: "Model" }, ...cols.map(([, label]) => ({ label, best: true }))];
   const rows = b.models.map((m) => {
-    const t = b.test[m.key];
-    return { cells: [tierCell(m), ...cols.map(([k]) => numCell(t[k], "f3"))], values: [null, ...cols.map(([k]) => t[k])] };
+    const t = b.test[m.key], picked = m.key === "deep_learning";
+    return { picked, cells: [modelCell(m, picked, true), ...cols.map(([k]) => numCell(t[k], "f3"))], values: [null, ...cols.map(([k]) => t[k])] };
   });
-  buildTable(table, head, rows, "Source: data/outputs/breakdown_{model}_test.json. Same 196 films for every row.");
+  buildTable(table, head, rows);
 }
 
 function tableBreakdownSweep(R, table) {
   const s = R.breakdown.selection;
+  const top = Math.max(...s.sweep.map((r) => r.val_f1_within_1));
   const head = [{ label: "Run" }, { label: "Val F1 within 1", best: true }];
   const rows = s.sweep.map((r) => {
     const [mode, lr] = r.run.split("_lr");
+    const picked = r.val_f1_within_1 === top;
     const label = (mode === "full" ? "Full fine-tune" : "Partial freeze") + ", LR " + fmt(Number(lr), "sci");
-    return { cells: [el("td", {}, label), numCell(r.val_f1_within_1, "f3")], values: [null, r.val_f1_within_1] };
+    return { picked, cells: [el("td", { class: "px-6 py-3 font-body " + (picked ? "text-fg font-bold" : "text-fg-muted") }, label),
+                             numCell(r.val_f1_within_1, "f3")], values: [null, r.val_f1_within_1] };
   });
-  buildTable(table, head, rows, "Source: data/outputs/breakdown_dl_selection.json.");
+  buildTable(table, head, rows);
 }
 
 function tableShotcheck(R, table) {
@@ -115,43 +125,48 @@ function tableShotcheck(R, table) {
                 { label: "Test F1 (3)", best: true }, { label: "ShotBench F1 (5)", best: true },
                 { label: "ShotBench F1 (3)", best: true }, { label: "Params" }, { label: "ms / image" }];
   const rows = s.models.map((m) => {
-    const t = s.test[m.key], b = s.shotbench[m.key];
+    const t = s.test[m.key], b = s.shotbench[m.key], picked = m.key === "resnet50_full";
     const vals = [t.macro_f1_5, t.accuracy_5, t.macro_f1_3, b.macro_f1_5, b.macro_f1_3];
     return {
-      cells: [tierCell(m), ...vals.map((v) => numCell(v, "f3")), numCell(t.params, "si"),
+      picked,
+      cells: [modelCell(m, picked, true), ...vals.map((v) => numCell(v, "f3")), numCell(t.params, "si"),
               numCell(t.ms_per_image, t.ms_per_image < 1 ? "f3" : "f1")],
       values: [null, ...vals, null, null],
     };
   });
-  buildTable(table, head, rows, "Source: data/outputs/shotcheck_test_summary.json and shotcheck_shotbench_summary.json. " +
-    "Reference rows are pretrained vision-language models, not one of the three tiers.");
+  buildTable(table, head, rows);
+  // 8 columns: tighter cells, and headers may wrap to two lines
+  table.querySelectorAll("th, td").forEach((c) => c.classList.replace("px-6", "px-4"));
+  table.querySelectorAll("th").forEach((c) => { c.classList.remove("whitespace-nowrap"); c.classList.add("align-bottom"); });
 }
 
 function tableAnime(R, table) {
   const a = R.anime;
-  const cols = [["macro_f1_5", "Macro-F1 (5)"], ["accuracy_5", "Accuracy (5)"], ["macro_f1_3", "Macro-F1 (3)"], ["accuracy_3", "Accuracy (3)"]];
+  const cols = [["macro_f1_5", "F1 (5)"], ["accuracy_5", "Acc (5)"], ["macro_f1_3", "F1 (3)"], ["accuracy_3", "Acc (3)"]];
   const head = [{ label: "Model" }, ...cols.map(([, label]) => ({ label, best: true }))];
   const rows = a.models.map((m) => {
-    const t = a.test[m.key];
-    return { cells: [tierCell(m), ...cols.map(([k]) => numCell(t[k], "f3"))], values: [null, ...cols.map(([k]) => t[k])] };
+    const t = a.test[m.key], picked = m.key === "anime_resnet50_full_la_lr9e-05";
+    return { picked, cells: [modelCell(m, picked), ...cols.map(([k]) => numCell(t[k], "f3"))], values: [null, ...cols.map(([k]) => t[k])] };
   });
-  buildTable(table, head, rows, "Source: data/outputs/shotcheck_anime_test_summary.json. Fine-tuned rows start from the live-action ResNet.");
+  buildTable(table, head, rows);
 }
 
 function tableSamples(M, table) {
   const head = [{ label: "File" }, { label: "Shown for" }, { label: "Credit" }, { label: "Size" }];
+  const cell = (kid, extra = "") => el("td", { class: "px-6 py-3 align-top " + extra }, kid);
   const rows = M.files.map((f) => {
-    const credit = f.link ? el("a", { href: f.link, rel: "noopener" }, f.credit) : f.credit;
-    return { cells: [el("td", {}, f.file.split("/").pop()), el("td", {}, f.use), el("td", {}, credit),
-                     el("td", {}, f.width + " x " + f.height)], values: [null, null, null, null] };
+    const credit = f.link ? el("a", { href: f.link, rel: "noopener", class: "text-primary hover:underline" }, f.credit) : f.credit;
+    return { cells: [cell(f.file.split("/").pop(), "font-mono text-xs text-fg whitespace-nowrap"), cell(f.use, "text-fg-muted"),
+                     cell(credit), cell(f.width + " x " + f.height, "font-mono text-xs text-fg-dim whitespace-nowrap")],
+             values: [null, null, null, null] };
   });
-  table.classList.add("text");
-  buildTable(table, head, rows, M.rule);
+  buildTable(table, head, rows, { text: true });
+  document.querySelectorAll("[data-rule]").forEach((n) => (n.textContent = M.rule || ""));
 }
 
 function heatShotcheck(R, table) {
   const f = R.shotcheck.full_test;
-  const head = el("tr", {}, el("th", { scope: "col" }, "True \\ predicted"), ...f.labels.map((l) => el("th", { scope: "col" }, l)));
+  const head = el("tr", {}, el("th", { scope: "col" }, "True \\ pred"), ...f.labels.map((l) => el("th", { scope: "col" }, l)));
   const tbody = el("tbody");
   f.confusion.forEach((row, i) => {
     const total = row.reduce((a, b) => a + b, 0);
@@ -159,8 +174,8 @@ function heatShotcheck(R, table) {
     row.forEach((c, j) => {
       const share = total ? c / total : 0;
       const td = el("td", { title: `True ${f.labels[i]}, predicted ${f.labels[j]}: ${c} of ${total} (${(share * 100).toFixed(1)}%)` }, String(c));
-      td.style.background = `rgba(var(--heat), ${Math.max(share, 0.03).toFixed(3)})`;
-      if (share > 0.55) td.style.color = "var(--heat-ink-strong)";
+      td.style.background = `rgba(50, 76, 206, ${Math.max(share, 0.04).toFixed(3)})`;
+      if (share > 0.5) { td.style.color = "#fff"; td.style.fontWeight = "700"; }
       tr.append(td);
     });
     tbody.append(tr);
@@ -179,7 +194,7 @@ function niceTicks(lo, hi, n = 5) {
 }
 
 function lineChart(host, spec) {
-  const W = 640, H = 300, m = { l: 52, r: spec.series.length > 1 ? 120 : 30, t: 14, b: 46 };
+  const W = 640, H = 290, m = { l: 52, r: spec.series.length > 1 ? 120 : 30, t: 14, b: 46 };
   const xs = spec.series[0].points.map((p) => p.x);
   const allY = spec.series.flatMap((s) => s.points.map((p) => p.y));
   const yLo = spec.yDomain ? spec.yDomain[0] : Math.min(...allY), yHi = spec.yDomain ? spec.yDomain[1] : Math.max(...allY);
@@ -283,8 +298,8 @@ function sampleStrip(M, host) {
     const f = byFile[`media/samples/class_${k}.jpg`];
     if (!f) return null;
     return el("figure", {},
-      el("img", { src: f.file, alt: `${SIZE_NAMES[k]} example from a film trailer`, loading: "lazy", width: f.width, height: f.height }),
-      el("figcaption", {}, el("b", {}, k + " "), SIZE_NAMES[k], el("div", { class: "credit" }, el("a", { href: f.link, rel: "noopener" }, f.credit))));
+      el("img", { src: f.file, alt: `${SIZE_NAMES[k]} example from a film trailer`, loading: "lazy" }),
+      el("figcaption", {}, el("b", {}, k), " ", SIZE_NAMES[k], el("div", { class: "credit" }, el("a", { href: f.link, rel: "noopener" }, f.credit))));
   }).filter(Boolean));
 }
 
@@ -293,13 +308,18 @@ function errorCards(R, M, host) {
   host.replaceChildren(...R.anime.errors.written_up.map((e, i) => {
     const f = byFile[e.image] || {};
     const name = e.franchise.replace(/\b\w/g, (c) => c.toUpperCase());
-    return el("article", { class: "err" },
-      el("img", { src: e.image, alt: `Anime frame from ${name}, labeled ${e.label}, predicted ${e.pred}`, loading: "lazy" }),
-      el("div", { class: "lp" }, `#${i + 1} · label `, el("b", {}, e.label), " · predicted ", el("b", {}, e.pred),
-         ` · ${e.classes_apart} ${e.classes_apart === 1 ? "size" : "sizes"} off`),
-      el("p", {}, e.cause),
-      el("p", { class: "mit" }, el("b", {}, "Mitigation: "), e.mitigation),
-      el("div", { class: "credit" }, f.link ? el("a", { href: f.link, rel: "noopener" }, f.credit) : name));
+    const off = `${e.classes_apart} ${e.classes_apart === 1 ? "size" : "sizes"} off`;
+    return el("article", { class: "bg-surface-lowest p-5 rounded-xl border border-outline-v/20 editorial-shadow flex flex-col" },
+      el("img", { src: e.image, alt: `Anime frame from ${name}, labeled ${e.label}, predicted ${e.pred}`, loading: "lazy",
+                  class: "w-full aspect-video object-cover rounded-lg bg-surface-high mb-4" }),
+      el("p", { class: "font-mono text-[10px] text-primary font-bold mb-2" }, `MISPREDICTION ${String(i + 1).padStart(2, "0")}`),
+      el("div", { class: "flex flex-wrap gap-1.5 mb-3" },
+        el("span", { class: "pill p-none" }, "label " + e.label),
+        el("span", { class: "pill p-safety" }, "predicted " + e.pred),
+        el("span", { class: e.classes_apart > 1 ? "pill p-accel" : "pill p-cmc" }, off)),
+      el("p", { class: "text-sm text-fg-muted leading-relaxed" }, e.cause),
+      el("div", { class: "takeaway" }, el("b", {}, "Fix: "), e.mitigation),
+      el("div", { class: "credit mt-3" }, f.link ? el("a", { href: f.link, rel: "noopener" }, f.credit) : name));
   }));
 }
 
@@ -311,43 +331,64 @@ function credits(M) {
   });
 }
 
-// --- the clickable pipeline ----------------------------------------------------------------------
+// --- the clickable pipeline: PrecedentVector's side drawer ---------------------------------------
 
 function pipeline() {
-  const nodes = [...document.querySelectorAll(".node[data-stage]")];
+  const triggers = [...document.querySelectorAll("[data-stage]")];
   const articles = [...document.querySelectorAll("[data-stage-article]")];
-  const hint = document.getElementById("stage-hint");
-  const panel = document.getElementById("stage-panel");
+  const drawer = document.getElementById("drawer"), scrim = document.getElementById("scrim");
+  const title = document.getElementById("drawer-title"), kicker = document.getElementById("drawer-kicker");
+  const content = document.getElementById("drawer-content");
+  let lastTrigger = null, current = null;
 
-  function open(stage, scroll) {
-    let found = false;
-    articles.forEach((a) => { const on = a.id === "stage-" + stage; a.hidden = !on; found = found || on; });
-    nodes.forEach((n) => n.setAttribute("aria-expanded", String(n.dataset.stage === stage && found)));
-    hint.hidden = found;
-    if (found) {
-      history.replaceState(null, "", "#stage-" + stage);
-      if (scroll) panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
+  function open(stage, from) {
+    const art = articles.find((a) => a.id === "stage-" + stage);
+    if (!art) return;
+    articles.forEach((a) => (a.hidden = a !== art));
+    title.textContent = art.dataset.title;
+    kicker.textContent = art.dataset.kicker;
+    triggers.forEach((t) => t.setAttribute("aria-expanded", String(t.dataset.stage === stage)));
+    content.scrollTop = 0;
+    drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+    scrim.classList.add("on"); document.body.classList.add("locked");
+    if (from) lastTrigger = from;
+    current = stage;
+    history.replaceState(null, "", "#stage-" + stage);
+    drawer.querySelector(".close").focus({ preventScroll: true });
   }
-  function close() {
-    articles.forEach((a) => (a.hidden = true));
-    nodes.forEach((n) => n.setAttribute("aria-expanded", "false"));
-    hint.hidden = false;
-    history.replaceState(null, "", "#pipeline");
+  function close(restoreFocus = true) {
+    if (!current) return;
+    drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
+    scrim.classList.remove("on"); document.body.classList.remove("locked");
+    triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
+    current = null;
+    history.replaceState(null, "", "#approach");
+    if (restoreFocus && lastTrigger) lastTrigger.focus({ preventScroll: true });
   }
-  nodes.forEach((n) => n.addEventListener("click", () => {
-    if (n.getAttribute("aria-expanded") === "true") close(); else open(n.dataset.stage, true);
-  }));
-  document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", close));
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && hint.hidden) close(); });
-  // in-panel links to other stages, e.g. href="#stage-shotcheck"
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest('a[href^="#stage-"]');
-    if (a) { e.preventDefault(); open(a.getAttribute("href").slice(7), true); }
+  triggers.forEach((t) => {
+    t.setAttribute("aria-expanded", "false");
+    t.setAttribute("aria-controls", "drawer");
+    t.addEventListener("click", () => (current === t.dataset.stage ? close() : open(t.dataset.stage, t)));
   });
+  drawer.querySelector("[data-close]").addEventListener("click", () => close());
+  scrim.addEventListener("click", () => close());
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current) close(); });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const href = a.getAttribute("href");
+    if (href.startsWith("#stage-")) { e.preventDefault(); open(href.slice(7)); }
+    else if (current && drawer.contains(a)) close(false);  // a link out of the drawer to a section closes it first
+  });
+  // a #stage-x link opens that stage over the pipeline section; wait for load so the browser's own
+  // jump to the (hidden) #stage-x anchor does not undo the scroll
   if (location.hash.startsWith("#stage-")) {
-    open(location.hash.slice(7), false);
-    document.getElementById("pipeline").scrollIntoView();
+    const stage = location.hash.slice(7);
+    window.addEventListener("load", () => setTimeout(() => {
+      const top = document.getElementById("approach").getBoundingClientRect().top + scrollY - 72;
+      window.scrollTo({ top, behavior: "instant" });
+      open(stage);
+    }, 0));
   }
 }
 

@@ -990,12 +990,18 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
 
 ## 2026-12-20: research page on GitHub Pages (Shreya: "i want the interface for this to be a github page which reads like the research page of paewall ... also precedent vectors research pages", "pipeline as a diagram and u can click and it opens the explainations", "yes commit and build the page")
 
-- **What.** A static page in `site/` (`index.html`, `style.css`, `page.js`), no build step, modeled on
-  PAEwall's Research tab (numbered sections, three-tier tables with the best value in bold, insights,
-  error analysis, ethics, commercial, cite) and PrecedentVector (stat strip with the n behind each
-  number, clean light style). The pipeline is a clickable diagram: 10 stage buttons in three lanes, each
-  opening a panel with what the stage does, its data, its tiers, its metric rationale and its numbers.
-  `#stage-<name>` links open a panel directly. Light and dark both styled.
+- **What.** A static page in `site/` (`index.html`, `style.css`, `page.js`), no build step. **Design is
+  PAEwall's and PrecedentVector's own, not a new one (Shreya, on my first version: "uve fully changes the
+  design templates ... the exact things i asked u to use form the inspiration sites", "the ui is the worst").**
+  Rebuilt the same day from their live pages: PAEwall's Tailwind theme verbatim (primary `#324cce`,
+  surfaces, Newsreader headlines, Manrope body, Inter labels, JetBrains Mono numbers), its research
+  header with the artifacts box, numbered section chips, stat cards, Module cards, results tables with the
+  selected row shaded, Insight cards, commercial, dataset and ethics cards, and the dark cite block;
+  PrecedentVector's hero gradient and stat row, its layer and takeaway cards, and its side drawer. Light
+  only, like both references. The pipeline is clickable twice over: a dark flow block (PAEwall's pipeline
+  `pre`) with a chip per stage, and a Module-style card per stage; either opens that stage in the drawer
+  with what it does, its data, its tiers, its metric rationale and its numbers. `#stage-<name>` links open
+  the drawer directly.
 - **Numbers only from result files.** `scripts/research_page.py` (also `make_figures.py --site`) writes
   `site/results.json` from `data/outputs`; every metric on the page is a `data-num` span or a table filled
   from it. `tests/test_research_page.py` (7 tests) rebuilds the JSON and fails if the committed copy is
@@ -1010,8 +1016,8 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
   of 6 per class), the top-1 reference frame for round-one S01_03 with its pose and depth maps, and the 5
   anime test frames from the written-up mispredictions. Risk told to her: the owners can file a takedown,
   which on GitHub can pull the whole page. The app's rule is unchanged: it never serves a trailer frame.
-- **Chart colors** (dataviz skill validator): series 1 `#257de0` / dark `#338ced`, series 2 `#f47230` /
-  dark `#e76624`; all checks pass except light-mode orange contrast 2.88:1, relieved by direct end labels.
+- **Chart colors** (dataviz skill validator, light on white): series 1 PAEwall primary `#324cce`, series 2
+  PAEwall's "partial" amber `#b45309`; all checks pass. The confusion grid is one sequential hue (primary).
 - **Facts corrected while writing** (checked against the code and this log, not memory): breakdown units
   are action and dialogue lines with headings, transitions and camera words removed, so the error notes
   say the model infers place and time from scene text; the writer SFT was shelved for time and downloads

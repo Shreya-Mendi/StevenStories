@@ -67,9 +67,11 @@ def test_every_number_the_page_asks_for_exists():
 
 
 def test_every_stage_button_opens_a_panel():
+    # each stage has two triggers (a chip in the flow block and a card); both open its drawer article
     page = _page()
-    assert len(page.stages) == 10
-    assert sorted(f"stage-{s}" for s in page.stages) == sorted(page.articles)
+    assert len(set(page.stages)) == 10 and len(page.stages) == 20
+    assert {f"stage-{s}" for s in page.stages} == set(page.articles)
+    assert len(page.articles) == len(set(page.articles))
 
 
 def test_local_links_and_images_exist():
