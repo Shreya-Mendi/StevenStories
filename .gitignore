@@ -50,3 +50,4 @@ data/outputs/figures/reference_*.jpg
 
 # Generated audio and video (animatics, scenes, films): large, regenerated from code
 data/outputs/media/
+.venv-voice/
