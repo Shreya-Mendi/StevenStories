@@ -84,16 +84,14 @@
         <p class="eyebrow mb-3">Research · Duke MEng AIPI · built to the AIPI 540 project rubric</p>
         <h1 class="font-headline text-4xl md:text-6xl font-medium mb-6 leading-[1.04]">Almighty Steven: from a one-line idea to a <span class="hl">short film</span> that keeps its shot plan.</h1>
         <p class="font-hand text-2xl md:text-[1.75rem] text-fg-muted leading-snug">"Can a one-line idea become a short film where every shot keeps the size and camera move it was planned with?"</p>
-        <p class="font-body text-fg-muted leading-relaxed text-base mt-4">I built the pipeline end to end. Claude interviews the writer, writes the script and plans the shots, and my own models find a real reference frame for each shot and check the framing of what gets made. Two stages are scored so far, breakdown and shotcheck, each with a naive, a classical and a deep learning model on the same test split. The image and video stages are built and wait on one GPU session. Every number on this page is read from a result file.</p>
+        <p class="font-body text-fg-muted leading-relaxed text-base mt-4">I built the pipeline end to end, and <a class="link" href="#film">its first film</a> is finished. Claude interviews the writer, writes the script and plans the shots. Open models draw and animate each shot, and a shot-size grader I trained on real film frames scores what comes out. Two stages are scored in full, breakdown and shotcheck, each with a naive, a classical and a deep learning model on the same test split. Every result on this page is read from a result file.</p>
       </div>
       <div class="lg:col-span-4 sticker bg-surface-lowest rounded-xl p-6 border border-outline-v/30">
         <p class="eyebrow mb-3">Artifacts</p>
         <ul class="space-y-2 text-sm font-body">
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">movie</span><span class="text-fg-muted">Film · after the GPU run</span></li>
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">description</span><span class="text-fg-muted">Paper · in progress</span></li>
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">slideshow</span><span class="text-fg-muted">Slides · in progress</span></li>
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">code</span><span class="text-fg-muted">Code · public repo to come</span></li>
-          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">web</span><span class="text-fg-muted">App · local, video demo to come</span></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">movie</span><a class="link" href="#film">Film · The Last Row of Stitches</a></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">code</span><a class="link" href="https://github.com/Shreya-Mendi/StevenStories" rel="noopener">Code · GitHub</a></li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-fg-muted text-base">web</span><span class="text-fg-muted">App · runs locally</span></li>
         </ul>
       </div>
     </div>
@@ -101,7 +99,7 @@
       <div><p class="stat-n" data-num="breakdown.test.deep_learning.boundary_exact" data-fmt="f3"></p><p class="stat-l">Scene boundary F1 · test</p></div>
       <div><p class="stat-n" data-num="shotcheck.test.resnet50_full.macro_f1_5" data-fmt="f3"></p><p class="stat-l">Shot size F1 · live-action</p></div>
       <div><p class="stat-n" data-num="anime.test.anime_resnet50_full_la_lr9e-05.macro_f1_5" data-fmt="f3"></p><p class="stat-l">Shot size F1 · anime</p></div>
-      <div><p class="stat-n" data-num="story.shots" data-fmt="int"></p><p class="stat-l">Shots planned · round one</p></div>
+      <div><p class="stat-n" data-num="film.shots" data-fmt="int"></p><p class="stat-l">Shots in the first film</p></div>
       <div><p class="stat-n" data-num="story.dollars" data-fmt="usd2"></p><p class="stat-l">Claude cost · whole story</p></div>
     </div>
   </div>
@@ -117,7 +115,7 @@
   </div>
   <p class="font-body text-fg-muted leading-relaxed mb-4 max-w-4xl">Open image and video models can make a beautiful frame from a sentence. A film needs more than that. <strong class="text-fg">Every shot has a planned size, from an extreme close-up to a long shot, and a planned camera move, and the cut only works if the pictures follow the plan.</strong></p>
   <p class="font-body mb-10 max-w-4xl"><span class="hl text-fg">Ask a model for a close-up and nothing in the loop checks that you got one.</span></p>
-  <p class="font-body text-fg-muted leading-relaxed mb-10 max-w-4xl">So this project carries the shot plan from the script all the way down to the frame, and it trains its own grader on real film frames to check the result. The grader is used twice: it picks the best of four seeds for each still, and it tells the writer in plain words whether a shot came out as planned.</p>
+  <p class="font-body text-fg-muted leading-relaxed mb-10 max-w-4xl">So this project carries the shot plan from the script all the way down to the frame, and it trains its own grader on real film frames to check the result. The grader reads every still and every clip against the plan, and it tells the writer in plain words whether a shot came out as planned. It cannot tell whether the right thing is in the frame, so the final pictures were picked by eye.</p>
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
     <div class="bg-surface-lowest p-8 rounded-xl border border-outline-v/20">
       <p class="eyebrow mb-3">The problem, formalized</p>
@@ -160,18 +158,17 @@
     <p class="eyebrow">Approach Overview</p>
   </div>
   <h3 class="font-headline text-3xl md:text-4xl font-bold mb-6 leading-tight">Ten stages · three lanes · <span class="hl">one film.</span></h3>
-  <p class="font-body text-fg-muted leading-relaxed mb-8 max-w-4xl">The story lane turns one line into a script and a shot plan. The picture lane finds a real reference frame for each shot, makes the still, checks its framing and animates it. The sound lane voices each character and cuts the film. <strong class="text-fg">Click any stage to open how it works, what it was trained on, how it was scored and what it got.</strong></p>
+  <p class="font-body text-fg-muted leading-relaxed mb-8 max-w-4xl">The story lane turns one line into a script and a shot plan. The picture lane makes a still for each shot, checks its framing and animates it. The sound lane adds the music and the sounds and cuts the film. <strong class="text-fg">Click any stage to open how it works, what it was trained on, how it was scored and what it got.</strong></p>
 
   <div class="board mb-3" role="group" aria-label="Pipeline stages">
     <p class="hand-note" aria-hidden="true">click any stage to open it ↘</p>
     <div class="flow"><span class="flow-end">Idea</span> → <button class="chip" data-stage="interview"><i class="dot done"></i>01 Interview</button> → <button class="chip" data-stage="write"><i class="dot done"></i>02 Write</button> → <button class="chip" data-stage="breakdown"><i class="dot side"></i>03 Breakdown</button> → <button class="chip" data-stage="shotplan"><i class="dot done"></i>04 Shot plan</button></div>
-    <div class="flow"><span class="flow-end">&nbsp;&nbsp;&nbsp;</span> → <button class="chip" data-stage="reference"><i class="dot done"></i>05 Reference</button> → <button class="chip" data-stage="stills"><i class="dot wait"></i>06 Stills</button> ⇄ <button class="chip" data-stage="shotcheck"><i class="dot done"></i>07 Shotcheck</button> → <button class="chip" data-stage="animate"><i class="dot wait"></i>08 Animate</button></div>
-    <div class="flow"><span class="flow-end">&nbsp;&nbsp;&nbsp;</span> → <button class="chip" data-stage="sound"><i class="dot wait"></i>09 Voice, effects, music, edit</button> → <button class="chip" data-stage="app"><i class="dot done"></i>10 App</button> → <span class="flow-end">Film</span></div>
+    <div class="flow"><span class="flow-end">&nbsp;&nbsp;&nbsp;</span> → <button class="chip" data-stage="reference"><i class="dot side"></i>05 Reference</button> → <button class="chip" data-stage="stills"><i class="dot done"></i>06 Stills</button> ⇄ <button class="chip" data-stage="shotcheck"><i class="dot done"></i>07 Shotcheck</button> → <button class="chip" data-stage="animate"><i class="dot done"></i>08 Animate</button></div>
+    <div class="flow"><span class="flow-end">&nbsp;&nbsp;&nbsp;</span> → <button class="chip" data-stage="sound"><i class="dot done"></i>09 Music, sound, edit</button> → <button class="chip" data-stage="app"><i class="dot done"></i>10 App</button> → <span class="flow-end">Film</span></div>
   </div>
   <p class="text-xs font-label text-fg-dim mb-12 flex flex-wrap gap-x-5 gap-y-1">
     <span><i class="dot done"></i>Built and run</span>
-    <span><i class="dot wait"></i>Built, waiting on a GPU run</span>
-    <span><i class="dot side"></i>Scored as a finding, not in the film path yet</span>
+    <span><i class="dot side"></i>Built and scored, not used in the first film</span>
   </p>
 
   <p class="eyebrow mb-6">Story · NLP</p>
@@ -184,15 +181,15 @@
 
   <p class="eyebrow mb-6">Picture · CV and generative</p>
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 lane-picture">
-    <button class="stage-card" data-stage="reference"><span class="badge">Stage 05</span><span class="faith faith-supports">Done</span><span class="nm">Reference retrieval</span><span class="ds">A real frame's pose and depth for each planned shot.</span><span class="go">Open →</span></button>
-    <button class="stage-card" data-stage="stills"><span class="badge">Stage 06</span><span class="faith faith-partial">Waiting on GPU</span><span class="nm">Stills</span><span class="ds">Zero-shot, conditioned, then a LoRA per character.</span><span class="go">Open →</span></button>
+    <button class="stage-card" data-stage="reference"><span class="badge">Stage 05</span><span class="faith faith-notfound">Tested, not used</span><span class="nm">Reference retrieval</span><span class="ds">A real frame's pose and depth for each planned shot.</span><span class="go">Open →</span></button>
+    <button class="stage-card" data-stage="stills"><span class="badge">Stage 06</span><span class="faith faith-supports">Done</span><span class="nm">Stills</span><span class="ds">Animagine XL 4.0 draws each shot a few times, and the best is picked by eye.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="shotcheck"><span class="badge">Stage 07</span><span class="faith faith-supports">Done</span><span class="nm">Shotcheck</span><span class="ds">Class prior, HOG + SVM, ResNet-50. Grades each frame's shot size.</span><span class="go">Open →</span></button>
-    <button class="stage-card" data-stage="animate"><span class="badge">Stage 08</span><span class="faith faith-partial">Waiting on GPU</span><span class="nm">Animate</span><span class="ds">Ken Burns, optical flow, then a video model with the camera move.</span><span class="go">Open →</span></button>
+    <button class="stage-card" data-stage="animate"><span class="badge">Stage 08</span><span class="faith faith-supports">Done</span><span class="nm">Animate</span><span class="ds">HunyuanVideo-1.5 moves each still with its planned camera move.</span><span class="go">Open →</span></button>
   </div>
 
   <p class="eyebrow mb-6">Sound and screen</p>
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 lane-sound">
-    <button class="stage-card" data-stage="sound"><span class="badge">Stage 09</span><span class="faith faith-partial">Edit done, sound waits</span><span class="nm">Voice, effects, music, edit</span><span class="ds">One voice per character, sound from each clip, then the cut.</span><span class="go">Open →</span></button>
+    <button class="stage-card" data-stage="sound"><span class="badge">Stage 09</span><span class="faith faith-supports">Done</span><span class="nm">Music, sound and edit</span><span class="ds">Generated music, rain and small sounds made in code, then the cut.</span><span class="go">Open →</span></button>
     <button class="stage-card" data-stage="app"><span class="badge">Stage 10</span><span class="faith faith-supports">Built</span><span class="nm">The app</span><span class="ds">Idea in, film out, with a framing check on every shot.</span><span class="go">Open →</span></button>
   </div>
 
@@ -220,12 +217,33 @@
     <p class="font-headline text-2xl md:text-3xl text-primary-fixed-dim font-bold mb-3">The Last Row of Stitches</p>
     <p class="font-body text-surface-lowest/80 italic max-w-3xl">A gruff retired father knits a tiny doll from his absent son's old school scarf. When it comes alive, tethered to his needles by a single red strand, he has to raise it, then cut the thread himself.</p>
     <div class="mt-6 pt-6 border-t border-surface-lowest/20">
-      <div class="aspect-video max-w-2xl rounded-lg border border-dashed border-surface-lowest/30 grid place-items-center" role="img" aria-label="Video placeholder until the first film is rendered">
-        <p class="font-hand text-2xl text-surface-lowest/70 text-center px-6">The film plays here after the GPU run</p>
+      <video class="w-full h-auto rounded-lg block bg-black" controls playsinline preload="metadata" width="1280" height="720" poster="film/the_last_row_of_stitches.jpg" aria-label="The Last Row of Stitches, a short anime film with music and no spoken words">
+        <source src="film/the_last_row_of_stitches.mp4" type="video/mp4">
+        <a href="film/the_last_row_of_stitches.mp4">Download the film</a>
+      </video>
+      <p class="font-body text-sm text-surface-lowest/70 mt-3 max-w-4xl"><span data-num="film.seconds" data-fmt="int"></span> seconds, with music and no spoken words. The pictures, the motion and the music are machine generated: pictures by Animagine XL 4.0, motion by HunyuanVideo-1.5 (Tencent Hunyuan), music by ACE-Step.</p>
+    </div>
+  </div>
+  <p class="font-body text-fg-muted leading-relaxed mb-4 max-w-4xl">The plan was <strong class="text-fg"><span data-num="story.shots" data-fmt="int"></span> shots and <span data-num="story.seconds_on_screen" data-fmt="f1"></span> seconds</strong>, from <span data-num="story.calls" data-fmt="int"></span> Claude calls for <span data-num="story.dollars" data-fmt="usd2"></span>. The finished film has <span data-num="film.shots" data-fmt="int"></span> shots, because the first cut never made it clear who Kenji is. I added his photo at the start and his name on the phone at the end. I also tried voices for the characters and took them out, because they sounded bad, so the pictures, the music and the rain tell the story.</p>
+  <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl">Did the shots keep their plan? Partly. These are my own graders' readings of the finished clips, so they carry the graders' mistakes too:</p>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+    <div class="layer">
+      <header><span class="ico">FM</span><h4 class="font-headline text-xl font-bold">The plan against the film</h4></header>
+      <div class="body">
+        <div class="row"><span class="k">Camera move as planned<span class="sub"><span data-num="film.moves_ok" data-fmt="int"></span> / <span data-num="film.moves_asked" data-fmt="int"></span> moving shots and <span data-num="film.static_ok" data-fmt="int"></span> / <span data-num="film.static_asked" data-fmt="int"></span> still ones. In two of the misses the camera holds still and the hands move, which the grader reads as a camera move</span></span><span class="v font-mono"><span data-num="film.camera_ok" data-fmt="int"></span> / <span data-num="film.clips" data-fmt="int"></span></span></div>
+        <div class="row"><span class="k">Shot size as planned<span class="sub">close, medium or wide, read on each clip's middle frame</span></span><span class="v font-mono"><span data-num="film.size_ok" data-fmt="int"></span> / <span data-num="film.clips" data-fmt="int"></span></span></div>
+        <div class="row"><span class="k">Both<span class="sub">the same shot gets its move and its size</span></span><span class="v font-mono"><span data-num="film.both_ok" data-fmt="int"></span> / <span data-num="film.clips" data-fmt="int"></span></span></div>
+      </div>
+    </div>
+    <div class="layer">
+      <header><span class="ico">MK</span><h4 class="font-headline text-xl font-bold">What it took</h4></header>
+      <div class="body">
+        <div class="row"><span class="k">Pictures drawn<span class="sub">for <span data-num="film.shots" data-fmt="int"></span> shots. The final ones were picked by eye, and <span data-num="film.pictures_changed" data-fmt="int"></span> were then changed in code</span></span><span class="v font-mono"><span data-num="film.pictures_drawn" data-fmt="int"></span></span></div>
+        <div class="row"><span class="k">Clips from the video model<span class="sub">the phone call is animated in code, and a stray bit of thread was painted out of the scissors shot</span></span><span class="v font-mono"><span data-num="film.clips_by_model" data-fmt="int"></span> / <span data-num="film.clips" data-fmt="int"></span></span></div>
+        <div class="row"><span class="k">GPU hours<span class="sub"><span data-num="film.gpu_sessions" data-fmt="int"></span> logged sessions on Kaggle's free T4 cards</span></span><span class="v font-mono"><span data-num="film.gpu_hours" data-fmt="f1"></span></span></div>
       </div>
     </div>
   </div>
-  <p class="font-body text-fg-muted leading-relaxed mb-8 max-w-4xl">The story, script and shot plan are done: <strong class="text-fg"><span data-num="story.shots" data-fmt="int"></span> shots, <span data-num="story.seconds_on_screen" data-fmt="f1"></span> seconds on screen</strong>, from <span data-num="story.calls" data-fmt="int"></span> Claude calls for <span data-num="story.dollars" data-fmt="usd2"></span>. The stills, clips, sound effects and music need one GPU session with at least 40 GB, which Colab has not had free yet.</p>
   <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl">What the app does, from one line to the film:</p>
   <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
     <div class="sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20">
@@ -251,10 +269,10 @@
     <div class="sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20">
       <p class="hand-label">Step 5</p>
       <h5 class="font-headline font-bold text-base mb-2">Film</h5>
-      <p class="text-xs text-fg-muted leading-relaxed">Clips, voices, effects and music, cut together and played.</p>
+      <p class="text-xs text-fg-muted leading-relaxed">Clips, sound and music, cut together and played.</p>
     </div>
   </div>
-  <p class="font-body text-fg-muted text-sm">Stack: <span class="text-fg font-medium">Claude Opus 5.5 · PyTorch · Animagine XL 4.0 · HunyuanVideo-1.5 · Chatterbox · ffmpeg</span>.</p>
+  <p class="font-body text-fg-muted text-sm">Stack: <span class="text-fg font-medium">Claude Opus 5.5 · PyTorch · Animagine XL 4.0 · HunyuanVideo-1.5 · ACE-Step · ffmpeg</span>.</p>
 </section>
 
 <!-- ═══ PART 04 · Results, Insights & Key Findings ═══ -->
@@ -303,7 +321,7 @@
     <div class="lg:col-span-3 bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
       <p class="hand-label">Reading the ShotBench gap</p>
       <h5 class="font-headline font-bold text-lg mb-3">The gap to ShotBench sits at the wide end.</h5>
-      <p class="text-sm text-fg-muted leading-relaxed">On ShotBench the ResNet drops <strong class="font-mono hl" data-num="shotcheck.drop_to_shotbench" data-fmt="f3"></strong> macro-F1. It stays strong on close sizes (ECS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.ECS" data-fmt="f3"></span>, CS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.CS" data-fmt="f3"></span>) and falls on wide ones (FS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.FS" data-fmt="f3"></span>, LS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.LS" data-fmt="f3"></span>), so the trailer labels seem to draw that line one step wider. <strong class="text-fg">At three sizes the gap closes:</strong> <span class="font-mono" data-num="shotcheck.shotbench.resnet50_full.macro_f1_3" data-fmt="f3"></span> against <span class="font-mono" data-num="shotcheck.shotbench.vlm_shotvl.macro_f1_3" data-fmt="f3"></span> for ShotVL-7B, from ShotBench's own authors.</p>
+      <p class="text-sm text-fg-muted leading-relaxed">On ShotBench the ResNet drops <strong class="font-mono hl" data-num="shotcheck.drop_to_shotbench" data-fmt="f3"></strong> macro-F1. It stays strong on close sizes (ECS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.ECS" data-fmt="f3"></span>, CS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.CS" data-fmt="f3"></span>) and falls on wide ones (FS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.FS" data-fmt="f3"></span>, LS <span class="font-mono" data-num="shotcheck.full_shotbench_per_class_f1.LS" data-fmt="f3"></span>), so the trailer labels seem to draw that line one step wider. <strong class="text-fg">At three sizes the gap closes:</strong> <span class="font-mono" data-num="shotcheck.shotbench.resnet50_full.macro_f1_3" data-fmt="f3"></span> against <span class="font-mono" data-num="shotcheck.shotbench.vlm_shotvl.macro_f1_3" data-fmt="f3"></span> for ShotVL-7B, from ShotBench's own authors. Redrawing the frames moves that difference between <span class="font-mono" data-num="shotcheck.against_shotvl.all_frames.low" data-fmt="signed3"></span> and <span class="font-mono" data-num="shotcheck.against_shotvl.all_frames.high" data-fmt="signed3"></span>, so the two are even. <span data-num="shotcheck.against_shotvl.unreadable" data-fmt="int"></span> of ShotVL's answers could not be read and count as wrong; leaving them out does not change the result (<span class="font-mono" data-num="shotcheck.against_shotvl.readable_only.difference" data-fmt="signed3"></span>).</p>
     </div>
   </div>
 
@@ -317,12 +335,12 @@
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
     <div class="sticker bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
       <p class="hand-label">Insight 01</p>
-      <h5 class="font-headline font-bold text-lg mb-3">The format carries a lot of the signal.</h5>
-      <p class="text-sm text-fg-muted leading-relaxed">The classical model with text only loses <strong class="font-mono hl" data-num="breakdown.gain.format_worth" data-fmt="f3"></strong> boundary F1 against the same model with line type and length, and ModernBERT adds <strong class="font-mono hl" data-num="breakdown.gain.dl_over_classical_exact" data-fmt="f3"></strong> on top by reading the words. The first classical run looked too good, so I audited it: lowercase transitions like "Cut to:" had slipped past the filter. Fixing them barely moved the score, so <strong class="text-fg">the score is mostly real signal.</strong></p>
+      <h5 class="font-headline font-bold text-lg mb-3">The words do most of the work.</h5>
+      <p class="text-sm text-fg-muted leading-relaxed">From the words alone the classical model reaches a boundary F1 of <strong class="font-mono hl" data-num="breakdown.test.classical_text_only.boundary_exact" data-fmt="f3"></strong>. Line type and length, which are screenplay format, add <strong class="font-mono hl" data-num="breakdown.gain.format_worth" data-fmt="f3"></strong>, and ModernBERT is <strong class="font-mono hl" data-num="breakdown.gain.dl_over_classical_exact" data-fmt="f3"></strong> better than that. The first classical run looked too good, so I audited it: lowercase transitions like "Cut to:" had slipped past the filter. Fixing them barely moved the score, so <strong class="text-fg">the score is mostly real signal.</strong></p>
     </div>
     <div class="sticker bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
       <p class="hand-label">Insight 02</p>
-      <h5 class="font-headline font-bold text-lg mb-3">Most of the anime gap is batch statistics.</h5>
+      <h5 class="font-headline font-bold text-lg mb-3">Half of the anime gain needs no labels.</h5>
       <p class="text-sm text-fg-muted leading-relaxed">The live-action model reads anime poorly out of the box (<span class="font-mono" data-num="anime.test.zeroshot_resnet50_full.macro_f1_5" data-fmt="f3"></span>). Re-estimating its BatchNorm statistics on anime frames, <strong class="text-fg">with no labels and no training</strong>, lifts it to <strong class="font-mono hl" data-num="anime.test.zeroshot_adabn_resnet50_full.macro_f1_5" data-fmt="f3"></strong>. Fine-tuning on anime labels gets to <strong class="font-mono hl" data-num="anime.test.anime_resnet50_full_la_lr9e-05.macro_f1_5" data-fmt="f3"></strong>.</p>
     </div>
     <div class="sticker bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
@@ -353,23 +371,34 @@
         </div>
       </div>
     </div>
-    <p class="text-xs font-label text-fg-dim mt-4 max-w-4xl">The planned experiment for the generative half asks whether conditioning on a real frame's pose and depth makes the image model hit the planned size more often than the text prompt alone, with pose, depth and both as an ablation. It runs with the stills.</p>
+    <p class="text-xs font-label text-fg-dim mt-4 max-w-4xl">I asked a smaller question of the image model too: does a real frame's pose and depth make it hit the planned size more often than the prompt alone? On the film's <span data-num="story.shots" data-fmt="int"></span> planned shots with the same two seeds, the anime grader read the right size in <span data-num="film.structure_test.with_half.framing_matched" data-fmt="int"></span> / <span data-num="film.structure_test.with_half.stills" data-fmt="int"></span> pictures with the structure at half strength and <span data-num="film.structure_test.without.framing_matched" data-fmt="int"></span> / <span data-num="film.structure_test.without.stills" data-fmt="int"></span> without it. That is too close to call on this few pictures.</p>
   </div>
 
   <!-- Error analysis -->
   <div id="errors" class="mb-16">
     <p class="eyebrow mb-3">Error analysis</p>
-    <h4 class="font-headline text-2xl font-bold mb-4">Five anime mispredictions, each a different cause.</h4>
-    <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl"><span data-num="anime.errors.wrong" data-fmt="int"></span> of <span data-num="anime.errors.frames" data-fmt="int"></span> anime test frames are wrong. These five each show a different reason, with a fix for each.</p>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10" data-errors="anime"></div>
+    <h4 class="font-headline text-2xl font-bold mb-4">Five mispredictions per scored model, each a different cause.</h4>
+    <p class="font-body text-fg-muted leading-relaxed mb-10 max-w-4xl">Each one fails for a different reason. Where the reason can be counted, it is counted across the whole test set, so it does not rest on one example. Fixes are proposals unless marked measured.</p>
+
+    <h5 class="font-headline text-xl font-bold mb-2">Shotcheck, live-action</h5>
+    <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl"><span data-num="shotcheck.errors.wrong" data-fmt="int"></span> of <span data-num="shotcheck.errors.frames" data-fmt="int"></span> trailer test frames are wrong. The saved predictions are labels only, so I re-ran the checkpoint on the Mac for confidences; it matched every saved label.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" data-errors="live"></div>
+
+    <h5 class="font-headline text-xl font-bold mb-2">Shotcheck, anime</h5>
+    <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl"><span data-num="anime.errors.wrong" data-fmt="int"></span> of <span data-num="anime.errors.frames" data-fmt="int"></span> anime test frames are wrong.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" data-errors="anime"></div>
+
+    <h5 class="font-headline text-xl font-bold mb-2">Breakdown</h5>
+    <p class="font-body text-fg-muted leading-relaxed mb-6 max-w-4xl">One error per head from ModernBERT on the test screenplays, read against the raw MovieSum script. It misses <span data-num="breakdown.errors.missed_breaks" data-fmt="int"></span> scene breaks and adds <span data-num="breakdown.errors.false_breaks" data-fmt="int"></span>.</p>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10" data-errors="breakdown"></div>
 
     <div class="layer">
-      <header><span class="ico">BD</span><h3 class="font-headline text-xl font-bold">Breakdown · the patterns behind the errors</h3></header>
+      <header><span class="ico">BD</span><h3 class="font-headline text-xl font-bold">Breakdown · the weakest classes</h3></header>
       <div class="body">
-        <div class="row"><span class="k"><b class="text-fg">Mixed INT/EXT headings.</b> F1 on scenes that are both inside and outside, <span data-num="breakdown.weak.int_ext_mixed_n" data-fmt="int"></span> of <span data-num="breakdown.weak.int_ext_n" data-fmt="int"></span> labeled scenes. With the heading removed, a scene that moves between inside and outside reads like one or the other. Class weights or oversampling are the next thing to try.</span><span class="v font-mono" data-num="breakdown.weak.int_ext_mixed_f1" data-fmt="f3"></span></div>
+        <div class="row"><span class="k"><b class="text-fg">Mixed INT/EXT headings.</b> F1 on scenes that are both inside and outside, <span data-num="breakdown.weak.int_ext_mixed_n" data-fmt="int"></span> of <span data-num="breakdown.weak.int_ext_n" data-fmt="int"></span> labeled scenes. With the heading removed, a scene that moves between inside and outside reads like one or the other. Class weights are already on, so oversampling is the next thing to try.</span><span class="v font-mono" data-num="breakdown.weak.int_ext_mixed_f1" data-fmt="f3"></span></div>
         <div class="row"><span class="k"><b class="text-fg">Medium shots read as close.</b> <span data-num="breakdown.weak.shot_medium_called_close" data-fmt="int"></span> of <span data-num="breakdown.weak.shot_medium_n" data-fmt="int"></span> medium labels. These are weak labels from the scripts' own camera words, and close dominates them (<span data-num="breakdown.weak.shot_close_n" data-fmt="int"></span> close against <span data-num="breakdown.weak.shot_wide_n" data-fmt="int"></span> wide in test). The shot planner does not depend on them.</span><span class="v font-mono" data-num="breakdown.weak.shot_medium_f1" data-fmt="f3"></span></div>
-        <div class="row"><span class="k"><b class="text-fg">Night read as day.</b> Out of <span data-num="breakdown.weak.night_n" data-fmt="int"></span> night scenes. With the heading removed, the model has to find night in the action lines, and many night scenes never mention the dark (my reading, not measured).</span><span class="v font-mono" data-num="breakdown.weak.night_called_day" data-fmt="int"></span></div>
-        <div class="takeaway">Five worked breakdown examples and five live-action shotcheck examples are being written up from the prediction files. <b>Stills and animate get theirs after the GPU run.</b></div>
+        <div class="row"><span class="k"><b class="text-fg">Night read as day.</b> Out of <span data-num="breakdown.weak.night_n" data-fmt="int"></span> night scenes. Only <span data-num="breakdown.errors.time_word_share" data-fmt="pct0"></span> of scenes have a time word in their text, so most of the time the model is guessing (misprediction 04).</span><span class="v font-mono" data-num="breakdown.weak.night_called_day" data-fmt="int"></span></div>
+        <div class="takeaway">Stills and animate ran with one model each and have no scored tiers, so they have no five here. <a href="#film">The film section</a> says where its shots missed the plan.</div>
       </div>
     </div>
   </div>
@@ -379,7 +408,7 @@
     <div class="note-sun rounded-xl p-6">
       <p class="eyebrow mb-3">Commercial Viability</p>
       <h5 class="font-headline text-lg font-bold mb-3">Sell the plan and the check.</h5>
-      <p class="text-sm leading-relaxed opacity-90">The people who would pay plan shots before they shoot: indie directors, storyboard artists and small ad teams. What is worth paying for is a shot list that stays attached to the pictures and a grader that says when a picture drifted, because the open models underneath keep getting better on their own. One scene's Claude calls cost <span data-num="story.dollars" data-fmt="usd2"></span>; GPU cost per film is unknown until the first shoot runs.</p>
+      <p class="text-sm leading-relaxed opacity-90">The people who would pay plan shots before they shoot: indie directors, storyboard artists and small ad teams. What is worth paying for is a shot list that stays attached to the pictures and a grader that says when a picture drifted, because the open models underneath keep getting better on their own. One scene's Claude calls cost <span data-num="story.dollars" data-fmt="usd2"></span>; the first film took <span data-num="film.gpu_hours" data-fmt="f1"></span> GPU hours on free cards.</p>
     </div>
     <div class="bg-surface-low rounded-xl p-6 border border-outline-v/30">
       <p class="eyebrow mb-3">Dataset Composition</p>
@@ -396,7 +425,7 @@
       <ul class="space-y-2 text-sm font-body text-fg-muted list-disc pl-4 leading-relaxed">
         <li><strong class="text-fg">Whose frames.</strong> Trailer frames have no license and anime frames belong to their studios. Both are research only; trailer frames give structure, never pixels. The few shown here are downscaled, credited and listed in one manifest.</li>
         <li><strong class="text-fg">Whose words.</strong> No 8-word run of the round-one scene appears in the examples or the acclaimed corpus.</li>
-        <li><strong class="text-fg">Whose voice.</strong> Voices are cloned from stock synthetic voices, never a real person, and every line is watermarked.</li>
+        <li><strong class="text-fg">Whose voice.</strong> The finished film has no voices. The ones I tried were cloned from stock synthetic voices, never from a real person.</li>
       </ul>
     </div>
   </div>
@@ -406,7 +435,7 @@
     <ul class="space-y-2 text-sm font-body text-fg-muted list-disc pl-4 leading-relaxed">
       <li><strong class="text-fg">Anime labels are Claude's, checked by me.</strong> I set a bar of kappa <span class="font-mono" data-num="anime.labels.trust_kappa" data-fmt="f1"></span> before labeling. Claude's labels against my blind labels reached <span class="font-mono" data-num="anime.labels.kappa_5" data-fmt="f3"></span> on 5 sizes (<span class="font-mono" data-num="anime.labels.kappa_3" data-fmt="f3"></span> on 3), on <span data-num="anime.labels.both_kept" data-fmt="int"></span> frames. I reviewed the 25 disagreements against the labeling guide and took Claude's label on all of them, so the anime test labels are Claude's labels verified by a person, not independent ones. Against my blind labels the selected model scores <span class="font-mono" data-num="anime.selected_vs_blind" data-fmt="f3"></span>.</li>
       <li><strong class="text-fg">Small anime test.</strong> <span data-num="anime.n.frames" data-fmt="int"></span> frames, so close rows are not separable.</li>
-      <li><strong class="text-fg">The generative half has no numbers yet.</strong> Stills and animate are built and tested on a CPU with stand-ins, and the film waits on one GPU session.</li>
+      <li><strong class="text-fg">The generative half is one film, not a comparison.</strong> Stills and animate ran with one model each, so there is no naive, classical and deep table for them, and the LoRA per character was never trained. Claude wrote the prompts and motion lines shot by shot, so they do not come from the rules alone.</li>
       <li><strong class="text-fg">Breakdown is screenplay-only.</strong> It has not been tested on story prose, which has no screenplay format to lean on.</li>
       <li><strong class="text-fg">A commercial version needs new data.</strong> MovieSum is licensed for non-commercial use only and the trailer frames have no license, so breakdown and shotcheck would be retrained on licensed screenplays and footage.</li>
     </ul>
@@ -418,7 +447,7 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
       <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
         <h5 class="font-headline font-bold text-lg mb-3">About and AI use</h5>
-        <p class="text-sm text-fg-muted leading-relaxed">Built by Shreya Mendi, Duke MEng in AI for Product Innovation. The code was written with Claude Code as a pair programmer, and the story stages call Claude Opus 5.5 through the Anthropic API.</p>
+        <p class="text-sm text-fg-muted leading-relaxed">Built by Shreya Mendi, Duke MEng in AI for Product Innovation. The code was written with Claude Code as a pair programmer, and the story stages call Claude Opus 5.5 through the Anthropic API. Claude also wrote the film's picture and motion prompts and suggested which pictures to use, and I approved them.</p>
       </div>
       <div class="bg-surface-lowest p-6 rounded-xl border border-outline-v/20">
         <h5 class="font-headline font-bold text-lg mb-3">Data and models</h5>
@@ -510,29 +539,34 @@
     </article>
 
     <article id="stage-reference" data-stage-article data-title="Reference retrieval" data-kicker="Stage 05 · CV, zero-shot models" hidden>
-      <p>For each planned shot, find one real film frame with the planned size and number of people that looks like the beat. It filters the index by size label, then by people count, then ranks what is left by CLIP similarity between the frame and the shot's text. The winning frame's pose skeleton and depth map become the control images for the still. Only that structure is used. The frame's own pixels never go into generation.</p>
+      <p>For each planned shot, find one real film frame with the planned size and number of people that looks like the beat. It filters the index by size label, then by people count, then ranks what is left by CLIP similarity between the frame and the shot's text. The winning frame's pose skeleton and depth map can then steer the still. Only that structure is passed on. The frame's own pixels never go into generation.</p>
       <figure>
         <div class="triple">
           <div><img src="media/samples/retrieval_frame.jpg" alt="The retrieved trailer frame: an older man in glasses in a close shot" loading="lazy"><div class="credit" data-credit="media/samples/retrieval_frame.jpg"></div></div>
           <div><img src="media/samples/retrieval_pose.jpg" alt="The pose skeleton extracted from that frame" loading="lazy"><div class="credit">Pose, DWPose (ours)</div></div>
           <div><img src="media/samples/retrieval_depth.jpg" alt="The depth map extracted from that frame, near is bright" loading="lazy"><div class="credit">Depth, Depth-Anything-V2 (ours)</div></div>
         </div>
-        <figcaption>Round-one shot S01_03, a close shot: "Tetsuo's glasses slip from his face into his lap as he stares at the living doll." The top match from the index, and the pose and depth the still is conditioned on.</figcaption>
+        <figcaption>Round-one shot S01_03, a close shot: "Tetsuo's glasses slip from his face into his lap as he stares at the living doll." The top match from the index, and the pose and depth taken from it.</figcaption>
       </figure>
       <div class="layer"><div class="body">
         <div class="row"><span class="k">Index<span class="sub">trailer frames from <span data-num="reference.films" data-fmt="int"></span> films, train and val only, so the shotcheck test stays clean</span></span><span class="v font-mono" data-num="reference.frames" data-fmt="int"></span></div>
         <div class="row"><span class="k">Exact size and people match<span class="sub">eval shots, and <span data-num="reference.round_one.exact" data-fmt="int"></span> / <span data-num="reference.round_one.shots" data-fmt="int"></span> in round one</span></span><span class="v font-mono"><span data-num="reference.eval.exact" data-fmt="int"></span> / <span data-num="reference.eval.shots" data-fmt="int"></span></span></div>
         <div class="row"><span class="k">Median top-1 CLIP similarity<span class="sub">over a median pool of <span data-num="reference.round_one.median_candidates" data-fmt="int"></span> frames</span></span><span class="v font-mono" data-num="reference.round_one.median_top1_clip" data-fmt="f3"></span></div>
       </div></div>
+      <p class="caveat">Not used in the first film. I drew the <span data-num="story.shots" data-fmt="int"></span> planned shots with and without this structure, and the grader read the right size in <span data-num="film.structure_test.with_half.framing_matched" data-fmt="int"></span> / <span data-num="film.structure_test.with_half.stills" data-fmt="int"></span> against <span data-num="film.structure_test.without.framing_matched" data-fmt="int"></span> / <span data-num="film.structure_test.without.stills" data-fmt="int"></span>. With no real gain, the final pictures were drawn without it.</p>
       <div class="takeaway"><b>Course concepts:</b> content-based image retrieval with CLIP embeddings, pose estimation and monocular depth estimation.</div>
     </article>
 
     <article id="stage-stills" data-stage-article data-title="Stills" data-kicker="Stage 06 · Generative CV · zero-shot, conditioned, fine-tuned" hidden>
-      <p>Each shot becomes a keyframe. For a generative stage the middle tier replaces the classical one. The naive tier is the open image model with the beat text only. The middle tier adds cinematography words to the prompt and conditions on the reference frame's pose and depth through a ControlNet, plus a character reference image, with no training. The deep tier adds a LoRA per character, trained on our own generated character sheets.</p>
-      <p>Round one uses one model so the film can be made first: Animagine XL 4.0 with xinsir's ControlNet Union ProMax, four seeds per shot. The anime shotcheck model picks the seed whose framing matches the plan, and CLIP similarity to the beat breaks ties.</p>
-      <p><b>Planned metrics.</b> Shot size match by shotcheck, since the planned framing is the product. Pose agreement between the reference and the still, to see if the control held. CLIP match to the beat, character identity across shots, and seconds per image.</p>
-      <p class="caveat">Built and tested on a CPU with a stand-in renderer. No stills numbers yet: they need one GPU session.</p>
-      <div class="takeaway"><b>Course concepts:</b> conditioning a diffusion model without training, then LoRA fine-tuning.</div>
+      <p>Each shot becomes a keyframe. The film's pictures come from Animagine XL 4.0, an open anime model, with no training of my own. Every shot was drawn several times with different seeds, shotcheck read each try's size against the plan, and the final one was picked by eye.</p>
+      <p>Picking by eye was not the plan. The first rounds showed that a picture can have the right size and the wrong thing in it: the grader passed a man with the doll's button eyes. So each shot got its own prompt line, and the doll was drawn into her shots from one picked picture of her with an IP-Adapter, so she stays the same doll.</p>
+      <div class="layer"><div class="body">
+        <div class="row"><span class="k">Pictures drawn<span class="sub">for <span data-num="film.shots" data-fmt="int"></span> shots, over six rounds</span></span><span class="v font-mono" data-num="film.pictures_drawn" data-fmt="int"></span></div>
+        <div class="row"><span class="k">Read as the planned size<span class="sub">by the anime shotcheck model, at three sizes</span></span><span class="v font-mono"><span data-num="film.pictures_framed" data-fmt="int"></span> / <span data-num="film.pictures_drawn" data-fmt="int"></span></span></div>
+        <div class="row"><span class="k">Changed in code after drawing<span class="sub">Kenji's photo put in its frame, an extra man painted out, the thread between the scissors, and the phone's screen</span></span><span class="v font-mono" data-num="film.pictures_changed" data-fmt="int"></span></div>
+      </div></div>
+      <p class="caveat">There is no comparison of tiers here. The LoRA per character, the fine-tuned tier, is built but was never trained.</p>
+      <div class="takeaway"><b>Course concepts:</b> conditioning a diffusion model without training, on structure with a ControlNet and on a picture with an IP-Adapter.</div>
     </article>
 
     <article id="stage-shotcheck" data-stage-article data-title="Shotcheck" data-kicker="Stage 07 · CV · naive, classical, deep learning, two domains" hidden>
@@ -554,18 +588,19 @@
     </article>
 
     <article id="stage-animate" data-stage-article data-title="Animate" data-kicker="Stage 08 · Animation · Ken Burns, optical flow, video model" hidden>
-      <p>Each still becomes a clip of about three seconds with the planned camera move. The naive tier is a Ken Burns pan or zoom over the still. The middle tier interpolates between keyframes with optical flow: a global SIFT and RANSAC alignment first, then Farneback flow to refine it. The deep tier is an image-to-video model, HunyuanVideo-1.5, prompted with the camera move.</p>
+      <p>Each still becomes a clip a few seconds long with the planned camera move. I built three ways to do it: a Ken Burns pan or zoom over the still, optical flow between keyframes (a global SIFT and RANSAC alignment first, then Farneback flow to refine it), and an image-to-video model, HunyuanVideo-1.5, prompted with the camera move. The film uses the video model for <span data-num="film.clips_by_model" data-fmt="int"></span> / <span data-num="film.clips" data-fmt="int"></span> shots, split across two free T4 cards. The phone call is animated in code.</p>
       <p>To score the move, I built a camera-move grader from 2D optical flow with seven classes: static, in, out, left, right, up and down. Flow alone cannot tell a pan from a sideways dolly, so those share a class.</p>
       <div class="layer"><div class="body">
         <div class="row"><span class="k">Grader instrument check<span class="sub">on <span data-num="animate.grader_test_clips" data-fmt="int"></span> held-out synthetic clips of a different size and length</span></span><span class="v font-mono" data-num="animate.grader_test_accuracy" data-fmt="pct0"></span></div>
+        <div class="row"><span class="k">Film clips with the planned move<span class="sub"><span data-num="film.moves_ok" data-fmt="int"></span> / <span data-num="film.moves_asked" data-fmt="int"></span> moving shots, <span data-num="film.static_ok" data-fmt="int"></span> / <span data-num="film.static_asked" data-fmt="int"></span> still ones</span></span><span class="v font-mono"><span data-num="film.camera_ok" data-fmt="int"></span> / <span data-num="film.clips" data-fmt="int"></span></span></div>
       </div></div>
-      <p class="caveat">Ken Burns clips are easy for this grader by construction, so the real test is subject motion in the video model's clips. Those need the GPU run.</p>
+      <p class="caveat">The perfect score is on clips made to test the grader. In the film it has a known weakness: when the camera holds still and a hand fills the frame, it reads the hand as a camera move. The three ways were not scored against each other.</p>
       <div class="takeaway"><b>Course concepts:</b> optical flow, feature matching with RANSAC, and image-to-video diffusion.</div>
     </article>
 
-    <article id="stage-sound" data-stage-article data-title="Voice, effects, music and the cut" data-kicker="Stage 09 · Sound and edit" hidden>
-      <p>Dialogue is voice-over, one voice per character, with no lip-sync, because lip-sync fights the planned camera move. The voices come from Chatterbox, which clones a voice from a short clip. Each character's clip is a stock synthetic voice reading a neutral sentence, so no real person's voice is cloned, and every line carries Resemble's inaudible watermark.</p>
-      <p>Sound effects come from HunyuanVideo-Foley, which watches each clip and adds matching sound. Music is an instrumental from ACE-Step. The cut runs on a laptop with ffmpeg. An animatic with placeholder pictures already proved the timing, and the real sound waits on the same GPU session as the pictures.</p>
+    <article id="stage-sound" data-stage-article data-title="Music, sound and the cut" data-kicker="Stage 09 · Sound and edit" hidden>
+      <p>The music is an instrumental from ACE-Step, picked from three takes and made longer in the edit. The rain, the scissors and the ringing phone are made in code. The cut runs on a laptop with ffmpeg from a cut list, so the whole film can be made again with one command.</p>
+      <p>Two things did not make it. HunyuanVideo-Foley watches a clip and adds matching sound, but only <span data-num="film.effects_used" data-fmt="int"></span> of its <span data-num="film.effects_made" data-fmt="int"></span> effects was good enough to keep. I also made voices with Chatterbox, cloned from stock synthetic voices, and cut them because they sounded bad.</p>
     </article>
 
     <article id="stage-app" data-stage-article data-title="The app" data-kicker="Stage 10 · The product" hidden>
@@ -576,6 +611,6 @@
   </div>
 </aside>
 
-<script src="page.js"></script>
+<script src="page.js?v=film2"></script>
 </body>
 </html>

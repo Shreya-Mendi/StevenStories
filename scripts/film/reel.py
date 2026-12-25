@@ -34,6 +34,19 @@ def _cache_name(params: dict, fps: float, size: tuple[int, int]) -> str:
     return f"{params['kind']}_{h.hexdigest()[:16]}.mp4"
 
 
+def open_browser(p):
+    """Playwright's own Chromium, or the Google Chrome already on the machine when that is missing (its cache folder is easily
+    cleared). Either way it runs hidden with an empty profile."""
+    from playwright.sync_api import Error
+    try:
+        return p.chromium.launch()
+    except Error as missing:
+        try:
+            return p.chromium.launch(channel="chrome")
+        except Error:
+            raise missing
+
+
 def render_card(params: dict, out_dir: Path, *, fps: float = 24, size: tuple[int, int] = (1280, 720)) -> Path:
     """Render one card to <out_dir>/<kind>_<hash>.mp4 (cached) and return its path.
 
@@ -57,7 +70,7 @@ def render_card(params: dict, out_dir: Path, *, fps: float = 24, size: tuple[int
         stdin=subprocess.PIPE)
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            browser = open_browser(p)
             page = browser.new_page(viewport={"width": DESIGN[0], "height": DESIGN[1]})
             page.goto(REEL_HTML.as_uri() + "#static")
             page.evaluate("p => setup(p)", params)

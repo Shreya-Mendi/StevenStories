@@ -1,0 +1,245 @@
+{
+ "version": "1.0",
+ "created": "2026-12-19T22:27:04-0500",
+ "description": "Pickup shots for round-one, asked for by Shreya on 2026-12-25 after the first full cut: the film never said who Kenji is, and the thread was not clearly cut. scripts/film/final_cut.py puts them into the film.",
+ "title": "The Last Row of Stitches",
+ "logline": "A gruff retired father knits a tiny doll from his absent son's old school scarf, and when it comes alive tethered to his needles by a single red strand, he must raise it, then cut the thread himself.",
+ "mode": "anime",
+ "length": "one_scene",
+ "genres": [
+  "family",
+  "fantasy",
+  "drama"
+ ],
+ "tone": "Quiet and dry-humored: a stoic man slowly melting, warm and funny with a bittersweet snip at the end.",
+ "look": "Soft hand-painted present-day Japan: a dim tatami room in muted grays and tea browns, rain-streaked window light, with the scarf's red-and-navy stripes as the only bright color, turning to clear golden sunlight at the end.",
+ "vocabulary": {
+  "scale": [
+   "ECS",
+   "CS",
+   "MS",
+   "FS",
+   "LS"
+  ],
+  "coarse": {
+   "ECS": "close",
+   "CS": "close",
+   "MS": "medium",
+   "FS": "wide",
+   "LS": "wide"
+  },
+  "angle": [
+   "eye_level",
+   "low",
+   "high",
+   "overhead",
+   "dutch"
+  ],
+  "lens": [
+   "24mm",
+   "35mm",
+   "50mm",
+   "85mm",
+   "135mm"
+  ],
+  "camera_move": [
+   "static",
+   "dolly_in",
+   "dolly_out",
+   "dolly_left",
+   "dolly_right",
+   "jib_up",
+   "jib_down",
+   "pan_left",
+   "pan_right",
+   "tilt_up",
+   "tilt_down"
+  ],
+  "grammar": [
+   "establishing",
+   "coverage",
+   "reaction",
+   "insert",
+   "reveal"
+  ]
+ },
+ "characters": {
+  "TETSUO": {
+   "name": "Tetsuo",
+   "title": "The father",
+   "role": "protagonist",
+   "gender": "male",
+   "description": "Japanese man in his late sixties, lean and slightly stooped, buzz-cut white hair, deep scowl lines, thick black rectangular glasses, bushy white eyebrows; wears a worn gray knit cardigan over a white undershirt and dark brown slacks, gray socks.",
+   "anime_tags": [
+    "1boy",
+    "old man",
+    "white hair",
+    "buzz cut",
+    "black-framed eyewear",
+    "thick eyebrows",
+    "frown",
+    "grey cardigan",
+    "white undershirt",
+    "brown pants",
+    "socks"
+   ],
+   "tag_noun": "the old man in the gray cardigan and thick black glasses",
+   "voice": "en-US-RogerNeural",
+   "recurring": true
+  },
+  "AMI": {
+   "name": "Ami",
+   "title": "The yarn child",
+   "role": "deuteragonist",
+   "gender": "female",
+   "description": "Palm-sized knitted doll, lumpy and uneven, knitted from red-and-navy striped wool, round head with two black shiny button eyes and a tiny stitched smile, stubby arms and legs; one long red yarn strand trails from her back to the old man's knitting needles.",
+   "anime_tags": [
+    "chibi",
+    "knitted doll",
+    "red and navy stripes",
+    "button eyes",
+    "yarn",
+    "red string",
+    "tiny",
+    "no humans",
+    "cute"
+   ],
+   "tag_noun": "the tiny striped yarn doll with button eyes",
+   "voice": "en-US-AnaNeural",
+   "recurring": true
+  },
+  "KENJI": {
+   "name": "Kenji",
+   "title": "The son",
+   "role": "supporting (voice on phone only)",
+   "gender": "male",
+   "description": "Japanese man around thirty, short neat black hair, kind tired eyes, clean-shaven; wears a white dress shirt with loosened navy tie. Heard only over the phone, never seen on screen.",
+   "anime_tags": [
+    "1boy",
+    "black hair",
+    "short hair",
+    "brown eyes",
+    "white shirt",
+    "navy necktie",
+    "loose necktie"
+   ],
+   "tag_noun": "the son on the other end of the phone",
+   "voice": "en-US-EricNeural",
+   "recurring": false
+  }
+ },
+ "beats": [],
+ "scenes": [
+  {
+   "scene_id": "S01",
+   "heading": "INT. TETSUO'S LIVING ROOM - DAY",
+   "title": "The Last Row of Stitches",
+   "int_ext": "INT",
+   "time_of_day": "DAY",
+   "setting": "A small tatami living room with a low kotatsu table, a rain-streaked window, a basket of laundry, and the son's empty wooden desk in the corner with a faded school photo. Rain gives way to sunlight by the end.",
+   "setting_tags": [
+    "indoors",
+    "tatami",
+    "kotatsu",
+    "japanese room",
+    "rain",
+    "window",
+    "wooden desk",
+    "laundry basket",
+    "knitting needles",
+    "yarn",
+    "scissors",
+    "smartphone",
+    "dim lighting",
+    "sunlight"
+   ],
+   "summary": "Tetsuo knits a lumpy doll from his son's old scarf, muttering 'Waste of a good scarf.' It blinks and tugs his finger; he drops his glasses: 'Don't. Absolutely not.' It hugs his thumb. A montage around the kotatsu: he teaches Ami to bow, to fold a sock, grumbles through hide-and-seek, and each time she wanders the red strand pulls and the scarf in his lap shrinks. Ami runs to the window and presses her button eyes to the rainy glass; the yarn goes taut, a few rows left. Tetsuo lifts the scissors, hands shaking. Ami turns: 'Papa.' He says 'Go on, then,' snips the thread and opens the window to fresh sunlight. Ami waves and slips out. He wraps the last scrap of scarf around his neck, picks up his phone, hesitates, dials. KENJI (V.O.): 'Dad?' Tetsuo: 'It's me. Nothing's wrong.' He smiles.",
+   "fountain": "INT. TETSUO'S LIVING ROOM - DAY\n\nRain streaks the window. TETSUO (70s) works clumsy needles through a red-and-navy striped school scarf. Beside him, an empty child's desk.\n\nTETSUO\nWaste of a good scarf.\n\nHe binds off a lumpy little doll. Button eyes. One arm longer than the other. A single red strand runs from its back to his needles.\n\nThe doll blinks. It tugs his finger.\n\nTetsuo's glasses drop into his lap.\n\nTETSUO\nDon't. Absolutely not.\n\nIt hugs his thumb anyway.\n\nAt the kotatsu, Tetsuo bows stiffly. AMI copies him and tips onto her face. He rights her with one finger.\n\nShe folds a sock badly. He refolds it. She unfolds it.\n\nShe hides behind a teacup. He looks everywhere else, grumbling. Each time she wanders, the red strand pulls, and the scarf in his lap grows shorter.\n\nAmi runs to the window and presses her button eyes to the rainy glass.\n\nThe yarn goes taut. Only a few rows of scarf remain.\n\nTetsuo lifts the scissors. His hands shake.\n\nAMI\nPapa.\n\nTETSUO\nGo on, then.\n\nHe snips the thread and opens the window. The rain has stopped. Fresh sunlight pours in.\n\nAmi waves, then slips out into the light.\n\nTetsuo wraps the last scrap of scarf around his neck. He picks up his phone. Hesitates. Dials.\n\nKENJI (V.O.)\nDad?\n\nTETSUO\nIt's me. Nothing's wrong.\n\nHe smiles.\n"
+  }
+ ],
+ "shots": [
+  {
+   "scene_id": "S01",
+   "time_of_day": "DAY",
+   "int_ext": "INT",
+   "id": "S01_00",
+   "beat": "A framed photograph of a smiling boy in a red-and-navy striped scarf stands on an empty wooden desk as rain runs down the window.",
+   "characters": [],
+   "people_in_frame": 0,
+   "scale": "CS",
+   "coarse": "close",
+   "angle": "eye_level",
+   "lens": "85mm",
+   "lighting": "Dim gray rain-streaked window light, the scarf in the photograph the only bright color",
+   "composition": "Photo frame slightly left of center on a bare desk, rainy window soft behind",
+   "camera_move": "dolly_in",
+   "mood": "lonely, remembering",
+   "grammar": "insert",
+   "lines": [
+    {
+     "speaker": "TETSUO",
+     "text": "You left this behind, Kenji."
+    }
+   ],
+   "duration_s": 4.0,
+   "duration_adjusted": false
+  },
+  {
+   "scene_id": "S01",
+   "time_of_day": "DAY",
+   "int_ext": "INT",
+   "id": "S01_09",
+   "beat": "Tetsuo's scissors close on one red thread and cut it.",
+   "characters": [
+    "TETSUO"
+   ],
+   "people_in_frame": 1,
+   "scale": "ECS",
+   "coarse": "close",
+   "angle": "eye_level",
+   "lens": "135mm",
+   "lighting": "Soft light, red strand bright against gray",
+   "composition": "Open scissor blades around one taut red thread at center, plain dark background",
+   "camera_move": "static",
+   "mood": "resolute grief",
+   "grammar": "insert",
+   "lines": [
+    {
+     "speaker": "TETSUO",
+     "text": "Go on, then."
+    }
+   ],
+   "duration_s": 3.5,
+   "duration_adjusted": false
+  },
+  {
+   "scene_id": "S01",
+   "time_of_day": "DAY",
+   "int_ext": "INT",
+   "id": "S01_11B",
+   "beat": "Tetsuo's thumb rests beside the bright screen of his phone as it calls his son.",
+   "characters": [
+    "TETSUO"
+   ],
+   "people_in_frame": 1,
+   "scale": "ECS",
+   "coarse": "close",
+   "angle": "high",
+   "lens": "85mm",
+   "lighting": "Golden sunlight across the table, warm on his hand",
+   "composition": "Phone held in one hand, screen facing the camera, filling the middle of the frame",
+   "camera_move": "static",
+   "mood": "nervous, hopeful",
+   "grammar": "insert",
+   "lines": [
+    {
+     "speaker": "KENJI",
+     "text": "Dad?"
+    }
+   ],
+   "duration_s": 3.0,
+   "duration_adjusted": false
+  }
+ ],
+ "video_subset": []
+}

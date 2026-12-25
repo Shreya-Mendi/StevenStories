@@ -14,7 +14,7 @@
   "git_commit": null,
   "code_sha256": "762b51b4a26cd35fde859c183d8bd552a45ade2303d42af5425a6adcfdfdc55a",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_dataset.py"
+    "scripts/shotcheck/anime_dataset.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-17T14:09:56-0500",

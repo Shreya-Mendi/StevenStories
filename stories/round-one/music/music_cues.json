@@ -1,0 +1,26 @@
+{
+  "load_s": 0.0,
+  "cues": [
+    {
+      "seed": 1,
+      "file": "score_seed1.wav",
+      "seconds_to_make": 136.2,
+      "audio_duration": 56.0,
+      "prompt": "film score, solo piano, soft strings, warm, gentle, bittersweet, slow tempo, 68 bpm, instrumental"
+    },
+    {
+      "seed": 2,
+      "file": "score_seed2.wav",
+      "seconds_to_make": 125.9,
+      "audio_duration": 56.0,
+      "prompt": "film score, solo piano, soft strings, warm, gentle, bittersweet, slow tempo, 68 bpm, instrumental"
+    },
+    {
+      "seed": 3,
+      "file": "score_seed3.wav",
+      "seconds_to_make": 125.8,
+      "audio_duration": 56.0,
+      "prompt": "film score, solo piano, soft strings, warm, gentle, bittersweet, slow tempo, 68 bpm, instrumental"
+    }
+  ]
+}

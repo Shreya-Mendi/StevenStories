@@ -1,0 +1,32 @@
+{
+  "model": "hunyuan15-i2v-480p-distilled",
+  "style": "anime",
+  "shot_id": "S01_00",
+  "move": "dolly_in",
+  "graded_class": "in",
+  "camera_control": {
+    "mode": "prompt",
+    "lora_repo": null,
+    "lora_weight": null
+  },
+  "prompt": "A framed photograph of a smiling boy stands perfectly still on a wooden desk, and the picture inside the frame does not move, while rain runs down the window beside it and the dim light shifts softly. Dim gray rainy window light, a warm gleam on the wood. Soft hand-painted present-day Japan. The camera slowly dollies in toward the subject. Anime style, hand-drawn 2D cel animation.",
+  "seed": 1276220266,
+  "base_seed": 0,
+  "seconds": 1091.747,
+  "num_frames": 97,
+  "fps": 24,
+  "width": 816,
+  "height": 480,
+  "planned_frames": 97,
+  "clip_seconds": 4.042,
+  "capped": false,
+  "duration_s": 4.0,
+  "codec": "h264",
+  "memory_plan": "two_gpus",
+  "characters": [],
+  "people_in_frame": 0,
+  "scale": "CS",
+  "still": "/tmp/almighty-steven/stories/round-one-pickups/stills/anime/S01_00.png",
+  "clip": "S01_00.mp4",
+  "created": "2026-12-25T17:18:41+0000"
+}

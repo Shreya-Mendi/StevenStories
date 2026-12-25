@@ -92,15 +92,16 @@ class Cue:
 
 def schedule_lines(segs: list[Segment], shots: list[dict], spoken: dict[tuple[str, int], float], fps: float,
                    *, lead_in_s: float = LEAD_IN_S, line_gap_s: float = LINE_GAP_S,
-                   min_gap_s: float = MIN_GAP_S) -> list[Cue]:
-    """Place every line of every shot. spoken[(shot_id, i)] is the measured length of line i."""
+                   min_gap_s: float = MIN_GAP_S, line_at: dict[str, float] | None = None) -> list[Cue]:
+    """Place every line of every shot. spoken[(shot_id, i)] is the measured length of line i. line_at[shot_id] is how many
+    seconds into its shot the first line starts, for a line that answers something seen in the shot; else lead_in_s."""
     by_key = {s.key: s for s in segs}
     cues: list[Cue] = []
     prev_end = float("-inf")
     for shot in shots:
         seg = by_key[shot["id"]]
         shot_start, shot_end = seg.start / fps, seg.end / fps
-        planned = shot_start + lead_in_s
+        planned = shot_start + (line_at or {}).get(shot["id"], lead_in_s)
         for i, line in enumerate(shot.get("lines", [])):
             length = float(spoken[(shot["id"], i)])
             start = max(planned, prev_end + min_gap_s)

@@ -1,0 +1,98 @@
+{
+  "stage": "stills",
+  "model": "Animagine XL 4.0 + xinsir ControlNet Union ProMax",
+  "split": "round-one-pickups",
+  "n": {
+    "shots": 3,
+    "stills": 18
+  },
+  "metrics": {
+    "shots": 3,
+    "framing_matched": 3,
+    "seeds_with_framing_match": 13,
+    "mean_clip_picked": 28.602,
+    "mean_clip_all": 26.567,
+    "by_strength": {
+      "none": {
+        "stills": 18,
+        "framing_matched": 13,
+        "clip_mean": 26.567,
+        "picked": 3
+      }
+    },
+    "median_seconds_per_still": 48.724,
+    "peak_vram_gb": 8.31
+  },
+  "config": {
+    "candidate": "animagine_xl_4",
+    "mode": "anime",
+    "seeds_per_shot": 6,
+    "steps": 28,
+    "guidance": {
+      "guidance_scale": 5.0
+    },
+    "width": 1344,
+    "height": 768,
+    "control_strength": null,
+    "takes": [
+      [
+        null,
+        0
+      ],
+      [
+        null,
+        1
+      ],
+      [
+        null,
+        2
+      ],
+      [
+        null,
+        3
+      ],
+      [
+        null,
+        4
+      ],
+      [
+        null,
+        5
+      ]
+    ],
+    "own_prompts": [
+      "S01_00",
+      "S01_09",
+      "S01_11B"
+    ],
+    "reference": null,
+    "rule": "framing first (anime shotcheck ResNet-50, 3 classes, equal to the planned close/medium/wide), then CLIPScore of the still against the beat; no framing match -> best CLIPScore, flagged",
+    "smoke": false
+  },
+  "seed": 540,
+  "seconds": 1375.99,
+  "git_commit": null,
+  "code_sha256": "d4a72e649fd696eafd4f7e570c76c5a74a0d46b232ba49e5c2680932ca85d4d8",
+  "code_files": [
+    "scripts/stills/graders.py",
+    "scripts/stills/models.py",
+    "scripts/stills/prompts.py",
+    "scripts/stills/renderers.py",
+    "scripts/stills/story_stills.py",
+    "scripts/stills/structure.py"
+  ],
+  "python": "3.13.16",
+  "created": "2026-12-25T10:17:29+0000",
+  "picks": "data/processed/stills/round-one-pickups/film/picks.json",
+  "contact_sheet": "data/processed/stills/round-one-pickups/film/contact_sheet.jpg",
+  "graders": {
+    "clip": "openai/clip-vit-large-patch14",
+    "shot_size": {
+      "anime": {
+        "checkpoint": "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
+        "sha256": "9dc18d3d3df13309886facaf6102f1588fc755d6f5fa1e3ba86a88d3f4ad91ba"
+      }
+    },
+    "people": []
+  }
+}

@@ -36,6 +36,23 @@ def described(text: str, story: dict) -> str:
     return query_text(text, story["characters"])
 
 
+def as_drawn(story: dict, chosen: dict) -> dict:
+    """The story with each shot's beat (and lighting) replaced by what its chosen picture shows and how that moves:
+    {shot id: {"motion", "light" (optional)}}. The video model starts from the picture, so a beat that names something the
+    picture lacks would make it draw that in. The music brief and the captions keep the story's own words.
+
+    "clip_by" names the script that already made a shot's clip, so it is left out here. "again" lists extra ids: the same picture
+    and words filmed once more each, with the seed that id gives."""
+    shots = []
+    for s in story["shots"]:
+        line = chosen[s["id"]]
+        if "clip_by" in line:
+            continue
+        shot = {**s, "beat": line["motion"], "lighting": line.get("light", s.get("lighting", ""))}
+        shots += [shot, *({**shot, "id": extra} for extra in line.get("again", ()))]
+    return {**story, "shots": shots}
+
+
 def video_shots(story: dict, style: str = STYLE) -> list[Shot]:
     """The story's shots in the animate stage's Shot form, each with its own prompt for `style`."""
     look = (story.get("look") or "").split(":")[0].strip()

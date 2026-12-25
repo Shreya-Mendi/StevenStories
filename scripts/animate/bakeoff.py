@@ -220,14 +220,18 @@ class FlowInterpGenerator(KenBurnsGenerator):
                              seconds=seconds_for_frames(num_frames or self.num_frames, self.fps))
 
 
-def default_generator_loader(model_key: str, moves: set[str]):
+def default_generator_loader(model_key: str, moves: set[str], memory_plan: str | None = None, prompts=None):
+    """prompts: every prompt the generator will be asked for; only the two_gpus plan needs them up front."""
     if model_key == "ken_burns":
         return KenBurnsGenerator()
     if model_key == "flow_interp":
         return FlowInterpGenerator()
+    if memory_plan == "two_gpus":
+        from scripts.animate.two_small_gpus import TwoCardGenerator
+        return TwoCardGenerator.load(VIDEO_MODELS[model_key], list(prompts or []))
     from scripts.animate.models import DiffusersVideoGenerator
 
-    return DiffusersVideoGenerator.load(VIDEO_MODELS[model_key], moves=moves)
+    return DiffusersVideoGenerator.load(VIDEO_MODELS[model_key], moves=moves, memory_plan=memory_plan)
 
 
 # --- the run --------------------------------------------------------------------------------

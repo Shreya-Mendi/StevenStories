@@ -33,7 +33,7 @@
   "git_commit": null,
   "code_sha256": "2c9ce59c0affb0d97575759faadaa9e8800ed5d5e073a1eae214da8910a0327b",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_catalog.py"
+    "scripts/shotcheck/anime_catalog.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-17T11:49:51-0500",

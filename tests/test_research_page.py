@@ -25,7 +25,7 @@ class _Collect(HTMLParser):
         a = dict(attrs)
         if "data-num" in a:
             self.nums.append((a["data-num"], a.get("data-fmt", "raw")))
-        for key in ("src", "href"):
+        for key in ("src", "href", "poster"):
             if key in a and not re.match(r"^(https?:|#|mailto:)", a[key]):
                 self.refs.append(a[key])
         if tag == "button" and "data-stage" in a:
@@ -92,12 +92,30 @@ def test_every_dataset_frame_on_the_page_is_in_the_manifest():
     for name, f in listed.items():
         assert hashlib.sha256((SITE / name).read_bytes()).hexdigest() == f["sha256"], name
         assert f["width"] <= 480 and f["credit"] and f["rights"] and f["source"], name
+    # The 5 live-action misprediction frames stay out until her yes (research_page.SHOW_LIVE_ERROR_FRAMES).
     assert len(listed) <= 16, "a few samples, not a dataset"
+
+
+def test_the_film_on_the_page_is_the_one_its_numbers_describe():
+    release = json.loads((ROOT / "data" / "outputs" / "film_round-one_release.json").read_text())
+    assert {str(p.relative_to(ROOT)) for p in (SITE / "film").iterdir()} == set(release["files"])
+    for name, sha in release["files"].items():
+        assert hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == sha, name
+        assert (ROOT / name).stat().st_size < 10e6 and name.removeprefix("site/") in _page().refs
+    page = (SITE / "index.html").read_text()
+    assert release["config"]["voices"] is False and "no spoken words" in page
+    assert "machine generated" in page                          # HunyuanVideo's use policy asks for this next to its output
+
+
+def test_no_result_file_shows_this_computers_folders():
+    shown = [p.name for p in (ROOT / "data" / "outputs").rglob("*") if p.suffix in (".json", ".log", ".md", ".csv")
+             and "/Users/" in p.read_text(errors="ignore")]
+    assert not shown
 
 
 def test_each_results_block_names_files_that_exist():
     results = json.loads((SITE / "results.json").read_text())
-    for block in ("breakdown", "shotcheck", "anime", "story", "reference", "animate"):
+    for block in ("breakdown", "shotcheck", "anime", "story", "reference", "animate", "film"):
         sources = results[block]["source"]
         assert sources
         for s in sources:

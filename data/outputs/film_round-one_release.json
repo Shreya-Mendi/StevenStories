@@ -1,0 +1,61 @@
+{
+  "stage": "film",
+  "model": "HunyuanVideo-1.5 I2V 480p step-distilled",
+  "split": "round-one",
+  "n": {
+    "shots": 14,
+    "clips": 14,
+    "spoken_lines": 0,
+    "sound_model_effects_made": 12,
+    "sound_model_effects_used": 1
+  },
+  "metrics": {
+    "seconds": 55.17,
+    "lufs": -21.4,
+    "peak_dbfs": -8.3,
+    "web_mb": 6.5
+  },
+  "config": {
+    "voices": false,
+    "web_crf": 25,
+    "cut_list": "stories/round-one/final_cut.json",
+    "music": "music/score_film.wav",
+    "sounds_made_in_code": [
+      "rain",
+      "room air",
+      "scissors",
+      "ringing phone"
+    ]
+  },
+  "seed": null,
+  "seconds": 39.44,
+  "git_commit": "de877df095ad921c6e3470cdc61908d640b13385",
+  "code_sha256": "d20ea591597d086a6584b8eeeecc63bbb67e20382ef0d1f843fe2484ea165f87",
+  "code_files": [
+    "scripts/film/edit.py",
+    "scripts/film/final_cut.py",
+    "scripts/film/release.py",
+    "scripts/film/room_sound.py",
+    "scripts/film/title.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-25T13:13:45-0500",
+  "files": {
+    "site/film/the_last_row_of_stitches.mp4": "756077ba7440a5d02de7cc848c0c71bb0c1ecaf6569a7b442f506183636ab957",
+    "site/film/the_last_row_of_stitches.jpg": "54ebd20c079eaff739db8fbc20f5b2884d6fcc04100731cded93352d844d0ef0"
+  },
+  "pictures": {
+    "changed_by_hand_or_code": {
+      "S01_00": "the boy put into the frame and a second small photo removed, by one_photo.py",
+      "S01_05": "an extra little man on the right painted out by paint_out.py",
+      "S01_09": "cropped to the hand and blades, and the thread drawn between them, by thread.py",
+      "S01_11B": "the calling screen drawn onto the blank phone, by phone_call.py"
+    },
+    "clip_changed_by_code": {
+      "S01_09": "S01_09B.mp4 (the second seed), with a loose third bit of thread taken out and the first frame held 0.5 s, by one_cut.py --hold 0.5 -> S01_09_one_cut.mp4"
+    },
+    "clip_made_by_code": [
+      "S01_11B"
+    ]
+  }
+}

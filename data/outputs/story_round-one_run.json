@@ -62,11 +62,11 @@
   "git_commit": "2d2865294d7b94948a1c1f1d35d31407b0832488",
   "code_sha256": "4581c64abc4c4b38a696b114ff6cff386d99316401131d8d91724446c6033587",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/scripts/story/claude.py",
-    "/Users/shreyamendi/almighty-steven/scripts/story/interview.py",
-    "/Users/shreyamendi/almighty-steven/scripts/story/make_story.py",
-    "/Users/shreyamendi/almighty-steven/scripts/story/screenplay.py",
-    "/Users/shreyamendi/almighty-steven/scripts/story/shot_plan.py"
+    "scripts/story/claude.py",
+    "scripts/story/interview.py",
+    "scripts/story/make_story.py",
+    "scripts/story/screenplay.py",
+    "scripts/story/shot_plan.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-19T22:27:04-0500",

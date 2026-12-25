@@ -1,0 +1,32 @@
+{
+ "note": "One prompt line per pickup shot (scripts/stills/prompts.py sheet_prompt). Written by Claude, 2026-12-25. The phone's screen is asked for blank: the name on it is drawn by code, because the image model cannot spell. The two designs are a fallback for shot 0: the boy alone and an empty frame, to be put together if no picture has both.",
+ "shots": {
+  "S01_00": {
+   "count": "no humans",
+   "tags": "still life, picture frame, photo (object), framed photo of a smiling little boy with short black hair wearing a red and navy striped scarf, picture frame standing on empty wooden desk, bare desk, close-up, straight-on, depth of field, blurry background, indoors, japanese room, window, rain, grey sky, dim lighting, nostalgia, melancholy",
+   "avoid": "multiple picture frames, books, doll, stuffed toy, smartphone, hands, flower, text"
+  },
+  "S01_09": {
+   "count": "1boy",
+   "tags": "hand focus, male hand, holding scissors, open scissors, metal scissors, one single thin red string between the scissor blades, taut horizontal red string, head out of frame, grey sleeve, extreme close-up, from side, simple dark background, depth of field, blurry background, soft window light, tense",
+   "avoid": "face, eyewear, glasses, multiple scissors, multiple strings, tangled string, spider web, ribbon, yarn ball, blood, smartphone, doll"
+  },
+  "S01_11B": {
+   "count": "1boy",
+   "tags": "hand focus, male hand, holding smartphone, black smartphone, phone screen facing viewer, blank glowing white screen, thumb, head out of frame, grey sleeve, wooden table, close-up, from above, depth of field, blurry background, indoors, japanese room, warm sunlight, tender",
+   "avoid": "face, eyewear, glasses, multiple phones, text, icons, keyboard, flip phone, phone cord, charm, doll, scissors"
+  }
+ },
+ "designs": {
+  "KENJI_boy": {
+   "count": "1boy",
+   "tags": "solo, child, male child, short black hair, big smile, looking at viewer, red and navy striped scarf, striped scarf around neck, winter coat, upper body, straight-on, outdoors, snow, winter, soft light, nostalgia",
+   "avoid": "girl, multiple boys, eyewear, glasses, text, picture frame, doll"
+  },
+  "DESK_frame": {
+   "count": "no humans",
+   "tags": "still life, one empty wooden picture frame standing on empty wooden desk, blank white picture, bare desk, close-up, straight-on, depth of field, blurry background, indoors, japanese room, window, rain, grey sky, dim lighting, melancholy",
+   "avoid": "multiple picture frames, books, doll, smartphone, hands, flower, text"
+  }
+ }
+}

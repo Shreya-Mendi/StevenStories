@@ -206,8 +206,16 @@ def _action_phrase(shot: dict, story: dict) -> str:
     return text[0].lower() + text[1:]
 
 
-def animagine_tags(shot: dict, story: dict | None = None, triggers: dict | None = None) -> str:
-    """Cinematic tier in Animagine XL 4.0 tag order: count, series, rating, everything else, quality."""
+WEATHER_TAGS = {"rain", "snow", "fog", "mist", "storm", "wind", "lightning"}
+
+
+def animagine_tags(shot: dict, story: dict | None = None, triggers: dict | None = None,
+                   bare_weather: bool = True) -> str:
+    """Cinematic tier in Animagine XL 4.0 tag order: count, series, rating, everything else, quality.
+
+    bare_weather=False leaves the scene's weather tags out of indoor shots. The scene's tags go into every one of its
+    shots, and a bare "rain" made it rain inside the room, even after the story's rain had stopped (2026-12-24). The
+    shot's own beat and lighting still say what the window shows."""
     story = _story(story)
     triggers = triggers or {}
     scene = scene_of(shot, story)
@@ -219,7 +227,7 @@ def animagine_tags(shot: dict, story: dict | None = None, triggers: dict | None 
     if shot["scale"] == "LS" and not shot["characters"]:
         tags.append("scenery")
     tags += ["indoors" if shot["int_ext"] == "INT" else "outdoors", shot["time_of_day"].lower()]
-    tags += scene["setting_tags"]
+    tags += [t for t in scene["setting_tags"] if bare_weather or shot["int_ext"] != "INT" or t not in WEATHER_TAGS]
     tags.append(_action_phrase(shot, story))
     tags += _tagify(shot["lighting"]) + _tagify(shot["mood"])
     seen, ordered = set(head) | set(looks), []
@@ -230,16 +238,29 @@ def animagine_tags(shot: dict, story: dict | None = None, triggers: dict | None 
     return ", ".join(head + looks + ordered) + ", " + ANIMAGINE_QUALITY
 
 
+def sheet_prompt(entry: dict) -> dict:
+    """{"prompt", "negative_prompt"} from a shot's own line in stories/<slug>/shot_tags.json.
+
+    The rules above put every character's look and every prop of the scene into each prompt. For a man and a doll in one
+    frame the model blended the two (a man with button eyes, 2026-12-24), and the composition never reached it. A line
+    says only what this frame shows, action first; the count, series, rating and quality tags stay as the card has them."""
+    count, tags = entry["count"], entry["tags"]
+    return {"prompt": ", ".join([count, ANIMAGINE_SERIES, ANIMAGINE_RATING, tags, ANIMAGINE_QUALITY]),
+            "negative_prompt": ", ".join([ANIMAGINE_NEGATIVE] + ([entry["avoid"]] if entry.get("avoid") else []))}
+
+
 def negative_prompt(style: str, prompt_format: str = "natural") -> str:
     return NEGATIVE[(style, prompt_format)]
 
 
 def build_prompt(shot: dict, style: str, tier: str, prompt_format: str = "natural",
-                 uses_negative: bool = False, story: dict | None = None, triggers: dict | None = None) -> dict:
+                 uses_negative: bool = False, story: dict | None = None, triggers: dict | None = None,
+                 bare_weather: bool = True) -> dict:
     """{"prompt", "negative_prompt"} for one shot, style, tier and model prompt format.
 
     The negative prompt is the same for both tiers, so the tier comparison only changes the prompt.
     triggers (cinematic tier only): {character key: LoRA trigger word} for the deep tier.
+    bare_weather (tag prompts only): see animagine_tags.
     """
     if style not in STYLES or tier not in TIERS or prompt_format not in FORMATS:
         raise ValueError(f"unknown style/tier/format: {style}/{tier}/{prompt_format}")
@@ -248,7 +269,7 @@ def build_prompt(shot: dict, style: str, tier: str, prompt_format: str = "natura
     if tier == "naive":
         prompt = naive_prompt(shot, style, story)
     elif prompt_format == "tags":
-        prompt = animagine_tags(shot, story, triggers)
+        prompt = animagine_tags(shot, story, triggers, bare_weather)
     else:
         prompt = cinematic_prompt(shot, style, story, triggers)
     return {"prompt": prompt,

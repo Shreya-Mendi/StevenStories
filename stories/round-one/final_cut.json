@@ -1,0 +1,132 @@
+{
+ "note": "The film, shot by shot. scripts/film/final_cut.py reads this. at / seconds are in seconds inside the shot; rain_db and air_db are dBFS (lines sit at -20). voices false: Shreya cut the voices on 2026-12-25; the lines stay here, unheard.",
+ "story": "round-one",
+ "pickups": "round-one-pickups",
+ "music": "music/score_film.wav",
+ "voices": false,
+ "title": {
+  "over": "S01_01",
+  "at": 0.5,
+  "hold": 3.6
+ },
+ "fade_in_s": 0.7,
+ "fade_out_s": 1.2,
+ "black_before_s": 0.9,
+ "black_after_s": 2.4,
+ "duck_db": 4.5,
+ "duck_release_s": 0.9,
+ "shots": [
+  {
+   "id": "S01_00",
+   "from": "pickups",
+   "line": {
+    "speaker": "TETSUO",
+    "text": "You left this behind, Kenji.",
+    "at": 1.5
+   },
+   "rain_db": -41
+  },
+  {
+   "id": "S01_01",
+   "seconds": 6.0,
+   "line": {
+    "speaker": "TETSUO",
+    "text": "Waste of a good scarf.",
+    "at": 4.15
+   },
+   "rain_db": -38,
+   "effect": true
+  },
+  {
+   "id": "S01_02",
+   "rain_db": -42
+  },
+  {
+   "id": "S01_03",
+   "line": {
+    "speaker": "TETSUO",
+    "text": "Don't. Absolutely not.",
+    "at": 1.55
+   },
+   "rain_db": -42
+  },
+  {
+   "id": "S01_04",
+   "rain_db": -43
+  },
+  {
+   "id": "S01_05",
+   "dissolve": true,
+   "rain_db": -41
+  },
+  {
+   "id": "S01_06",
+   "dissolve": true,
+   "line": {
+    "speaker": "TETSUO",
+    "text": "Kenji did that too.",
+    "at": 1.4
+   },
+   "rain_db": -41
+  },
+  {
+   "id": "S01_07",
+   "line": {
+    "speaker": "TETSUO",
+    "text": "You want to go, too.",
+    "at": 1.2
+   },
+   "rain_db": -35
+  },
+  {
+   "id": "S01_08",
+   "line": {
+    "speaker": "AMI",
+    "text": "Papa.",
+    "at": 1.5
+   },
+   "rain_db": -39
+  },
+  {
+   "id": "S01_09",
+   "from": "pickups",
+   "line": {
+    "speaker": "TETSUO",
+    "text": "Go on, then.",
+    "at": 0.3
+   },
+   "take": "S01_09_one_cut",
+   "snip_at": 1.2,
+   "rain_db": -42
+  },
+  {
+   "id": "S01_10",
+   "air_db": -38
+  },
+  {
+   "id": "S01_11",
+   "air_db": -46
+  },
+  {
+   "id": "S01_11B",
+   "from": "pickups",
+   "ring_for": 1.2,
+   "line": {
+    "speaker": "KENJI",
+    "text": "Dad?",
+    "at": 1.9
+   },
+   "phone": true,
+   "air_db": -48
+  },
+  {
+   "id": "S01_12",
+   "line": {
+    "speaker": "TETSUO",
+    "text": "It's me. Nothing's wrong.",
+    "at": 0.85
+   },
+   "air_db": -47
+  }
+ ]
+}

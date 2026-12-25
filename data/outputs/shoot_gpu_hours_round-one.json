@@ -1,0 +1,16 @@
+{
+  "stage": "shoot",
+  "split": "round-one",
+  "what": "GPU time of the film's logged Kaggle sessions, on Kaggle's free pair of T4 cards. seconds is the run time Kaggle reported for the session; run_log_minutes is our own log's last line in the private results repo, as a check (it starts after the setup).",
+  "sessions": [
+    {"for": "first 48 pictures and the test clip", "seconds": 4436.1, "run_log_minutes": 71.2, "log": "runs/a100/shoot/round-one/run_log.txt"},
+    {"for": "48 pictures again, with and without a reference frame's structure", "seconds": 2220.0, "run_log_minutes": 35.5, "log": "runs/a100/round-one/retakes/run_log.txt"},
+    {"for": "shots 1, 9 and 12 from their own prompt lines, and the doll's design", "seconds": 1046.4, "run_log_minutes": 15.9, "log": "runs/a100/round-one/fixes/run_log.txt"},
+    {"for": "the doll's shots from her picked picture", "seconds": 1703.8, "run_log_minutes": 26.7, "log": "runs/a100/round-one/ami/run_log.txt"},
+    {"for": "shots 5 and 8 once more", "seconds": 867.2, "run_log_minutes": 12.3, "log": "runs/a100/round-one/again/run_log.txt"},
+    {"for": "twelve clips, music and sound effects", "seconds": 15707.0, "run_log_minutes": 255.3, "log": "runs/a100/shoot/round-one-final/run_log.txt"},
+    {"for": "pictures for the three added shots", "seconds": 1477.7, "run_log_minutes": 22.9, "log": "runs/a100/round-one-pickups/stills/run_log.txt"},
+    {"for": "clips for the added shots", "seconds": 3628.7, "run_log_minutes": 53.3, "log": "runs/a100/shoot/round-one-pickups/run_log.txt"}
+  ],
+  "paid_dollars": 0
+}

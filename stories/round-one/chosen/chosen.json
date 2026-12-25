@@ -1,0 +1,71 @@
+{
+ "note": "The film's twelve pictures. motion: what moves in the picture, written by Claude from the picture itself; the video and sound-effect prompts use it in place of the story's beat.",
+ "shots": {
+  "S01_01": {
+   "from": "fixes/stills/S01_01_s1.png",
+   "sha256": "855ad4bf014fe112c4ad836a8bb288bcc80e5d178d61cb91cee886b4638d0af4",
+   "motion": "Tetsuo kneels on the mat and knits, his hands making small steady stitches in the red scarf in his lap, while rain runs down the window behind him"
+  },
+  "S01_02": {
+   "from": "ami/stills/S01_02_s2.png",
+   "sha256": "b427463102f8ea9f09a2783d73e7d39a8461bca079c66a57f48c9923715e6d3d",
+   "motion": "In an open palm, Ami wakes up: she tilts her head, wiggles her stubby arms and sways, her loose red yarn trailing over the fingers",
+   "light": "Soft window light dappling the open palm"
+  },
+  "S01_03": {
+   "from": "retakes/stills/S01_03_s1.png",
+   "sha256": "520e6246fdd72cd7ca69d55f684adf8433e6dc907d10f219dbb9b54d92e0ac3e",
+   "motion": "Tetsuo lifts his head from his hand and stares ahead in disbelief, his glasses slipping down his nose",
+   "light": "Warm low window light across his face and the table"
+  },
+  "S01_04": {
+   "from": "ami/stills/S01_04_s1.png",
+   "sha256": "2377f7fb2e9b10dd7e2aa099180b3e0c1908a5b8b1c099afa7af5f67a996b6dd",
+   "motion": "Ami snuggles into the big open hand and hugs its thumb with her stubby arm as the fingers gently close around her"
+  },
+  "S01_05": {
+   "from": "again/stills/S01_05_s5.png",
+   "sha256": "a1f173c071e8fda861ccf2494597723a0ca88aa098c673192b3e093528645f8e",
+   "motion": "Tetsuo holds a deep stiff bow with his head on the table while Ami, sitting on the tabletop beside him, copies the bow and tips forward onto her face",
+   "light": "Soft daylight across the wooden table",
+   "edits": "an extra little man on the right painted out by paint_out.py"
+  },
+  "S01_06": {
+   "from": "ami/stills/S01_06_s1.png",
+   "sha256": "77b8db1efd6298734048229e40e6e1f6d790f58b24eaa1b230313e960f1f47d5",
+   "motion": "Tetsuo grumbles and turns his head away with a scowl, steam rising from the teacup, while Ami peeks up at him from beside the table",
+   "light": "Soft daylight through the paper screens"
+  },
+  "S01_07": {
+   "from": "ami/stills/S01_07_s2.png",
+   "sha256": "3948a6886b2e23d16dd9c66cde74ab99df6f408712d6313a435234d6d6ed488e",
+   "motion": "Ami stands on the windowsill and leans toward the rainy glass, her loose yarn swaying, as rain streaks down outside"
+  },
+  "S01_08": {
+   "from": "again/stills/S01_08_s0.png",
+   "sha256": "30b35462fa66f79b16f7acb5363de7d433580755d74cf404bb82fc2582be8be9",
+   "motion": "Tetsuo holds up a pair of scissors in both shaking hands and looks down at them sadly, rain falling behind him",
+   "light": "Dim gray rain light, the scissors glinting"
+  },
+  "S01_09": {
+   "from": "fixes/stills/S01_09_s3.png",
+   "sha256": "345ad1a2008dbabe15b280f21f167f56caab9dd0805d87f3cb733350a31d70a9",
+   "motion": "The scissors close and snip the taut red thread, and the cut ends spring apart and drift away"
+  },
+  "S01_10": {
+   "from": "ami/stills/S01_10_s3.png",
+   "sha256": "08457fbd11451b802dc2fcc8e01749768b37f9bab0889766d42b4204d4075368",
+   "motion": "Ami waves a stubby arm on the windowsill of the open window, her yarn hair lifting in the breeze"
+  },
+  "S01_11": {
+   "from": "retakes/stills/S01_11_s0.png",
+   "sha256": "bcc95453a44e8f07b0d104411f1b71061cc487acd5f1b8a2209004516cd20b7b",
+   "motion": "Tetsuo holds the red scarf at his neck, opens his eyes and slowly reaches for the phone on the table"
+  },
+  "S01_12": {
+   "from": "ami/stills/S01_12_s3.png",
+   "sha256": "2045c774a04519b0fccbe96c7e3d284c0262d9ceca60815e63b3432baf9b8d05",
+   "motion": "Tetsuo looks at the phone in his hand and speaks softly, and his face relaxes into a warm smile"
+  }
+ }
+}

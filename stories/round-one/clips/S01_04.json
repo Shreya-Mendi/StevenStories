@@ -1,0 +1,35 @@
+{
+  "model": "hunyuan15-i2v-480p-distilled",
+  "style": "anime",
+  "shot_id": "S01_04",
+  "move": "static",
+  "graded_class": "static",
+  "camera_control": {
+    "mode": "prompt",
+    "lora_repo": null,
+    "lora_weight": null
+  },
+  "prompt": "the tiny striped yarn doll with button eyes snuggles into the big open hand and hugs its thumb with her stubby arm as the fingers gently close around her. Soft diffused gray light, red-and-navy stripes glowing. Soft hand-painted present-day Japan. The camera holds perfectly still, a locked-off tripod shot. Anime style, hand-drawn 2D cel animation.",
+  "seed": 1266440051,
+  "base_seed": 0,
+  "seconds": 669.026,
+  "num_frames": 73,
+  "fps": 24,
+  "width": 816,
+  "height": 480,
+  "planned_frames": 73,
+  "clip_seconds": 3.042,
+  "capped": false,
+  "duration_s": 3.0,
+  "codec": "h264",
+  "memory_plan": "two_gpus",
+  "characters": [
+    "AMI",
+    "TETSUO"
+  ],
+  "people_in_frame": 1,
+  "scale": "ECS",
+  "still": "/tmp/almighty-steven/stories/round-one/stills/anime/S01_04.png",
+  "clip": "S01_04.mp4",
+  "created": "2026-12-25T06:58:57+0000"
+}

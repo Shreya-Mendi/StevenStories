@@ -204,3 +204,9 @@ table.heat td.hd { font: 700 10.5px Satoshi, sans-serif; letter-spacing: .08em; 
 @media (prefers-reduced-motion: reduce) {
   .sticker, .stage-card, .chip, .btn-pill, .drawer, .triple img, .strip img, .sticker-img { transition: none; }
 }
+
+/* screenplay lines quoted on breakdown error cards */
+.script { background: var(--warm); border-radius: 12px; padding: .75rem .9rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .74rem; line-height: 1.55; color: var(--ink-soft); }
+.script p + p { margin-top: .45rem; }
+.script p.mark { color: var(--ink); border-left: 3px solid var(--coral); padding-left: .55rem; margin-left: -.1rem; }
+.script .note { display: block; font-family: "Satoshi", system-ui, sans-serif; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: .1rem; }

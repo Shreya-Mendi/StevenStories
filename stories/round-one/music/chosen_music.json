@@ -1,0 +1,11 @@
+{
+ "note": "Shreya picked version 2 and asked for its silent ending to be fixed (2026-12-25). longer.py repeats 8.17 s from the middle.",
+ "file": "score_film.wav",
+ "sha256": "4970b0c75b97e48257c5c05ab652e2b526821512395c362c0750e35406e6354b",
+ "from": "score_seed2.wav",
+ "from_sha256": "b95b325a5e978abe1bde182df317ff6a14bef812e68064d496557655531a38d0",
+ "command": "python stories/round-one/music/longer.py stories/round-one/music/score_seed2.wav stories/round-one/music/score_film.wav 6 9",
+ "leaves_at_s": 36.37,
+ "jumps_back_s": 8.17,
+ "seconds": 64.08
+}

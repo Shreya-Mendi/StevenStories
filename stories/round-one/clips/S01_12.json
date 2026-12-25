@@ -1,0 +1,34 @@
+{
+  "model": "hunyuan15-i2v-480p-distilled",
+  "style": "anime",
+  "shot_id": "S01_12",
+  "move": "dolly_out",
+  "graded_class": "out",
+  "camera_control": {
+    "mode": "prompt",
+    "lora_repo": null,
+    "lora_weight": null
+  },
+  "prompt": "the old man in the gray cardigan and thick black glasses looks at the phone in his hand and speaks softly, and his face relaxes into a warm smile. Warm golden sunlight, soft glow on glasses. Soft hand-painted present-day Japan. The camera slowly dollies out, pulling back from the subject. Anime style, hand-drawn 2D cel animation.",
+  "seed": 990167815,
+  "base_seed": 0,
+  "seconds": 1649.719,
+  "num_frames": 121,
+  "fps": 24,
+  "width": 816,
+  "height": 480,
+  "planned_frames": 121,
+  "clip_seconds": 5.042,
+  "capped": false,
+  "duration_s": 5.0,
+  "codec": "h264",
+  "memory_plan": "two_gpus",
+  "characters": [
+    "TETSUO"
+  ],
+  "people_in_frame": 1,
+  "scale": "CS",
+  "still": "/tmp/almighty-steven/stories/round-one/stills/anime/S01_12.png",
+  "clip": "S01_12.mp4",
+  "created": "2026-12-25T09:17:10+0000"
+}

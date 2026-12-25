@@ -1,0 +1,103 @@
+{
+ "note": "One prompt line per shot for the stills the rules got wrong (scripts/stills/prompts.py sheet_prompt). Written by Claude from each shot's beat and composition, 2026-12-24. doll_box: where Ami sits in the frame (left, top, right, bottom, as fractions), read off each shot's composition; her reference picture only acts inside it. Shot 8 shows Tetsuo alone (Shreya, 2026-12-25): Ami's \"Papa.\" is heard off screen. Shot 5's still has her upright; the clip tips her over.",
+ "shots": {
+  "S01_01": {
+   "count": "1boy",
+   "tags": "solo, old man, white hair, buzz cut, black-framed eyewear, thick eyebrows, grey cardigan, white undershirt, brown pants, knitting, holding knitting needles, red and navy striped scarf, looking down, sitting, seiza, wide shot, straight-on, indoors, japanese room, tatami, empty wooden desk, window, rain, grey sky, dim lighting, melancholy",
+   "avoid": "multiple boys, child, smartphone, scissors"
+  },
+  "S01_02": {
+   "count": "1boy",
+   "tags": "hand focus, male hand, open palm, tiny knitted doll, stuffed toy, red and navy striped wool, red yarn hair, white knitted face, button eyes, stitched smile, doll sitting on palm, doll holding finger, head out of frame, grey sleeve, red yarn, close-up, from above, depth of field, blurry background, soft window light, tender",
+   "avoid": "face, eyewear, glasses, multiple dolls, smartphone",
+   "doll_box": [
+    0.25,
+    0.1,
+    0.75,
+    0.8
+   ]
+  },
+  "S01_04": {
+   "count": "1boy",
+   "tags": "hand focus, male hand, thumb, tiny knitted doll, stuffed toy, red and navy striped wool, red yarn hair, white knitted face, button eyes, stitched smile, doll hugging thumb, head out of frame, grey sleeve, red yarn, extreme close-up, straight-on, depth of field, blurry background, soft window light, tender",
+   "avoid": "face, eyewear, glasses, multiple dolls, smartphone",
+   "doll_box": [
+    0.3,
+    0.15,
+    0.7,
+    0.85
+   ]
+  },
+  "S01_05": {
+   "count": "1boy",
+   "tags": "old man, white hair, buzz cut, black-framed eyewear, thick eyebrows, grey cardigan, white undershirt, sitting, behind table, bowing, head down, looking down, hands on table, low wooden table, bare tabletop, tiny knitted doll, stuffed toy, red and navy striped wool, doll sitting on table, red string, upper body, straight-on, indoors, japanese room, tatami, window, soft daylight, comedy",
+   "avoid": "kotatsu, blanket, quilt, under table, button eyes, child, multiple boys, multiple dolls, smartphone, scissors",
+   "doll_box": [
+    0.08,
+    0.45,
+    0.38,
+    0.88
+   ]
+  },
+  "S01_06": {
+   "count": "1boy",
+   "tags": "old man, white hair, buzz cut, black-framed eyewear, thick eyebrows, grey cardigan, white undershirt, frown, looking away, sitting, behind table, kotatsu, teacup on table, tiny knitted doll, stuffed toy, red and navy striped wool hiding behind teacup, striped scarf on lap, upper body, straight-on, indoors, japanese room, tatami, window, soft shadows",
+   "avoid": "button eyes, child, multiple boys, smartphone, scissors",
+   "doll_box": [
+    0.05,
+    0.5,
+    0.4,
+    0.95
+   ]
+  },
+  "S01_07": {
+   "count": "no humans",
+   "tags": "tiny knitted doll, stuffed toy, red and navy striped wool, red yarn hair, white knitted face, button eyes, doll standing on windowsill, against glass, looking outside, window, rain, water drop, taut red string, full body, from below, indoors, backlighting, grey sky, longing",
+   "avoid": "1girl, child, multiple dolls, smartphone",
+   "doll_box": [
+    0.3,
+    0.2,
+    0.7,
+    0.9
+   ]
+  },
+  "S01_08": {
+   "count": "1boy",
+   "tags": "solo, old man, wrinkled skin, white hair, buzz cut, black-framed eyewear, thick eyebrows, grey cardigan, white undershirt, sad, looking at scissors, holding up scissors, scissors in foreground, trembling, taut red string, upper body, straight-on, depth of field, indoors, japanese room, tatami, window, rain, grey sky, dim lighting",
+   "avoid": "doll, stuffed toy, chibi, child, button eyes, multiple boys, smartphone, multiple scissors, knife"
+  },
+  "S01_09": {
+   "count": "1boy",
+   "tags": "hand focus, male hands, holding scissors, cutting, scissors closing on red string, taut red string, head out of frame, grey sleeves, extreme close-up, from side, depth of field, blurry background, window light, tense",
+   "avoid": "face, eyewear, glasses, multiple scissors, smartphone, doll"
+  },
+  "S01_10": {
+   "count": "no humans",
+   "tags": "tiny knitted doll, stuffed toy, red and navy striped wool, red yarn hair, white knitted face, button eyes, stitched smile, waving, doll standing on windowsill, open window, blue sky, sunlight, light rays, full body, from below, indoors, warm light, hope",
+   "avoid": "1girl, child, multiple dolls, rain, smartphone",
+   "doll_box": [
+    0.3,
+    0.2,
+    0.7,
+    0.9
+   ]
+  },
+  "S01_12": {
+   "count": "1boy",
+   "tags": "solo, old man, wrinkled skin, white hair, buzz cut, black-framed eyewear, thick eyebrows, grey cardigan, white undershirt, red scarf around neck, talking on phone, holding smartphone to ear, black smartphone, gentle smile, looking down, close-up, portrait, depth of field, indoors, japanese room, window, warm sunlight, tender",
+   "avoid": "multiple boys, young man, scowl, multiple phones, landline phone, rotary phone, telephone receiver, phone cord"
+  }
+ },
+ "designs": {
+  "AMI_plain": {
+   "count": "no humans",
+   "tags": "stuffed toy, knitted doll, amigurumi, lumpy, round head, red and navy striped wool body, horizontal stripes, black button eyes, small stitched smile, stubby arms, stubby legs, one long red yarn strand, standing, full body, straight-on, simple background, white background, soft light",
+   "avoid": "1girl, 1boy, child, hair, clothes, multiple dolls, button on body"
+  },
+  "AMI_room": {
+   "count": "no humans",
+   "tags": "stuffed toy, knitted doll, amigurumi, lumpy, round head, red and navy striped wool body, horizontal stripes, black button eyes, small stitched smile, stubby arms, stubby legs, one long red yarn strand, sitting on wooden table, full body, straight-on, depth of field, blurry background, japanese room, soft window light",
+   "avoid": "1girl, 1boy, child, hair, clothes, multiple dolls, button on body"
+  }
+ }
+}

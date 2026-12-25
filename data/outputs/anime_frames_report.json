@@ -20,7 +20,7 @@
   "git_commit": null,
   "code_sha256": "894cecdbe6a1b6c3d2b5feb6829a690d9430568c880f20718cb2800f0e12c27a",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_frames.py"
+    "scripts/shotcheck/anime_frames.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-17T14:06:47-0500",

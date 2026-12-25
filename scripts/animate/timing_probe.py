@@ -66,7 +66,8 @@ def reset_gpu_peak() -> None:
     torch = _cuda()
     if torch is not None:
         torch.cuda.empty_cache()
-        torch.cuda.reset_peak_memory_stats()
+        for i in range(torch.cuda.device_count()):
+            torch.cuda.reset_peak_memory_stats(i)
 
 
 def gpu_peak() -> dict:
@@ -74,9 +75,12 @@ def gpu_peak() -> dict:
     if torch is None:
         return {"gpu": None, "gpu_total_gb": None, "peak_allocated_gb": None, "peak_reserved_gb": None}
     _, total = torch.cuda.mem_get_info()
+    cards = torch.cuda.device_count()
+    each = {"peak_allocated_gb_by_card": [round(torch.cuda.max_memory_allocated(i) / 1e9, 2)
+                                          for i in range(cards)]} if cards > 1 else {}
     return {"gpu": torch.cuda.get_device_name(0), "gpu_total_gb": round(total / 1e9, 2),
             "peak_allocated_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2),
-            "peak_reserved_gb": round(torch.cuda.max_memory_reserved() / 1e9, 2)}
+            "peak_reserved_gb": round(torch.cuda.max_memory_reserved() / 1e9, 2), **each}
 
 
 def peak_rss_gb() -> float:

@@ -1,0 +1,35 @@
+{
+  "model": "hunyuan15-i2v-480p-distilled",
+  "style": "anime",
+  "shot_id": "S01_02",
+  "move": "static",
+  "graded_class": "static",
+  "camera_control": {
+    "mode": "prompt",
+    "lora_repo": null,
+    "lora_weight": null
+  },
+  "prompt": "In an open palm, the tiny striped yarn doll with button eyes wakes up: she tilts her head, wiggles her stubby arms and sways, her loose red yarn trailing over the fingers. Soft window light dappling the open palm. Soft hand-painted present-day Japan. The camera holds perfectly still, a locked-off tripod shot. Anime style, hand-drawn 2D cel animation.",
+  "seed": 572518982,
+  "base_seed": 0,
+  "seconds": 854.243,
+  "num_frames": 85,
+  "fps": 24,
+  "width": 816,
+  "height": 480,
+  "planned_frames": 85,
+  "clip_seconds": 3.542,
+  "capped": false,
+  "duration_s": 3.5,
+  "codec": "h264",
+  "memory_plan": "two_gpus",
+  "characters": [
+    "AMI",
+    "TETSUO"
+  ],
+  "people_in_frame": 1,
+  "scale": "ECS",
+  "still": "/tmp/almighty-steven/stories/round-one/stills/anime/S01_02.png",
+  "clip": "S01_02.mp4",
+  "created": "2026-12-25T06:30:25+0000"
+}

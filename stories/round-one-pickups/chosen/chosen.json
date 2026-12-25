@@ -1,0 +1,30 @@
+{
+ "note": "The three pickup shots' pictures. motion: what moves in the picture, written by Claude from the picture itself. clip_by: the clip is made on the Mac by that script. again: filmed once more under that id, with another seed.",
+ "shots": {
+  "S01_00": {
+   "from": "film/stills/S01_00_s5.png + film/designs/KENJI_boy_s2.png",
+   "sha256": "1ddceff05d21f9fb62338cd117ee811c0218fbcdadfa610b54f0a2dde9b4169e",
+   "motion": "A framed photograph of a smiling boy stands perfectly still on a wooden desk, and the picture inside the frame does not move, while rain runs down the window beside it and the dim light shifts softly",
+   "light": "Dim gray rainy window light, a warm gleam on the wood",
+   "edits": "the boy put into the frame and a second small photo removed, by one_photo.py"
+  },
+  "S01_09": {
+   "from": "film/stills/S01_09_s3.png",
+   "sha256": "597424472b4d0157693b57c3768bba604cb88c1cf59affb24ba3a4f23a17a50d",
+   "motion": "The scissor blades snap shut on the taut red thread and cut it in two, and the two cut ends spring apart, one up and one down, and fall away out of the picture",
+   "light": "Dark blue background, bright light along the steel blades",
+   "again": [
+    "S01_09B"
+   ],
+   "edits": "cropped to the hand and blades, and the thread drawn between them, by thread.py",
+   "clip": "S01_09B.mp4 (the second seed), with a loose third bit of thread taken out and the first frame held 0.5 s, by one_cut.py --hold 0.5 -> S01_09_one_cut.mp4"
+  },
+  "S01_11B": {
+   "from": "film/stills/S01_11B_s3.png",
+   "sha256": "643746e75973e18092036f58c114c4e3ad3a9b5b01325119239a4e4adccf3774",
+   "motion": "The phone calls Kenji, and he picks up",
+   "clip_by": "phone_call.py",
+   "edits": "the calling screen drawn onto the blank phone, by phone_call.py"
+  }
+ }
+}

@@ -188,3 +188,20 @@ def test_frames_too_dark_for_structure_stay_out_unless_nothing_else_matches():
     assert "b" not in set(R.candidates(idx, "MS", 2)[0].ref_id)
     only = idx[idx.label5 == "ECS"]
     assert set(R.candidates(idx.assign(mean_gray=9), only.label5.iloc[0], 0)[0].ref_id) == set(only.ref_id)
+
+
+def test_a_close_up_of_a_person_needs_a_reference_with_a_face():
+    from scripts.reference import find_reference as fr
+    from scripts.stills.shot_list import ROOT, load_story
+    story = load_story(ROOT / "stories" / "round-one" / "story.json")
+    point = lambda s: [0.5, 0.5, s]
+    person = lambda s: {"main": True, "keypoints": [point(s)] * 18}
+    assert fr.face_score([person(0.9), {**person(1.0), "main": False}]) == 0.9 and fr.face_score([]) == 0.0
+    need = {s["id"]: fr.needs_face(s, story["characters"]) for s in story["shots"]}
+    assert [k for k, v in need.items() if v] == ["S01_03", "S01_12"]              # his two close-ups, not the doll's or the scissors
+    index = pd.DataFrame({"ref_id": ["hand", "face"], "film": ["a", "b"], "label5": ["CS", "CS"], "people": [1, 1], "face": [0.1, 0.9]})
+    shot = {"id": "x", "scale": "CS", "people_in_frame": 1, "beat": "", "characters": []}
+    emb, text = np.array([[1.0, 0.0], [0.5, 0.5]]), np.array([1.0, 0.0])
+    top = lambda face: fr.rank(index, emb, shot, text, "", face=face)["refs"][0]["ref_id"]
+    assert (top(False), top(True)) == ("hand", "face")
+    assert len(fr.candidates(index.assign(face=0.0), "CS", 1, face=True)[0]) == 2       # nobody has a face: keep the pool

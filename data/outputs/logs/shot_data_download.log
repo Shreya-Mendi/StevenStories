@@ -1,6 +1,6 @@
-emanuelebezzecchi/trailerShotScale/data.json -> /Users/shreyamendi/almighty-steven/data/raw/trailershotscale/data.json (0.00 GB, 0s)
-Vchitect/ShotBench/test.tsv -> /Users/shreyamendi/almighty-steven/data/raw/shotbench/test.tsv (0.00 GB, 0s)
-Vchitect/ShotBench/images.tar -> /Users/shreyamendi/almighty-steven/data/raw/shotbench/images.tar (2.17 GB, 90s)
-emanuelebezzecchi/trailerShotScale/images.tar.gz -> /Users/shreyamendi/almighty-steven/data/raw/trailershotscale/images.tar.gz (3.99 GB, 171s)
+emanuelebezzecchi/trailerShotScale/data.json -> data/raw/trailershotscale/data.json (0.00 GB, 0s)
+Vchitect/ShotBench/test.tsv -> data/raw/shotbench/test.tsv (0.00 GB, 0s)
+Vchitect/ShotBench/images.tar -> data/raw/shotbench/images.tar (2.17 GB, 90s)
+emanuelebezzecchi/trailerShotScale/images.tar.gz -> data/raw/trailershotscale/images.tar.gz (3.99 GB, 171s)
 ALL DONE
 exit 0

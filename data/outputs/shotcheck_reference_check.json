@@ -1,0 +1,373 @@
+{
+  "stage": "shotcheck",
+  "model": "resnet50_full",
+  "split": "test+shotbench",
+  "n": {
+    "test": 514,
+    "shotbench": 477
+  },
+  "metrics": {
+    "test": {
+      "shotvl": {
+        "unreadable": 20,
+        "sizes5": {
+          "all_frames": {
+            "n": 514,
+            "ours_macro_f1": 0.8574,
+            "theirs_macro_f1": 0.5484,
+            "difference": 0.309,
+            "range95": [
+              0.2632,
+              0.3537
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.856,
+            "theirs_accuracy": 0.5642
+          },
+          "readable_only": {
+            "n": 494,
+            "ours_macro_f1": 0.8597,
+            "theirs_macro_f1": 0.5609,
+            "difference": 0.2988,
+            "range95": [
+              0.2543,
+              0.3443
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.8583,
+            "theirs_accuracy": 0.587
+          },
+          "best_case": {
+            "n": 514,
+            "ours_macro_f1": 0.8574,
+            "theirs_macro_f1": 0.5731,
+            "difference": 0.2843,
+            "range95": [
+              0.2391,
+              0.3295
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.856,
+            "theirs_accuracy": 0.6031
+          }
+        },
+        "sizes3": {
+          "all_frames": {
+            "n": 514,
+            "ours_macro_f1": 0.9149,
+            "theirs_macro_f1": 0.7301,
+            "difference": 0.1848,
+            "range95": [
+              0.1407,
+              0.2279
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.9241,
+            "theirs_accuracy": 0.7646
+          },
+          "readable_only": {
+            "n": 494,
+            "ours_macro_f1": 0.9171,
+            "theirs_macro_f1": 0.744,
+            "difference": 0.1731,
+            "range95": [
+              0.1307,
+              0.2184
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.9251,
+            "theirs_accuracy": 0.7955
+          },
+          "best_case": {
+            "n": 514,
+            "ours_macro_f1": 0.9149,
+            "theirs_macro_f1": 0.7499,
+            "difference": 0.1649,
+            "range95": [
+              0.1216,
+              0.2078
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.9241,
+            "theirs_accuracy": 0.8035
+          }
+        }
+      },
+      "qwen3vl": {
+        "unreadable": 0,
+        "sizes5": {
+          "all_frames": {
+            "n": 514,
+            "ours_macro_f1": 0.8574,
+            "theirs_macro_f1": 0.4997,
+            "difference": 0.3577,
+            "range95": [
+              0.3089,
+              0.4082
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.856,
+            "theirs_accuracy": 0.5409
+          },
+          "readable_only": {
+            "n": 514,
+            "ours_macro_f1": 0.8574,
+            "theirs_macro_f1": 0.4997,
+            "difference": 0.3577,
+            "range95": [
+              0.3089,
+              0.4082
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.856,
+            "theirs_accuracy": 0.5409
+          },
+          "best_case": {
+            "n": 514,
+            "ours_macro_f1": 0.8574,
+            "theirs_macro_f1": 0.4997,
+            "difference": 0.3577,
+            "range95": [
+              0.3089,
+              0.4082
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.856,
+            "theirs_accuracy": 0.5409
+          }
+        },
+        "sizes3": {
+          "all_frames": {
+            "n": 514,
+            "ours_macro_f1": 0.9149,
+            "theirs_macro_f1": 0.6969,
+            "difference": 0.218,
+            "range95": [
+              0.1735,
+              0.2627
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.9241,
+            "theirs_accuracy": 0.7646
+          },
+          "readable_only": {
+            "n": 514,
+            "ours_macro_f1": 0.9149,
+            "theirs_macro_f1": 0.6969,
+            "difference": 0.218,
+            "range95": [
+              0.1735,
+              0.2627
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.9241,
+            "theirs_accuracy": 0.7646
+          },
+          "best_case": {
+            "n": 514,
+            "ours_macro_f1": 0.9149,
+            "theirs_macro_f1": 0.6969,
+            "difference": 0.218,
+            "range95": [
+              0.1735,
+              0.2627
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.9241,
+            "theirs_accuracy": 0.7646
+          }
+        }
+      }
+    },
+    "shotbench": {
+      "shotvl": {
+        "unreadable": 10,
+        "sizes5": {
+          "all_frames": {
+            "n": 477,
+            "ours_macro_f1": 0.5585,
+            "theirs_macro_f1": 0.711,
+            "difference": -0.1525,
+            "range95": [
+              -0.2015,
+              -0.1015
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.5639,
+            "theirs_accuracy": 0.7275
+          },
+          "readable_only": {
+            "n": 467,
+            "ours_macro_f1": 0.5574,
+            "theirs_macro_f1": 0.7179,
+            "difference": -0.1605,
+            "range95": [
+              -0.2108,
+              -0.1105
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.5632,
+            "theirs_accuracy": 0.743
+          },
+          "best_case": {
+            "n": 477,
+            "ours_macro_f1": 0.5585,
+            "theirs_macro_f1": 0.7214,
+            "difference": -0.163,
+            "range95": [
+              -0.2114,
+              -0.1124
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.5639,
+            "theirs_accuracy": 0.7484
+          }
+        },
+        "sizes3": {
+          "all_frames": {
+            "n": 477,
+            "ours_macro_f1": 0.7869,
+            "theirs_macro_f1": 0.7843,
+            "difference": 0.0027,
+            "range95": [
+              -0.0454,
+              0.0518
+            ],
+            "same_within_noise": true,
+            "ours_accuracy": 0.8239,
+            "theirs_accuracy": 0.8344
+          },
+          "readable_only": {
+            "n": 467,
+            "ours_macro_f1": 0.7847,
+            "theirs_macro_f1": 0.7916,
+            "difference": -0.0069,
+            "range95": [
+              -0.0562,
+              0.0421
+            ],
+            "same_within_noise": true,
+            "ours_accuracy": 0.8201,
+            "theirs_accuracy": 0.8522
+          },
+          "best_case": {
+            "n": 477,
+            "ours_macro_f1": 0.7869,
+            "theirs_macro_f1": 0.7933,
+            "difference": -0.0064,
+            "range95": [
+              -0.0536,
+              0.0422
+            ],
+            "same_within_noise": true,
+            "ours_accuracy": 0.8239,
+            "theirs_accuracy": 0.8553
+          }
+        }
+      },
+      "qwen3vl": {
+        "unreadable": 0,
+        "sizes5": {
+          "all_frames": {
+            "n": 477,
+            "ours_macro_f1": 0.5585,
+            "theirs_macro_f1": 0.4259,
+            "difference": 0.1326,
+            "range95": [
+              0.0827,
+              0.1825
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.5639,
+            "theirs_accuracy": 0.5597
+          },
+          "readable_only": {
+            "n": 477,
+            "ours_macro_f1": 0.5585,
+            "theirs_macro_f1": 0.4259,
+            "difference": 0.1326,
+            "range95": [
+              0.0827,
+              0.1825
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.5639,
+            "theirs_accuracy": 0.5597
+          },
+          "best_case": {
+            "n": 477,
+            "ours_macro_f1": 0.5585,
+            "theirs_macro_f1": 0.4259,
+            "difference": 0.1326,
+            "range95": [
+              0.0827,
+              0.1825
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.5639,
+            "theirs_accuracy": 0.5597
+          }
+        },
+        "sizes3": {
+          "all_frames": {
+            "n": 477,
+            "ours_macro_f1": 0.7869,
+            "theirs_macro_f1": 0.5511,
+            "difference": 0.2359,
+            "range95": [
+              0.1898,
+              0.2812
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.8239,
+            "theirs_accuracy": 0.6709
+          },
+          "readable_only": {
+            "n": 477,
+            "ours_macro_f1": 0.7869,
+            "theirs_macro_f1": 0.5511,
+            "difference": 0.2359,
+            "range95": [
+              0.1898,
+              0.2812
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.8239,
+            "theirs_accuracy": 0.6709
+          },
+          "best_case": {
+            "n": 477,
+            "ours_macro_f1": 0.7869,
+            "theirs_macro_f1": 0.5511,
+            "difference": 0.2359,
+            "range95": [
+              0.1898,
+              0.2812
+            ],
+            "same_within_noise": false,
+            "ours_accuracy": 0.8239,
+            "theirs_accuracy": 0.6709
+          }
+        }
+      }
+    }
+  },
+  "config": {
+    "resamples": 10000,
+    "references": [
+      "vlm_shotvl",
+      "vlm_qwen3vl"
+    ]
+  },
+  "seed": 0,
+  "seconds": 4.8,
+  "git_commit": "bcfd9baab0f048f2f85f7ba4c535bed53ce563aa",
+  "code_sha256": "8d3b18627bd105d25b824960436ea47f480086c07eb6331f1b5f2c2a9ac189d9",
+  "code_files": [
+    "scripts/shotcheck/labels.py",
+    "scripts/shotcheck/reference_check.py",
+    "scripts/shotcheck/scorecard.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-24T17:46:54-0500"
+}

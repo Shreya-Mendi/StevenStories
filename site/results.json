@@ -6,7 +6,8 @@
    "data/outputs/breakdown_deep_learning_val.json",
    "data/outputs/breakdown_dl_selection.json",
    "data/outputs/breakdown_deep_learning_training.json",
-   "data/outputs/breakdown_dataset_stats.json"
+   "data/outputs/breakdown_dataset_stats.json",
+   "data/outputs/breakdown_errors.json"
   ],
   "models": [
    {
@@ -188,6 +189,133 @@
    "shot_wide_n": 117,
    "night_called_day": 3241,
    "night_n": 9750
+  },
+  "errors": {
+   "written_up": [
+    {
+     "number": 1,
+     "head": "Scene break",
+     "kind": "missed break",
+     "film": "The Theory of Everything (2014)",
+     "gold": "new scene",
+     "pred": "same scene",
+     "classical_same": true,
+     "quotes": [
+      {
+       "text": "More knocks.",
+       "mark": false
+      },
+      {
+       "text": "JANE: \"STEPHEN? Let me in. Please. Please let me in.\"",
+       "mark": false
+      },
+      {
+       "text": "STEPHEN: \"Go away!\"",
+       "mark": true
+      }
+     ],
+     "cause": "The scene cuts from Stephen's room to the hallway in the middle of an argument. Headings are removed from the input, so both sides of the cut are lines of the same shouting match and nothing in the text marks the change. When a cut falls between two lines of dialogue the model finds 8 of 694; everywhere else it finds 87%.",
+     "mitigation": "Keep the writer's headings when the script has them, which Claude's Fountain scripts do, and use the model only on prose. For prose, keep the off-screen marks (O.S., V.O.) that the parser drops today. Here the off-screen mark moves from Jane to Stephen at the cut, which is the only sign the camera changed rooms.",
+     "tested": false
+    },
+    {
+     "number": 2,
+     "head": "Scene break",
+     "kind": "false break",
+     "film": "Taxi Driver (1976)",
+     "gold": "same scene",
+     "pred": "new scene",
+     "classical_same": true,
+     "quotes": [
+      {
+       "text": "HIPPIE HOOKER: \"Hey cabbie! You comin' or goin'?\"",
+       "mark": false
+      },
+      {
+       "text": "TRAVIS quickly turns his face away from her in a combination of shock, embarrassment and revulsion. He is the child caught with his hand in the cookie jar. The very ...",
+       "mark": false
+      },
+      {
+       "text": "A HOT JUNE DAY. TRAVIS ' taxi, the \"Off Duty\" sign on, is parked against the curb somewhere in HARLEM. WHITE COPS, SECRET SERVICE MEN and REPORTERS, punctuate the ...",
+       "mark": true
+      }
+     ],
+     "cause": "The label is wrong, not the model. The writer moves to Harlem with CUT TO: and no heading, so MovieSum keeps the line in the old scene. One line later its parser reads the tail of a sentence, \".38 Smith and Wesson bulge\", as a heading and starts a scene there. The model breaks at the real change and at the fake one. 673 of the 2,034 false breaks sit right next to a break the model found, so many are one change marked twice rather than a scene made up.",
+     "mitigation": "Audit gold breaks whose heading names no INT/EXT and no time (586 test scenes), and count a CUT TO: with no heading after it as a break. For the model, allow one break per two neighbouring lines and keep the stronger, which needs its probabilities saved with the predictions.",
+     "tested": false
+    },
+    {
+     "number": 3,
+     "head": "INT / EXT",
+     "kind": "INT read as EXT",
+     "film": "The Farewell (2019)",
+     "gold": "INT",
+     "pred": "EXT",
+     "classical_same": false,
+     "quotes": [
+      {
+       "text": "ON STAGE. A YOUNG CHINESE WOMAN sings a melancholic Italian opera. In the middle of the room, Hao Hao bawls uncontrollably. Seeing this, Gu Gu runs up to him. A few TEEN ...",
+       "mark": false,
+       "note": "scene before, INT"
+      },
+      {
+       "text": "Billi tries to console Hao Hao. They can't communicate, but it's a tender moment.",
+       "mark": true,
+       "note": "this scene"
+      }
+     ],
+     "cause": "The whole scene is two short sentences: Billi tries to console Hao Hao, and they can't communicate. There is no place in them, so the model guesses, and it guessed outside. The scene before is set in a room with a stage. Short scenes are where INT/EXT fails most: the error is 0.235 under 100 characters and 0.131 over 1,000.",
+     "mitigation": "Give the model the scenes before and after as extra context, since they often name the room, and show short scenes as unsure in the app instead of guessing. Copying the scene before is not enough on its own: neighbouring scenes share INT/EXT only 58% of the time.",
+     "tested": false
+    },
+    {
+     "number": 4,
+     "head": "Day / night",
+     "kind": "NIGHT read as DAY",
+     "film": "Mother and Child (2009)",
+     "gold": "NIGHT",
+     "pred": "DAY",
+     "classical_same": true,
+     "quotes": [
+      {
+       "text": "Ada runs in just as Lucy is picking up the baby and dances around with her, trying to calm her down. LUCY: \"We can't let her cry herself to sleep. Okay? We're not going ...",
+       "mark": false,
+       "note": "scene before, NIGHT"
+      },
+      {
+       "text": "Elizabeth writes a letter. ELIZABETH: \"I was born November 7, 1973. I don't want to impose myself on you. I don't want to be a nuisance. I am pregnant and I'd like my ...",
+       "mark": true,
+       "note": "this scene"
+      }
+     ],
+     "cause": "Elizabeth writes a letter, and nothing in the scene says what time it is. The heading said NIGHT and the scene before was night too, but headings never reach the model. Only 26% of scenes have a time word in their text, while a scene keeps the time of the scene before it 85% of the time.",
+     "mitigation": "Read the film as a sequence of scenes, for example a small recurrent layer or CRF over the scene predictions, so a scene with no clue can borrow time from its neighbours. On scenes with no time word, copying the true label of the scene before would be right 87% of the time, but copying the model's own previous guess only 70%, so the sequence has to be learned from the scenes that do name the time.",
+     "tested": false
+    },
+    {
+     "number": 5,
+     "head": "Shot size",
+     "kind": "wide read as close",
+     "film": "A Star Is Born (2018)",
+     "gold": "wide",
+     "pred": "close",
+     "classical_same": true,
+     "quotes": [
+      {
+       "text": "Ally looks up at him with tears in her eyes. WIDE SHOT - THE BILLBOARD Two dwarfed figures on the balcony going back into the room...",
+       "mark": true,
+       "note": "raw line, before camera words are removed"
+      }
+     ],
+     "cause": "The line holds two shots: Ally looking up with tears in her eyes, then WIDE SHOT of the billboard. The label comes from the camera word, so it only describes the second half, and the model answered close, which fits the first. When the camera word sits partway into a line the error is 0.251 against 0.131 when it opens the line, and those lines hold 133 of the 228 shot errors.",
+     "mitigation": "Split action lines at camera words before labeling, so each unit holds one shot and its own label. The rule that finds the label already finds the split point.",
+     "tested": false
+    }
+   ],
+   "time_word_share": 0.2641,
+   "time_same_as_previous": 0.8507,
+   "missed_breaks": 4563,
+   "false_breaks": 2034
   }
  },
  "shotcheck": {
@@ -197,7 +325,10 @@
    "data/outputs/shotcheck_dataset_stats.json",
    "data/outputs/shotcheck_dl_selection.json",
    "data/outputs/shotcheck_resnet50_full_test.json",
-   "data/outputs/shotcheck_resnet50_full_shotbench.json"
+   "data/outputs/shotcheck_resnet50_full_shotbench.json",
+   "data/outputs/shotcheck_errors.json",
+   "data/outputs/shotcheck_reference_check.json",
+   "data/outputs/model_costs.json"
   ],
   "models": [
    {
@@ -401,6 +532,7 @@
    }
   },
   "drop_to_shotbench": 0.2989,
+  "drop_to_shotbench_3": 0.128,
   "selection": {
    "features": {
     "lr": 0.001,
@@ -483,7 +615,108 @@
    "FS": 0.24,
    "LS": 0.3488
   },
-  "full_shotbench_macro_f1_3": 0.7869
+  "full_shotbench_macro_f1_3": 0.7869,
+  "against_shotvl": {
+   "unreadable": 10,
+   "all_frames": {
+    "n": 477,
+    "difference": 0.0027,
+    "low": -0.0454,
+    "high": 0.0518
+   },
+   "readable_only": {
+    "n": 467,
+    "difference": -0.0069,
+    "low": -0.0562,
+    "high": 0.0421
+   }
+  },
+  "gflops": 14.0,
+  "errors": {
+   "wrong": 74,
+   "frames": 514,
+   "rerun_matches_saved_labels": 1.0,
+   "abstain": {
+    "cutoff_from_val": 0.5322,
+    "val_share_held": 0.1,
+    "test_share_held": 0.0642,
+    "errors_held": 14,
+    "error_rate_on_kept": 0.1247
+   },
+   "qwen_agrees": 28,
+   "written_up": [
+    {
+     "number": 1,
+     "frame": "tt2114440_shot_0007_0",
+     "film": "tt2114440",
+     "kind": "not a shot",
+     "label": "ECS",
+     "pred": "LS",
+     "confidence": 0.2759,
+     "classes_apart": 4,
+     "cause": "This is not a shot of anything. It is a black title card with a line of Turkish text, and the dataset labels it ECS anyway. The test set also holds a pure white frame labeled MS. With no person and no scene there is no size to read, and the model's confidence shows it: 0.28 here, against a median of 0.94 on frames it gets right.",
+     "mitigation": "Drop blank frames and title cards before training and testing. In the app, say \"not sure\" instead of a size when confidence is low. A cut-off picked on the validation split to hold back 10% of frames holds back 6% of test frames, which contain 14 of the 74 errors, this card and the white frame among them.",
+     "tested": true,
+     "image": ""
+    },
+    {
+     "number": 2,
+     "frame": "tt2089723_shot_0011_3",
+     "film": "tt2089723",
+     "kind": "the ECS/CS line",
+     "label": "ECS",
+     "pred": "CS",
+     "confidence": 0.6593,
+     "classes_apart": 1,
+     "cause": "A face with the shoulders showing is labeled an extreme close-up. Our grader, the classical model and Qwen all call it a close-up. Where ECS stops and CS starts is a judgment call, and 20 of the 74 errors sit on that one line.",
+     "mitigation": "Grade at three sizes (close, medium, wide) wherever the shot plan only needs that, as the anime grader already does; at three sizes 35 of the 74 errors go away. For five sizes, write the ECS rule down (for example, part of the face is cut off) and relabel the frames near the line.",
+     "tested": false,
+     "image": ""
+    },
+    {
+     "number": 3,
+     "frame": "tt2107648_shot_0036_3",
+     "film": "tt2107648",
+     "kind": "bodies hidden by a table",
+     "label": "FS",
+     "pred": "MS",
+     "confidence": 0.9682,
+     "classes_apart": 1,
+     "cause": "A family eats at a table, and the label is a full shot. The table hides everyone below the waist, so the picture looks like a medium shot, and Qwen calls it medium too. The label goes by how far back the camera is, with the whole table and the room in view, while the model can only measure how much body it sees. It is one of 12 errors made with 0.9 confidence or more.",
+     "mitigation": "Teach the difference between a body hidden by furniture and a body cut by the frame edge. The pose model in the reference stage already finds hips and knees, so the grader can be given that signal and more seated group frames in train.",
+     "tested": false,
+     "image": ""
+    },
+    {
+     "number": 4,
+     "frame": "tt2203939_shot_0046_3",
+     "film": "tt2203939",
+     "kind": "a person in a long shot",
+     "label": "LS",
+     "pred": "FS",
+     "confidence": 0.7036,
+     "classes_apart": 1,
+     "cause": "A beach with 13 people on it, the tallest only 31% of the picture height, is labeled a long shot and called a full shot. On the wide end the grader seems to decide by whether anyone is in the picture, not by how big they are: long shots with a person in them are wrong 37% of the time (n=19), long shots without one only 5% (n=66), and full shots without a person 45% (n=11).",
+     "mitigation": "Give the grader the tallest person's height, which the reference stage's detector already measures, and add long shots with people in them to train, so person size and not person presence decides between FS and LS.",
+     "tested": false,
+     "image": ""
+    },
+    {
+     "number": 5,
+     "frame": "tt2187114_shot_0020_3",
+     "film": "tt2187114",
+     "kind": "a doubtful label",
+     "label": "FS",
+     "pred": "LS",
+     "confidence": 0.9043,
+     "classes_apart": 1,
+     "cause": "A city skyline at dusk with one car on the highway is labeled a full shot. Our grader says long shot, and so does Qwen, which never saw these labels. On 28 of the 74 errors Qwen picks the same wrong answer as our grader, so some test labels are likely wrong rather than the model.",
+     "mitigation": "Have a person relabel those 28 frames blind, the way the anime test labels were checked, and report the score on both label sets. Until then the top of the results table carries some label noise.",
+     "tested": false,
+     "image": ""
+    }
+   ]
+  }
  },
  "anime": {
   "source": [
@@ -720,7 +953,7 @@
      "label": "FS",
      "pred": "MS",
      "classes_apart": 1,
-     "cause": "Label convention: a seated figure cut at the shins. Claude called it FS, Shreya's blind label is MS, and the model agrees with her. 4 of the 19 test errors match her blind label.",
+     "cause": "Label convention: a seated figure cut at the shins. Claude called it FS, my blind label is MS, and the model agrees with me. 4 of the 19 test errors match my blind label.",
      "mitigation": "Write the seated rule into the label guide and relabel those frames; until then, count it as label ambiguity, not model error.",
      "image": "media/samples/anime_258603.jpg"
     },
@@ -730,7 +963,7 @@
      "label": "LS",
      "pred": "ECS",
      "classes_apart": 4,
-     "cause": "No readable subject: a dark alley wall with a sliver of a figure at the edge; Shreya's blind label was DROP. The model has no way to say there is no shot size here, and the dark, low-texture frame lands on ECS, four classes from the label.",
+     "cause": "No readable subject: a dark alley wall with a sliver of a figure at the edge; my blind label was DROP. The model has no way to say there is no shot size here, and the dark, low-texture frame lands on ECS, four classes from the label.",
      "mitigation": "Train a no-subject output from the 118 frames Claude marked DROP, or show unsure for low-confidence frames, following the rule to surface uncertainty in human terms.",
      "image": "media/samples/anime_245691.jpg"
     }
@@ -775,7 +1008,7 @@
   "round_one": {
    "shots": 12,
    "exact": 12,
-   "median_top1_clip": 0.2104,
+   "median_top1_clip": 0.2093,
    "median_candidates": 220.0
   }
  },
@@ -795,5 +1028,52 @@
    "up",
    "down"
   ]
+ },
+ "film": {
+  "source": [
+   "data/outputs/film_round-one_release.json",
+   "data/outputs/film_round-one_clips.json",
+   "data/outputs/shoot_gpu_hours_round-one.json",
+   "data/outputs/stills_round-one_film.json",
+   "data/outputs/stills_round-one_retakes.json",
+   "data/outputs/stills_round-one_fixes.json",
+   "data/outputs/stills_round-one_ami.json",
+   "data/outputs/stills_round-one_again.json",
+   "data/outputs/stills_round-one-pickups_film.json"
+  ],
+  "seconds": 55.17,
+  "shots": 14,
+  "voices": false,
+  "effects_made": 12,
+  "effects_used": 1,
+  "clips_by_model": 13,
+  "pictures_changed": 4,
+  "camera_ok": 11,
+  "size_ok": 9,
+  "both_ok": 6,
+  "clips": 14,
+  "moves_ok": 8,
+  "moves_asked": 8,
+  "static_ok": 3,
+  "static_asked": 6,
+  "pictures_drawn": 170,
+  "pictures_framed": 123,
+  "structure_test": {
+   "without": {
+    "stills": 24,
+    "framing_matched": 17,
+    "clip_mean": 20.563,
+    "picked": 8
+   },
+   "with_half": {
+    "stills": 24,
+    "framing_matched": 19,
+    "clip_mean": 20.811,
+    "picked": 4
+   }
+  },
+  "gpu_hours": 8.64,
+  "gpu_sessions": 8,
+  "gpu_dollars": 0
  }
 }

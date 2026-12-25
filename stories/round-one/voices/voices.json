@@ -1,0 +1,63 @@
+{
+ "note": "The recordings the film uses, one per spoken line. Until 2026-12-25 the edit made the lines again from the same settings, which gave different performances from the ones Shreya picked.",
+ "settings": {
+  "exaggeration": 0.8,
+  "cfg_weight": 0.3
+ },
+ "lines": {
+  "S01_00": {
+   "file": "S01_00_TETSUO.wav",
+   "made_from": "Chatterbox take B settings, seed 2 of 0-2",
+   "picked_by": "Claude, by pitch: closest to the picked lines; not heard by Shreya yet",
+   "sha256": "f3086786da885e1afb25d5ee459bb4c0185a3885bf9154943d5f868c450ec888"
+  },
+  "S01_01": {
+   "file": "S01_01_TETSUO.wav",
+   "made_from": "data/outputs/media/voice_test/S01_01_TETSUO_B.wav",
+   "picked_by": "Shreya, by ear, 2026-12-19 (take B)",
+   "sha256": "cccedf0dbd105e128ec66f9609096a710d89afc346f0af1f05c80b56111639e6"
+  },
+  "S01_03": {
+   "file": "S01_03_TETSUO.wav",
+   "made_from": "data/outputs/media/voice_test/S01_03_TETSUO_B.wav",
+   "picked_by": "Shreya, by ear, 2026-12-19 (take B)",
+   "sha256": "9619d796e6b8f5a613dcc07f9b22d87a456d7d8a2625599e524ad7130baf41c3"
+  },
+  "S01_06": {
+   "file": "S01_06_TETSUO.wav",
+   "made_from": "Chatterbox take B settings, seed 2 of 0-2",
+   "picked_by": "Claude, by pitch: closest to the picked lines; not heard by Shreya yet",
+   "sha256": "e036127b7196ad742aee5499873e225d34d8291cf8600614e5e01650cac2094c"
+  },
+  "S01_07": {
+   "file": "S01_07_TETSUO.wav",
+   "made_from": "Chatterbox take B settings, seed 2 of 0-2",
+   "picked_by": "Claude, by pitch: closest to the picked lines; not heard by Shreya yet",
+   "sha256": "3491d94ed33c7327718ab7a658be77cff23e5d3b481e45fe3bb2d3a0960fdf7b"
+  },
+  "S01_08": {
+   "file": "S01_08_AMI.wav",
+   "made_from": "data/outputs/media/voice_test/S01_08_AMI_B.wav",
+   "picked_by": "Shreya, by ear, 2026-12-19 (take B)",
+   "sha256": "a0ea690c4c55430b5de31b2fa4fc2c867c4270146bbb7b2ef0b8fe6db9ba1c41"
+  },
+  "S01_09": {
+   "file": "S01_09_TETSUO.wav",
+   "made_from": "data/outputs/media/voice_test/S01_09_TETSUO_B.wav",
+   "picked_by": "Shreya, by ear, 2026-12-19 (take B)",
+   "sha256": "9d06cbd73cf9915e489db8cdcf92e35ce4b94af68deb05724ca6b5fc9e172075"
+  },
+  "S01_11B": {
+   "file": "S01_11B_KENJI.wav",
+   "made_from": "data/outputs/media/voice_test/S01_11_KENJI_B.wav",
+   "picked_by": "Shreya, by ear, 2026-12-19 (take B)",
+   "sha256": "93541a2b91a2b8d2c0304c8c4dc5c8056d2a34bb4df3ba87a514ecc939daa241"
+  },
+  "S01_12": {
+   "file": "S01_12_TETSUO.wav",
+   "made_from": "data/outputs/media/voice_test/S01_12_TETSUO_B.wav",
+   "picked_by": "Shreya, by ear, 2026-12-19 (take B)",
+   "sha256": "7d7a52e9a39afede006a3f449173805436f54bc601f1931282037d1e950aeb30"
+  }
+ }
+}

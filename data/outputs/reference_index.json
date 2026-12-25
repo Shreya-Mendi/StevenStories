@@ -91,10 +91,10 @@
   "git_commit": "6ea1276aa58eae2219f92e95a35c41c51857c43e",
   "code_sha256": "c8be5a02521ab46e37de4e2a90fbd8ab2dd6ccd1c98f95661d6056952e2d5bf3",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/scripts/reference/build_index.py",
-    "/Users/shreyamendi/almighty-steven/scripts/reference/frames.py",
-    "/Users/shreyamendi/almighty-steven/scripts/reference/people.py",
-    "/Users/shreyamendi/almighty-steven/scripts/stills/graders.py"
+    "scripts/reference/build_index.py",
+    "scripts/reference/frames.py",
+    "scripts/reference/people.py",
+    "scripts/stills/graders.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-19T23:01:38-0500",

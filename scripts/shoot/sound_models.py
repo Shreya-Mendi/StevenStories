@@ -28,6 +28,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from scripts import colab_session
+
 FOLEY_REPO = "https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley"
 FOLEY_COMMIT = "df7b005b5023df2a9b73e1d66dd51d452799884e"     # main on 2026-12-19 (2025-09-28)
 FOLEY_WEIGHTS = "tencent/HunyuanVideo-Foley"
@@ -37,12 +39,22 @@ FOLEY_FILES = ["hunyuanvideo_foley.pth", "vae_128d_48k.pth", "synchformer_state_
 FOLEY_SIZE = "xxl"
 FOLEY_STEPS = 50                 # infer.py default
 FOLEY_GUIDANCE = 4.5             # infer.py default
+# xxl wants 20 GB, or 12 GB with --enable_offload (its README). An L4 has ~24 GB, which leaves too little
+# room beside the SigLIP2 and CLAP models it also loads, so smaller cards offload. Same model either way.
+FOLEY_OFFLOAD_BELOW_GB = 30.0
 
 MUSIC_PACKAGE = "git+https://github.com/ace-step/ACE-Step.git@2571b814cadfee592e10db0daa14a629148981e9"
 MUSIC_WEIGHTS = "ACE-Step/ACE-Step-v1-3.5B"   # 8.3 GB, Apache-2.0
 MUSIC_STEPS = 60                 # the pipeline's default; the card lists an A100 at 12.27x real time at 60 steps
 MUSIC_GUIDANCE = 15.0            # the pipeline's default
 PYTHON = "3.10"                  # ACE-Step's README makes its environment with Python 3.10
+# Both sound models get a torch from when their code was written, not the host's. From torchaudio 2.9 on, torchaudio.save needs
+# TorchCodec, which neither project installs, so on Kaggle's 2.11 every sound would have been made and then not saved. An older
+# CUDA build runs on a newer driver, so cu126 works on Kaggle and Colab.
+TORCH_PINS = ["torch==2.7.1", "torchvision==0.22.1", "torchaudio==2.7.1"]
+TORCH_INDEX = "https://download.pytorch.org/whl/cu126"
+AS_OF = "2025-10-01"             # everything unpinned resolves as of the week Foley's pinned commit was written
+SILENT_BELOW = 1e-4              # RMS on a -1..1 scale (-80 dB): no real sound is this quiet
 
 
 def _run(cmd: list[str], log=print, cwd: str | Path | None = None, env: dict | None = None) -> str:
@@ -63,36 +75,16 @@ def uv() -> str:
     return shutil.which("uv") or str(Path(sys.executable).with_name("uv"))
 
 
-def host_torch() -> tuple[list[str], str | None]:
-    """The host's own torch, torchvision and torchaudio versions, and the PyTorch index for its CUDA build
-    (e.g. 2.9.0+cu126 -> https://download.pytorch.org/whl/cu126). Pinning a sound venv to these keeps a
-    newer CUDA build of torch, which the VM's driver may not support, out of it."""
-    from importlib.metadata import PackageNotFoundError, version
-    pins, index = [], None
-    for name in ("torch", "torchvision", "torchaudio"):
-        try:
-            v = version(name)
-        except PackageNotFoundError:
-            continue
-        base, _, local = v.partition("+")
-        pins.append(f"{name}=={base}")
-        if name == "torch" and local.startswith("cu"):
-            index = f"https://download.pytorch.org/whl/{local}"
-    return pins, index
-
-
 def make_env(path: str | Path, packages: list[str], requirements: str | Path | None = None, log=print) -> Path:
-    """A fresh venv at path: the host's torch build first, then the requirements and packages (which
+    """A fresh venv at path: the pinned torch build first, then the requirements and packages (which
     then find torch already satisfied). Returns its python."""
     path = Path(path)
     py = path / "bin" / "python"
     if not py.exists():
         _run([uv(), "venv", "--python", PYTHON, str(path)], log)
     args = [uv(), "pip", "install", "--python", str(py)]
-    pins, index = host_torch()
-    if pins:
-        _run(args + (["--index-url", index] if index else []) + pins, log)     # PyTorch's own install line
-        args = args + ["--constraint", str(_constraints(path, pins))]
+    _run(args + ["--index-url", TORCH_INDEX] + TORCH_PINS, log)                # PyTorch's own install line
+    args = args + ["--constraint", str(_constraints(path, TORCH_PINS)), "--exclude-newer", AS_OF]
     if requirements:
         _run(args + ["-r", str(requirements)], log)
     if packages:
@@ -106,6 +98,15 @@ def _constraints(env_dir: Path, pins: list[str]) -> Path:
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text("\n".join(pins) + "\n")
     return f
+
+
+def is_silent(path: str | Path) -> bool:
+    """True for a wav with nothing in it, or with values that are not numbers: a half-precision overflow sounds like this."""
+    import numpy as np
+    from scipy.io import wavfile
+    _, x = wavfile.read(path)
+    x = x.astype(np.float64) / (np.iinfo(x.dtype).max if np.issubdtype(x.dtype, np.integer) else 1.0)
+    return x.size == 0 or not np.isfinite(x).all() or float(np.sqrt((x ** 2).mean())) < SILENT_BELOW
 
 
 # --- sound effects -----------------------------------------------------------------------------
@@ -140,10 +141,13 @@ def run_effects(env: dict, rows: list[dict], out_dir: str | Path, negative: str,
     out_dir = Path(out_dir)
     raw = out_dir / "raw"
     csv_path = write_effects_csv(rows, out_dir / "effects.csv")
-    _run([env["python"], "infer.py", "--model_path", env["weights"], "--model_size", FOLEY_SIZE,
-          "--csv_path", str(csv_path), "--output_dir", str(raw), "--neg_prompt", negative,
-          "--num_inference_steps", str(FOLEY_STEPS), "--guidance_scale", str(FOLEY_GUIDANCE)],
-         log, cwd=env["code"])
+    cmd = [env["python"], "infer.py", "--model_path", env["weights"], "--model_size", FOLEY_SIZE,
+           "--csv_path", str(csv_path), "--output_dir", str(raw), "--neg_prompt", negative,
+           "--num_inference_steps", str(FOLEY_STEPS), "--guidance_scale", str(FOLEY_GUIDANCE)]
+    gb = colab_session.gpu_gb()
+    if gb is not None and gb < FOLEY_OFFLOAD_BELOW_GB:
+        cmd.append("--enable_offload")
+    _run(cmd, log, cwd=env["code"])
     made = {}
     for r in rows:
         src = raw / f"{int(r['index']):04d}.wav"
@@ -151,6 +155,8 @@ def run_effects(env: dict, rows: list[dict], out_dir: str | Path, negative: str,
             dst = out_dir / f"{r['shot_id']}.wav"
             shutil.copyfile(src, dst)
             made[r["shot_id"]] = str(dst)
+            if is_silent(dst):
+                log(f"effects: {r['shot_id']} is silent")
         else:
             log(f"effects: no audio for {r['shot_id']} ({src.name} missing)")
     return made
@@ -167,7 +173,8 @@ def setup_music(root: str | Path, log=print) -> dict:
 
 
 def run_music(env: dict, brief: dict, out_dir: str | Path, seeds=(1, 2, 3), log=print) -> dict:
-    """One cue per seed (ACE-Step output varies a lot by seed, per its card). Returns {"load_s", "cues"}."""
+    """One cue per seed (ACE-Step output varies a lot by seed, per its card). Returns {"load_s", "cues"}. A card that runs
+    out of memory gets a second try with the model's own offloading."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     job = {"weights": env["weights"], "brief": brief, "seeds": list(seeds), "out_dir": str(out_dir),
@@ -175,5 +182,16 @@ def run_music(env: dict, brief: dict, out_dir: str | Path, seeds=(1, 2, 3), log=
     job_path = out_dir / "music_job.json"
     job_path.write_text(json.dumps(job, indent=2))
     runner = Path(__file__).with_name("music_runner.py")
-    _run([env["python"], str(runner), str(job_path)], log)
-    return json.loads((out_dir / "music_cues.json").read_text())
+    try:
+        _run([env["python"], str(runner), str(job_path)], log)
+    except RuntimeError as e:
+        if "out of memory" not in str(e).lower():
+            raise
+        log("music: out of GPU memory, trying again with offloading")
+        job_path.write_text(json.dumps({**job, "offload": True}, indent=2))
+        _run([env["python"], str(runner), str(job_path)], log)
+    out = json.loads((out_dir / "music_cues.json").read_text())
+    for cue in out["cues"]:
+        if is_silent(out_dir / cue["file"]):
+            log(f"music: {cue['file']} is silent")
+    return out

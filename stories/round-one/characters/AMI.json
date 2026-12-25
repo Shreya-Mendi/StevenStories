@@ -1,0 +1,7 @@
+{
+ "sha256": "8a93e71e67a7ce2e77f7e6a29b9369895a8e8e6a3872518f4e09254e8f8d2f6a",
+ "from": "designs/AMI_plain_s2.png, the doll on the right (fixes round, 2026-12-25)",
+ "from_sha256": "25b00a30b5ee462b85d0c237ec8cb2cb101a21a2d3cd2596e981e76c9a4ecd64",
+ "picked_by": "Shreya, 2026-12-25",
+ "edits": "cut out by cut_ami.py: neighbour removed, the hidden left edge mirrored from her right side, needle and loops painted out, orange stripe to red, tan and pale blue stripes to navy"
+}

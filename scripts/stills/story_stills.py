@@ -40,6 +40,7 @@ CPU smoke run (fake renderer, stand-in graders, a folder store, run twice):
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import shutil
@@ -56,7 +57,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scripts.stills import bakeoff, structure
 from scripts.stills.graders import SHOT_SIZE_CHECKPOINTS, clip_scores, planned_label, shot_size_match
 from scripts.stills.models import get_candidate
-from scripts.stills.prompts import build_prompt, is_human
+from scripts.stills.prompts import build_prompt, is_human, sheet_prompt
 from scripts.stills.shot_list import ROOT, load_story
 
 SLUG = "round-one"
@@ -73,12 +74,30 @@ CHECKPOINT_SHA256 = {
 CODE_FILES = ["scripts/stills/story_stills.py", "scripts/stills/prompts.py", "scripts/stills/renderers.py",
               "scripts/stills/structure.py", "scripts/stills/graders.py", "scripts/stills/models.py"]
 TESTS = ["tests/test_stills.py"]
+# The second round (2026-12-24). Depth at 1.0 made the model trace the trailer frame's objects, so every shot is drawn
+# without control and at half strength, on the first round's seeds 0 and 1: (control strength, seed number) per take.
+RETAKES = ((None, 0), (None, 1), (0.5, 0), (0.5, 1))
+# The third round: only the shots with a line of their own in stories/<slug>/shot_tags.json, from the prompt alone.
+FIXES = ((None, 0), (None, 1), (None, 2), (None, 3))
+DESIGN_SEEDS = 4
 PICK_RULE = ("framing first (anime shotcheck ResNet-50, 3 classes, equal to the planned close/medium/wide), "
              "then CLIPScore of the still against the beat; no framing match -> best CLIPScore, flagged")
 
 
-def film_dir(slug: str = SLUG) -> Path:
-    return bakeoff.DEFAULT_OUT / slug / "film"
+def film_dir(slug: str = SLUG, name: str = "film") -> Path:
+    """name: "film" for the first round, "retakes" for the second; each round keeps its own folder."""
+    return bakeoff.DEFAULT_OUT / slug / name
+
+
+def shot_sheet(slug: str = SLUG, part: str = "shots") -> dict:
+    """Prompt lines written for one story: {shot id: {"count", "tags", "avoid"}}. part="designs": the lines that draw a
+    character alone, to pick the one picture that then serves as its reference."""
+    return json.loads((structure.story_path(slug).parent / "shot_tags.json").read_text())[part]
+
+
+def without(sheet: dict, story: dict, character: str) -> dict:
+    """The sheet's shots that this character is not in."""
+    return {s["id"]: sheet[s["id"]] for s in story["shots"] if s["id"] in sheet and character not in s["characters"]}
 
 
 def rel(p: Path) -> str:
@@ -98,19 +117,53 @@ def control_kind(shot: dict, story: dict, record: dict) -> str:
     return "both" if record.get("people_drawn", 0) > 0 and humans else "depth"
 
 
-def plan(story: dict, records: dict, cand_key: str = CANDIDATE, seeds: int = SEEDS, shot_ids=None) -> list[dict]:
-    """Every render the film owes, shot-major."""
+def plan(story: dict, records: dict, cand_key: str = CANDIDATE, seeds: int = SEEDS, shot_ids=None,
+         takes=None, sheet: dict | None = None) -> list[dict]:
+    """Every render the film owes, shot-major. sheet: draw only its shots, each from its own line. takes: (strength, seed number) per picture, None as strength meaning no
+    control at all; those rounds also leave the bare weather tag out of indoor prompts. Default: every seed at the
+    model's own strength, as the first round was drawn."""
     cand = get_candidate(cand_key)
     jobs = []
     for shot in story["shots"]:
-        if shot_ids is not None and shot["id"] not in shot_ids:
+        if (shot_ids is not None and shot["id"] not in shot_ids) or (sheet is not None and shot["id"] not in sheet):
             continue
-        p = build_prompt(shot, MODE, "cinematic", cand.prompt_format, cand.uses_negative_prompt, story)
-        kind = control_kind(shot, story, records[shot["id"]])
-        for k, seed in enumerate(seeds_for(shot["id"], seeds)):
-            jobs.append({"shot_id": shot["id"], "k": k, "seed": seed, "control": kind,
-                         "strength": cand.default_strength, "relpath": f"stills/{shot['id']}_s{k}.png", **p})
+        p = sheet_prompt(sheet[shot["id"]]) if sheet is not None else build_prompt(
+            shot, MODE, "cinematic", cand.prompt_format, cand.uses_negative_prompt, story, bare_weather=takes is None)
+        chosen = takes or [(cand.default_strength, n) for n in range(seeds)]
+        kind = control_kind(shot, story, records[shot["id"]]) if any(s is not None for s, _ in chosen) else None
+        for k, (strength, n) in enumerate(chosen):
+            jobs.append({"shot_id": shot["id"], "k": k, "seed": seeds_for(shot["id"], n + 1)[n],
+                         "control": None if strength is None else kind, "strength": strength,
+                         "relpath": f"stills/{shot['id']}_s{k}.png", **p})
     return jobs
+
+
+def with_character(sheet: dict, story: dict, character: str) -> dict:
+    """The sheet's shots that this character is in."""
+    return {k: v for k, v in sheet.items() if k not in without(sheet, story, character)}
+
+
+def character_picture(character: str, slug: str = SLUG) -> Path:
+    """The one picture Shreya picked for a character, stories/<slug>/characters/<KEY>.png, checked against its sha256."""
+    path = structure.story_path(slug).parent / "characters" / f"{character}.png"
+    rec = json.loads(path.with_suffix(".json").read_text())
+    if hashlib.sha256(path.read_bytes()).hexdigest() != rec["sha256"]:
+        raise ValueError(f"{path.name} is not the picture {path.stem}.json names")
+    return path
+
+
+def render_designs(designs: dict, out: Path, get_renderer, n: int = DESIGN_SEEDS) -> dict:
+    """n pictures per design line, prompt alone, into designs/. They are picked by eye, so nothing grades them."""
+    made = {}
+    for key, entry in designs.items():
+        for k, seed in enumerate(seeds_for(key, n)):
+            path = out / "designs" / f"{key}_s{k}.png"
+            if not path.exists():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                get_renderer()({**sheet_prompt(entry), "seed": seed, "control": None}).save(path)
+            made[path.name] = {"design": key, "seed": seed, **sheet_prompt(entry)}
+    _write(out / "designs" / "designs.json", made)
+    return {"designs": len(made)}
 
 
 def _read(path: Path) -> dict:
@@ -127,7 +180,8 @@ def _write(path: Path, data: dict) -> None:
 
 def render_shot(jobs: list[dict], out: Path, slug: str, get_renderer, structure_root=structure.STRUCTURE_DIR,
                 log=print) -> dict:
-    """Render the missing seeds of one shot. Returns {rendered, already_done}."""
+    """Render the missing seeds of one shot. Returns {rendered, already_done}. A job whose control is None is
+    drawn from the prompt alone."""
     cand = get_candidate(CANDIDATE)
     renders_path = out / "renders.json"
     renders = _read(renders_path) or {"candidate": cand.key, "label": cand.label, "slug": slug, "images": {}}
@@ -136,12 +190,15 @@ def render_shot(jobs: list[dict], out: Path, slug: str, get_renderer, structure_
         renderer = get_renderer()
         state = get_renderer.__dict__.setdefault("renders", {"n": 0})     # warmup = this load's first render
         vram = bakeoff._vram()
-        pose, depth = structure.load_maps(slug, todo[0]["shot_id"], structure_root)
+        pose, depth = (structure.load_maps(slug, todo[0]["shot_id"], structure_root)
+                       if any(j["control"] is not None for j in todo) else (None, None))
         for job in todo:
-            request = {"prompt": job["prompt"], "negative_prompt": job["negative_prompt"], "seed": job["seed"],
-                       "control": {"kind": job["control"], "strength": job["strength"],
-                                   "images": structure.control_images(job["control"], pose, depth,
-                                                                      cand.both_controls)}}
+            reference = {} if not job.get("reference") else {
+                "character_refs": [Image.open(job["reference"]).convert("RGB")], "reference_box": job["reference_box"]}
+            request = {**reference, "prompt": job["prompt"], "negative_prompt": job["negative_prompt"], "seed": job["seed"],
+                       "control": None if job["control"] is None else {
+                           "kind": job["control"], "strength": job["strength"],
+                           "images": structure.control_images(job["control"], pose, depth, cand.both_controls)}}
             if vram:
                 vram[0]()
             t = time.perf_counter()
@@ -239,17 +296,17 @@ def pick(out: Path, story: dict, seeds: int = SEEDS, shot_ids=None) -> dict:
     for shot in story["shots"]:
         if shot_ids is not None and shot["id"] not in shot_ids:
             continue
-        rows = sorted((dict(g, path=rel(out / r)) for r, g in grades["images"].items() if g["shot_id"] == shot["id"]),
-                      key=lambda g: g["k"])
+        made = renders["images"]
+        rows = sorted((dict(g, path=rel(out / r), control=made[r]["control"], strength=made[r].get("strength"))
+                       for r, g in grades["images"].items() if g["shot_id"] == shot["id"]), key=lambda g: g["k"])
         if len(rows) != seeds:
             raise ValueError(f"{shot['id']}: {len(rows)} graded stills, expected {seeds}")
         best = max(rows, key=lambda g: (g["match"], g["clip_score"], -g["k"]))
         picked = out / "picked" / f"{shot['id']}.png"
         picked.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(bakeoff.resolve_path(best["path"]), picked)
-        any_render = renders["images"][f"stills/{shot['id']}_s0.png"]
         shots_out.append({"shot_id": shot["id"], "beat": shot["beat"], "planned": shot["scale"],
-                          "planned_label": best["planned_label"], "control": any_render["control"],
+                          "planned_label": best["planned_label"], "control": best["control"],
                           "pick": rel(picked), "picked_from": best["path"], "picked_seed": best["seed"],
                           "framing_matched": best["match"], "seeds": rows})
     picks = {"slug": renders["slug"], "candidate": renders["candidate"], "label": renders["label"],
@@ -273,6 +330,22 @@ def _font(size: int):
         return ImageFont.load_default()
 
 
+CONTROL_WORDS = {"both": "depth + pose", "depth": "depth", None: "none"}
+
+
+def by_strength(picks: dict) -> dict:
+    """The same shots and seeds at each control strength: framing matches, mean CLIPScore, and how often it was picked."""
+    rows = [(s, g) for s in picks["shots"] for g in s["seeds"]]
+    out = {}
+    for strength in dict.fromkeys(g["strength"] for _, g in rows):
+        part = [(s, g) for s, g in rows if g["strength"] == strength]
+        out["none" if strength is None else str(strength)] = {
+            "stills": len(part), "framing_matched": sum(g["match"] for _, g in part),
+            "clip_mean": round(statistics.mean(g["clip_score"] for _, g in part), 3),
+            "picked": sum(g["path"] == s["picked_from"] for s, g in part)}
+    return out
+
+
 def contact_sheet(out: Path, picks: dict, thumb_w: int = 336, text_w: int = 440) -> Path:
     """One row per shot: id, planned size, control and the beat; then every seed, the pick boxed in green
     (orange when no seed's framing matched); under each seed what the grader saw and its CLIPScore."""
@@ -293,7 +366,7 @@ def contact_sheet(out: Path, picks: dict, thumb_w: int = 336, text_w: int = 440)
         y = head + i * row_h
         draw.line([(0, y - pad // 2), (width, y - pad // 2)], fill=(210, 210, 210))
         draw.text((gap, y), f"{shot['shot_id']}  {shot['planned']} ({shot['planned_label']})", fill="black", font=big)
-        draw.text((gap, y + 30), f"control: {'depth + pose' if shot['control'] == 'both' else 'depth'}",
+        draw.text((gap, y + 30), f"pick's control: {CONTROL_WORDS[shot['control']]}",
                   fill=(90, 90, 90), font=small)
         for j, line in enumerate(textwrap.wrap(shot["beat"], 54)[:8]):
             draw.text((gap, y + 54 + j * 19), line, fill="black", font=small)
@@ -304,8 +377,9 @@ def contact_sheet(out: Path, picks: dict, thumb_w: int = 336, text_w: int = 440)
                 color = (30, 170, 60) if shot["framing_matched"] else (235, 140, 20)
                 draw.rectangle([x - 4, y - 4, x + thumb_w + 3, y + thumb_h + 3], outline=color, width=5)
             mark = "match" if g["match"] else "miss"
-            draw.text((x, y + thumb_h + 4), f"seed {g['k']}: sees {g['seen']} {g['confidence']:.2f} ({mark}), "
-                                            f"CLIP {g['clip_score']:.1f}", fill="black", font=small)
+            used = "no control" if g["strength"] is None else g["strength"]
+            draw.text((x, y + thumb_h + 4), f"{used}: {g['seen']} {g['confidence']:.2f} ({mark}), CLIP {g['clip_score']:.1f}",
+                      fill="black", font=small)
     path = out / "contact_sheet.jpg"
     sheet.save(path, quality=88)
     return path
@@ -314,30 +388,38 @@ def contact_sheet(out: Path, picks: dict, thumb_w: int = 336, text_w: int = 440)
 # --- the whole step ----------------------------------------------------------------------------
 
 def run_story_stills(store, slug: str = SLUG, seeds: int = SEEDS, smoke: bool = False, renderer_factory=None,
-                     graders=None, device: str | None = None, shot_ids=None, run_tests_first: bool | None = None) -> dict:
+                     graders=None, device: str | None = None, shot_ids=None, run_tests_first: bool | None = None,
+                     name: str = "film", takes=None, sheet: dict | None = None, designs: dict | None = None,
+                     reference: str | Path | None = None) -> dict:
     """Render, grade and pick the stills of one story. Rerun after a disconnect: finished steps are skipped
-    and their files pulled back from the store. Returns the picks summary."""
+    and their files pulled back from the store. Returns the picks summary. A second round gets its own name and
+    takes (see plan), so it never touches the first round's pictures or markers."""
+    seeds = len(takes) if takes else seeds
+    shot_ids = shot_ids if sheet is None else set(sheet)
     from scripts.colab_run import StageRun, run_tests
     from scripts.stills.graders import Graders
 
     device = device or ("cpu" if smoke else "cuda")
-    run = StageRun(store, f"{slug}/stills")
-    run.log(f"=== {slug} stills, one model (smoke={smoke}); {run.restore()} files restored from "
+    run = StageRun(store, f"{slug}/{'stills' if name == 'film' else name}")
+    run.log(f"=== {slug} {'stills' if name == 'film' else name}, one model (smoke={smoke}); {run.restore()} files restored from "
             f"{run.store.describe()}")
     if run_tests_first if run_tests_first is not None else not smoke:
         run_tests(run, TESTS)
     story = load_story(structure.story_path(slug))
-    try:
-        records = structure.load_records(slug)
+    try:                                    # a round drawn from the prompt alone needs no control images
+        records = {} if takes and all(s is None for s, _ in takes) else structure.load_records(slug)
     except FileNotFoundError:
         raise FileNotFoundError(
             f"no control images for {slug!r} in {structure.STRUCTURE_DIR / slug}. Build them on the Mac and "
             f"rebuild the code zip: python -m scripts.stills.structure --slug {slug} --reference-dir "
             "<main checkout>/data/processed/reference --references <main checkout>/stories/<slug>/references.json; "
             "python scripts/colab_bundle.py") from None
-    out = film_dir(slug)
+    out = film_dir(slug, name)
     out.mkdir(parents=True, exist_ok=True)
-    jobs = plan(story, records, seeds=seeds, shot_ids=shot_ids)
+    jobs = plan(story, records, seeds=seeds, shot_ids=shot_ids, takes=takes, sheet=sheet)
+    if reference:                           # one character's picture, acting inside each shot's doll_box
+        jobs = [{**j, "reference": str(reference), "reference_box": sheet[j["shot_id"]]["doll_box"]}
+                if "doll_box" in sheet[j["shot_id"]] else j for j in jobs]      # a shot without her: text only
     cand = get_candidate(CANDIDATE)
     held = {}
 
@@ -345,7 +427,7 @@ def run_story_stills(store, slug: str = SLUG, seeds: int = SEEDS, smoke: bool = 
         if "r" not in held:
             from scripts.stills.renderers import load_renderer
             t = time.perf_counter()
-            held["r"] = (renderer_factory or load_renderer)(cand, device=device, character_reference=False,
+            held["r"] = (renderer_factory or load_renderer)(cand, device=device, character_reference=bool(reference),
                                                            log=run.log)
             run.log(f"{cand.label} loaded in {time.perf_counter() - t:.0f}s")
         return held["r"]
@@ -356,6 +438,8 @@ def run_story_stills(store, slug: str = SLUG, seeds: int = SEEDS, smoke: bool = 
                  lambda sid=sid: render_shot([j for j in jobs if j["shot_id"] == sid], out, slug, get_renderer,
                                              log=run.log),
                  [f"{rel(out)}/stills/{sid}_s*.png", f"{rel(out)}/renders.json"])
+    if designs:
+        run.step("designs", lambda: render_designs(designs, out, get_renderer), [f"{rel(out)}/designs/*"])
     held.clear()
     get_renderer.__dict__.pop("renders", None)
     bakeoff.release()
@@ -373,28 +457,32 @@ def run_story_stills(store, slug: str = SLUG, seeds: int = SEEDS, smoke: bool = 
         renders = _read(out / "renders.json")["images"]
         timed = [r["seconds"] for r in renders.values() if not r.get("warmup")] or [r["seconds"] for r in renders.values()]
         from src.almighty.runlog import save_results
-        save_results(f"stills_{slug}_film", stage="stills", model=cand.label, split=slug,
+        save_results(f"stills_{slug}_{name}", stage="stills", model=cand.label, split=slug,
                      n={"shots": picks["summary"]["shots"], "stills": len(renders)},
-                     metrics={**picks["summary"], "median_seconds_per_still": round(statistics.median(timed), 3),
+                     metrics={**picks["summary"], "by_strength": by_strength(picks),
+                              "median_seconds_per_still": round(statistics.median(timed), 3),
                               "peak_vram_gb": max((r["peak_vram_gb"] for r in renders.values()
                                                    if r.get("peak_vram_gb") is not None), default=None)},
                      code_files=CODE_FILES, seed=bakeoff.BASE_SEED, seconds=time.time() - t0,
                      config={"candidate": cand.key, "mode": MODE, "seeds_per_shot": seeds, "steps": cand.steps,
                              "guidance": cand.guidance, "width": cand.width, "height": cand.height,
-                             "control_strength": cand.default_strength, "rule": PICK_RULE, "smoke": smoke},
+                             "control_strength": cand.default_strength if takes is None else None, "takes": takes, "own_prompts": sorted(sheet or []),
+                             "reference": Path(reference).name if reference else None,
+                             "rule": PICK_RULE, "smoke": smoke},
                      extra={"picks": rel(out / "picks.json"), "contact_sheet": rel(out / "contact_sheet.jpg"),
                             "graders": picks["graders"]})
         return picks["summary"]
 
     summary = run.step("pick", pick_all, [f"{rel(out)}/picks.json", f"{rel(out)}/picked/*.png",
-                                          f"{rel(out)}/contact_sheet.jpg", f"data/outputs/stills_{slug}_film.json"])
+                                          f"{rel(out)}/contact_sheet.jpg", f"data/outputs/stills_{slug}_{name}.json"])
     run.log(f"=== {slug} stills done: {summary}; picks in {rel(out / 'picks.json')}, store {run.store.describe()}")
     return summary
 
 
 # --- CPU smoke run -----------------------------------------------------------------------------
 
-def smoke(workdir: str | Path | None = None, slug: str = SLUG) -> dict:
+def smoke(workdir: str | Path | None = None, slug: str = SLUG, name: str = "film", takes=None, sheet=None,
+          designs=None, reference=None, control_images: bool = True) -> dict:
     """Copy the code and the real story to a temp folder, build control images from a made-up reference,
     run the step twice on a CPU (the second time on a 'fresh runtime') and report what happened."""
     from scripts.stills.colab_stills import _synthetic_reference
@@ -408,16 +496,19 @@ def smoke(workdir: str | Path | None = None, slug: str = SLUG) -> dict:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
     story = load_story(tmp / "stories" / slug / "story.json")
-    refs = _synthetic_reference(tmp / "reference", {slug: story})
-    structure.build(slug, story, refs[slug], reference_dir=tmp / "reference",
-                    out_dir=tmp / "data" / "processed" / "stills" / "structure")
+    if control_images:
+        refs = _synthetic_reference(tmp / "reference", {slug: story})
+        structure.build(slug, story, refs[slug], reference_dir=tmp / "reference",
+                        out_dir=tmp / "data" / "processed" / "stills" / "structure")
     store = tmp / "store"
     ckpt = SHOT_SIZE_CHECKPOINTS[MODE]
     (store / ckpt).parent.mkdir(parents=True, exist_ok=True)
     (store / ckpt).write_bytes(b"not a real checkpoint")
     code = ("from scripts.stills.story_stills import run_story_stills\n"
             "from scripts.stills.renderers import fake_factory\n"
-            f"run_story_stills({str(store)!r}, slug={slug!r}, smoke=True, renderer_factory=fake_factory())\n")
+            f"run_story_stills({str(store)!r}, slug={slug!r}, smoke=True, renderer_factory=fake_factory(), "
+            f"name={name!r}, takes={takes!r}, sheet={sheet!r}, designs={designs!r}, "
+            f"reference={None if reference is None else str(reference)!r})\n")
     env = {**os.environ, "PYTHONPATH": str(tmp), "HF_HUB_OFFLINE": "1"}
     seconds, copied = [], None
     for attempt in (1, 2):
@@ -430,12 +521,13 @@ def smoke(workdir: str | Path | None = None, slug: str = SLUG) -> dict:
         if res.returncode != 0:
             raise RuntimeError(f"smoke run {attempt} failed:\n{res.stdout[-4000:]}\n{res.stderr[-4000:]}")
         copied = copied if copied is not None else (tmp / ckpt).read_bytes() == (store / ckpt).read_bytes()
-    log = (tmp / "runs" / slug / "stills" / "run_log.txt").read_text()
-    second = log.split(f"=== {slug} stills, one model")[-1]
-    out = tmp / "data" / "processed" / "stills" / slug / "film"
+    stage = "stills" if name == "film" else name
+    log = (tmp / "runs" / slug / stage / "run_log.txt").read_text()
+    second = log.split(f"=== {slug} {stage}, one model")[-1]
+    out = tmp / "data" / "processed" / "stills" / slug / name
     return {"workdir": str(tmp), "seconds": seconds, "log": log, "second_run": second,
             "restored_on_rerun": int(second.split("; ")[1].split(" files restored")[0]),
-            "done_markers": sorted(p.name for p in (store / slug / "stills").glob("*.done")),
+            "done_markers": sorted(p.name for p in (store / slug / stage).glob("*.done")),
             "store_files": sorted(p.relative_to(store).as_posix() for p in store.rglob("*") if p.is_file()),
             "picks": json.loads((out / "picks.json").read_text()), "film_dir": str(out),
             "checkpoint_copied": copied}

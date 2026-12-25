@@ -41,6 +41,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 from scripts.animate.ken_burns import DEFAULT_TRAVEL, DEFAULT_ZOOM, crop_windows, prepare_still, render_window
 from scripts.film import music, reel, timeline, voice
+from scripts.film import title as title_over
 
 FFMPEG = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 FFPROBE = shutil.which("ffprobe") or "/opt/homebrew/bin/ffprobe"
@@ -67,6 +68,7 @@ class FilmConfig:
     music_seed: int = 5
     lead_in_s: float = timeline.LEAD_IN_S
     line_gap_s: float = timeline.LINE_GAP_S
+    line_at: dict = field(default_factory=dict)   # {shot id: seconds into the shot its first line starts}, else lead_in_s
     mix_peak_db: float = -1.0
     crf: int = 18
     slate: bool = False
@@ -74,11 +76,18 @@ class FilmConfig:
     score_path: str | None = None       # a music file (the shoot's generated cue) in place of the code score
     effects_rms_db: float = -30.0       # each shot's sound effects, RMS over the shot (lines sit at -20)
     effects_max_boost_db: float = 6.0   # a near-silent effects track is room tone; never pump it up more than this
+    duck_db: float = music.DUCK_DB      # how far the music dips under a line
+    duck_release_s: float = music.RELEASE_S     # and how slowly it comes back
     effects_duck: float = 0.5           # effects dip under a line by this fraction of the music's duck, in dB
     kicker: str = "ALMIGHTY STEVEN PRESENTS"
     open_sub: str = ""
     close_title: str = "The End"
     close_credit: str = ""
+    cards: bool = True                  # False: no reel cards, the film fades in from black and out to black
+    fade_out_s: float | None = None     # the last picture into the closing card or black; default card_dissolve_s
+    title_over: str = ""                # a shot id: the title is written over this shot (scripts/film/title.py)
+    title_at_s: float = 0.5
+    title_hold_s: float = 3.5
 
 
 # --- pictures ------------------------------------------------------------------------------------
@@ -300,8 +309,9 @@ def effects_track(effects, n: int, cfg: FilmConfig, sr: int = voice.SR) -> tuple
 
 
 def build_mix(cues, lines, total_s: float, open_end_s: float, close_start_s: float, cfg: FilmConfig,
-              sr: int = voice.SR, effects=()) -> tuple[np.ndarray, dict]:
-    """cues[i] and lines[i] are the same spoken line. Returns (mono mix, level report)."""
+              sr: int = voice.SR, effects=(), spots=()) -> tuple[np.ndarray, dict]:
+    """cues[i] and lines[i] are the same spoken line. spots = [(start_s, audio)]: single sounds placed by hand at their own
+    level (a snip, a phone ringing). Returns (mono mix, level report)."""
     n = int(round(total_s * sr))
     vox = np.zeros(n)
     for cue, ln in zip(cues, lines):
@@ -326,9 +336,14 @@ def build_mix(cues, lines, total_s: float, open_end_s: float, close_start_s: flo
     target = 10 ** ((voice.LINE_RMS_DB - music.MUSIC_UNDER_VOICE_DB) / 20)
     scene_rms = float(np.sqrt(np.mean(scene ** 2))) if len(scene) else 0.0
     bed = bed * (target / scene_rms if scene_rms > 0 else 1.0)
-    gain = music.duck_gain(vox, sr)
+    gain = music.duck_gain(vox, sr, depth_db=cfg.duck_db, release_s=cfg.duck_release_s)
     ducked = music.fade(bed * gain, sr, in_s=0.05, out_s=1.5)
     fx, fx_rows = effects_track(effects, n, cfg, sr)
+    for start_s, audio in spots:
+        i = int(round(start_s * sr))
+        j = min(n, i + len(audio))
+        if i < n:
+            fx[i:j] += audio[: j - i]
     mix = vox + ducked + fx * gain ** cfg.effects_duck
     peak = float(np.max(np.abs(mix))) if n else 0.0
     limit = 10 ** (cfg.mix_peak_db / 20)
@@ -337,7 +352,7 @@ def build_mix(cues, lines, total_s: float, open_end_s: float, close_start_s: flo
         trim_db = voice.db(limit / peak)
         mix = mix * (limit / peak)
 
-    voiced = gain < 10 ** (-(music.DUCK_DB - 1.0) / 20)        # samples where the duck is within 1 dB of full depth
+    voiced = gain < 10 ** (-(cfg.duck_db - 1.0) / 20)        # samples where the duck is within 1 dB of full depth
     report = {
         "line_rms_dbfs_target": voice.LINE_RMS_DB,
         "voice_active_rms_dbfs": round(voice.db(voice.active_rms(vox, sr)), 2) if np.any(vox) else None,
@@ -345,7 +360,7 @@ def build_mix(cues, lines, total_s: float, open_end_s: float, close_start_s: flo
         "music_scene_rms_dbfs_unducked": round(rms_db(bed[int(open_end_s * sr): int(close_start_s * sr)]), 2),
         "music_rms_dbfs_under_voice_before_duck": round(rms_db(bed[voiced]), 2) if voiced.any() else None,
         "music_rms_dbfs_under_voice_after_duck": round(rms_db((bed * gain)[voiced]), 2) if voiced.any() else None,
-        "duck_depth_db_setting": music.DUCK_DB,
+        "duck_depth_db_setting": cfg.duck_db,
         "duck_seconds_at_full_depth": round(float(voiced.sum()) / sr, 2),
         "mix_peak_dbfs_before_trim": round(voice.db(peak), 2) if peak > 0 else None,
         "mix_trim_db": round(trim_db, 2),
@@ -389,9 +404,11 @@ def _voice_for(story: dict, speaker: str) -> tuple[str, str | None]:
 
 def make_film(story: dict, pictures: dict, out_path: Path, work_dir: Path, cfg: FilmConfig | None = None, *,
               transitions: dict[str, str] | None = None, synth=voice.synthesize_line,
-              card_renderer=reel.render_card, effects: dict | None = None) -> dict:
+              card_renderer=reel.render_card, effects: dict | None = None, treat=None, spots=(), ambience=None) -> dict:
     """Cut the story's shots into one MP4 at out_path. pictures[shot_id] is a clip path, a still path,
     a PIL image or an RGB array. transitions[shot_id] = "dissolve" overrides a shot's transition_in.
+    treat(shot, line, audio) -> audio changes how a finished line sounds (room, phone); its timing stays the spoken length.
+    spots = [{"shot_id", "at_s", "audio"}]: single sounds, timed inside their shot.
     Returns a report (layout, lines, overruns, levels, output probe)."""
     cfg = cfg or FilmConfig()
     t0 = time.time()
@@ -412,6 +429,8 @@ def make_film(story: dict, pictures: dict, out_path: Path, work_dir: Path, cfg: 
             name, gender = _voice_for(story, line["speaker"])
             la = synth(line["text"], name, work_dir / "voice", gender=gender, offline=cfg.offline)
             sl = voice.prepare_line(la)
+            if treat:
+                sl.audio = treat(s, line, sl.audio)
             spoken[(s["id"], i)] = sl.spoken_s
             prepared.append(sl)
             line_rows.append({"engine": sl.engine, "voice": sl.voice, "story_voice": name, "file_s": round(sl.file_s, 3),
@@ -422,20 +441,21 @@ def make_film(story: dict, pictures: dict, out_path: Path, work_dir: Path, cfg: 
     for s in shots:
         how = transitions.get(s["id"], s.get("transition_in", "cut"))
         items.append((s["id"], "shot", float(s["duration_s"]), cfg.shot_dissolve_s if how == "dissolve" else 0.0))
-    items.append(("close", "card", cfg.close_s, cfg.card_dissolve_s))
+    items.append(("close", "card", cfg.close_s, cfg.card_dissolve_s if cfg.fade_out_s is None else cfg.fade_out_s))
     items[1] = (items[1][0], items[1][1], items[1][2], cfg.card_dissolve_s)
     segs = timeline.layout(items, cfg.fps)
-    cues = timeline.schedule_lines(segs, shots, spoken, cfg.fps, lead_in_s=cfg.lead_in_s, line_gap_s=cfg.line_gap_s)
+    cues = timeline.schedule_lines(segs, shots, spoken, cfg.fps, lead_in_s=cfg.lead_in_s, line_gap_s=cfg.line_gap_s,
+                                   line_at=cfg.line_at)
     by_key = {g.key: g for g in segs}
     total_s = timeline.total_frames(segs) / cfg.fps
     open_end_s, close_start_s = by_key["open"].end / cfg.fps, by_key["close"].start / cfg.fps
 
     # 3. cards
     title = story.get("title", "Untitled")
-    open_card = card_renderer(reel.card_params("open", title=title, kicker=cfg.kicker, sub=cfg.open_sub,
+    open_card = cfg.cards and card_renderer(reel.card_params("open", title=title, kicker=cfg.kicker, sub=cfg.open_sub,
                                                seconds=cfg.open_s, fade_in_s=0.4), work_dir / "reel",
                               fps=cfg.fps, size=cfg.size)
-    close_card = card_renderer(reel.card_params("close", title=cfg.close_title, sub=cfg.close_credit,
+    close_card = cfg.cards and card_renderer(reel.card_params("close", title=cfg.close_title, sub=cfg.close_credit,
                                                 seconds=cfg.close_s, fade_out_s=0.8, grain=0.3), work_dir / "reel",
                                fps=cfg.fps, size=cfg.size)
 
@@ -448,13 +468,19 @@ def make_film(story: dict, pictures: dict, out_path: Path, work_dir: Path, cfg: 
                               voice.decode(Path(effects[s["id"]]))))
             except Exception:           # an unreadable effects file: the shot plays without effects
                 pass
-    mix, levels = build_mix(cues, prepared, total_s, open_end_s, close_start_s, cfg, effects=fx_in)
+    placed = [(by_key[x["shot_id"]].start / cfg.fps + x["at_s"], x["audio"]) for x in spots]
+    if ambience:                        # sound that runs on under the cuts: ambience({shot id: (start_s, end_s)}, total_s)
+        spans = {s["id"]: (by_key[s["id"]].start / cfg.fps, by_key[s["id"]].end / cfg.fps) for s in shots}
+        placed.append((0.0, ambience(spans, total_s)))
+    mix, levels = build_mix(cues, prepared, total_s, open_end_s, close_start_s, cfg, effects=fx_in, spots=placed)
     wav = write_wav(mix, work_dir / "mix.wav")
 
     # 5. picture and mux
     sources, shot_rows = {}, []
-    sources["open"] = video_frames(open_card, by_key["open"].frames, cfg.size, cfg.fps)
-    sources["close"] = video_frames(close_card, by_key["close"].frames, cfg.size, cfg.fps)
+    black = np.zeros((cfg.size[1], cfg.size[0], 3), np.uint8)
+    for key, card in (("open", open_card), ("close", close_card)):
+        sources[key] = (video_frames(card, by_key[key].frames, cfg.size, cfg.fps) if card
+                        else (black for _ in range(by_key[key].frames)))
     for s in shots:
         g = by_key[s["id"]]
         try:
@@ -462,6 +488,8 @@ def make_film(story: dict, pictures: dict, out_path: Path, work_dir: Path, cfg: 
         except Exception as e:          # an unreadable clip or still: the film is still made, on a card
             frames, info = shot_source(shot_card(s, cfg.size), s, g.frames, cfg)
             info = {**info, "picture": "card", "fallback_reason": f"{type(e).__name__}: {e}"[:200]}
+        if cfg.title_over == s["id"]:
+            frames = title_over.titled(frames, title_over.Title(title, cfg.size), cfg.fps, cfg.title_at_s, cfg.title_hold_s)
         sources[s["id"]] = frames
         shot_rows.append({"shot_id": s["id"], "planned_s": float(s["duration_s"]), "frames": g.frames,
                           "held_s": round(g.frames / cfg.fps, 3), "start_s": round(g.start / cfg.fps, 3),
@@ -530,6 +558,15 @@ def pictures_from_dir(story: dict, folder: Path, size: tuple[int, int]) -> tuple
     return pictures, sources
 
 
+def line_times(text: str, story: dict) -> dict[str, float]:
+    """"S01_03=1.5,S01_11=2" -> {"S01_03": 1.5, "S01_11": 2.0}; a shot without a line is a typo, so it raises."""
+    times = {k.strip(): float(v) for k, v in (part.split("=") for part in text.split(",") if part.strip())}
+    silent = set(times) - {s["id"] for s in story["shots"] if s.get("lines")}
+    if silent:
+        raise ValueError(f"no spoken line in {sorted(silent)}")
+    return times
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser(description="Cut a story's scene: voice, music, reel open and close.")
@@ -538,6 +575,7 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--work-dir", type=Path, help="voice, reel and mix cache; default <out folder>/<out name>_work")
     ap.add_argument("--dissolve", default="", help="comma-separated shot ids that dissolve in (time passes)")
+    ap.add_argument("--line-at", default="", help="when a shot's first line starts, in seconds into the shot: S01_03=1.5,S01_11=2")
     ap.add_argument("--mood", default="upbeat", choices=sorted(music.MOODS))
     ap.add_argument("--credit", default="", help="line under The End")
     ap.add_argument("--offline", action="store_true", help="macOS say instead of edge-tts")
@@ -548,7 +586,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     story = json.loads(a.story.read_text())
     cfg = FilmConfig(mood=a.mood, offline=a.offline, close_credit=a.credit,
-                     score_path=str(a.score) if a.score else None)
+                     score_path=str(a.score) if a.score else None, line_at=line_times(a.line_at, story))
     pictures, sources = pictures_from_dir(story, a.pictures, cfg.size)
     work = a.work_dir or a.out.with_name(a.out.stem + "_work")
     transitions = {x.strip(): "dissolve" for x in a.dissolve.split(",") if x.strip()}

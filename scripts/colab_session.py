@@ -2,7 +2,7 @@
 Running everything in ONE Colab A100 session without wasting it.
 
   require_a100()        stop at once if the runtime is not an A100 (training notebooks)
-  require_gpu(min_gb)   stop at once if the GPU has less memory than that (the shoot: A100 or G4)
+  require_gpu(min_gb)   stop at once if the GPU has less memory than that (the shoot: L4, A100 or G4)
   status()              GPU memory, disk, elapsed time, printed between steps
   free_gpu()            drop loaded models so the next stage gets the whole GPU
   clear_model_cache()   delete downloaded weights a finished stage no longer needs (disk)
@@ -32,18 +32,32 @@ def require_a100() -> str:
     return name
 
 
-def require_gpu(min_gb: float = 40.0) -> str:
+def gpu_gb() -> float | None:
+    """Total memory of the first GPU in GB, or None without one."""
+    try:
+        import torch
+    except ImportError:
+        return None
+    return torch.cuda.get_device_properties(0).total_memory / 1e9 if torch.cuda.is_available() else None
+
+
+def require_gpu(min_gb: float = 22.0, pair_gb: float | None = None) -> str:
     """Stop at once unless the GPU has at least min_gb of memory. The shoot needs memory, not a brand:
-    an A100 (40 or 80 GB) or a G4 (Colab's newest card, ~96 GB, inferred) both pass; L4 and T4 do not.
-    The training notebooks keep require_a100 so their timings stay comparable."""
+    an L4 (~24 GB), an A100 or a G4 pass; a T4 (~16 GB), which Colab hands out by itself when the card
+    asked for is busy, does not. pair_gb also accepts two cards of at least that much each (Kaggle's pair of
+    T4s, 14: the video model is split over both). The training notebooks keep require_a100 so their timings
+    stay comparable."""
     import torch
     if not torch.cuda.is_available():
-        raise RuntimeError("No GPU. Runtime -> Change runtime type -> A100 or G4 GPU.")
+        raise RuntimeError("No GPU. Runtime -> Change runtime type -> L4, A100 or G4 GPU.")
     name = torch.cuda.get_device_name(0)
     total_gb = torch.cuda.get_device_properties(0).total_memory / 1e9
     if total_gb < min_gb:
+        cards = [torch.cuda.get_device_properties(i).total_memory / 1e9 for i in range(torch.cuda.device_count())]
+        if pair_gb and sum(gb >= pair_gb for gb in cards) >= 2:
+            return f"{len(cards)}x {name}, {total_gb:.1f} GB each"
         raise RuntimeError(f"This session has {name} with {total_gb:.1f} GB; the shoot needs at least "
-                           f"{min_gb:.0f} GB. Switch the runtime type to A100 or G4 and rerun.")
+                           f"{min_gb:.0f} GB. Switch the runtime type to L4, A100 or G4 and rerun.")
     return f"{name}, {total_gb:.1f} GB"
 
 

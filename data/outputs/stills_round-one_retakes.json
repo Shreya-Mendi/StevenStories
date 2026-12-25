@@ -1,0 +1,90 @@
+{
+  "stage": "stills",
+  "model": "Animagine XL 4.0 + xinsir ControlNet Union ProMax",
+  "split": "round-one",
+  "n": {
+    "shots": 12,
+    "stills": 48
+  },
+  "metrics": {
+    "shots": 12,
+    "framing_matched": 11,
+    "seeds_with_framing_match": 36,
+    "mean_clip_picked": 23.19,
+    "mean_clip_all": 20.687,
+    "by_strength": {
+      "none": {
+        "stills": 24,
+        "framing_matched": 17,
+        "clip_mean": 20.563,
+        "picked": 8
+      },
+      "0.5": {
+        "stills": 24,
+        "framing_matched": 19,
+        "clip_mean": 20.811,
+        "picked": 4
+      }
+    },
+    "median_seconds_per_still": 41.271,
+    "peak_vram_gb": 8.33
+  },
+  "config": {
+    "candidate": "animagine_xl_4",
+    "mode": "anime",
+    "seeds_per_shot": 4,
+    "steps": 28,
+    "guidance": {
+      "guidance_scale": 5.0
+    },
+    "width": 1344,
+    "height": 768,
+    "control_strength": null,
+    "takes": [
+      [
+        null,
+        0
+      ],
+      [
+        null,
+        1
+      ],
+      [
+        0.5,
+        0
+      ],
+      [
+        0.5,
+        1
+      ]
+    ],
+    "rule": "framing first (anime shotcheck ResNet-50, 3 classes, equal to the planned close/medium/wide), then CLIPScore of the still against the beat; no framing match -> best CLIPScore, flagged",
+    "smoke": false
+  },
+  "seed": 540,
+  "seconds": 2132.56,
+  "git_commit": null,
+  "code_sha256": "2952869cc6d92bb0a6f7b1e7fc108050bead1c121f995fa3689999e007f60543",
+  "code_files": [
+    "scripts/stills/graders.py",
+    "scripts/stills/models.py",
+    "scripts/stills/prompts.py",
+    "scripts/stills/renderers.py",
+    "scripts/stills/story_stills.py",
+    "scripts/stills/structure.py"
+  ],
+  "python": "3.13.16",
+  "created": "2026-12-25T00:28:10+0000",
+  "picks": "data/processed/stills/round-one/retakes/picks.json",
+  "contact_sheet": "data/processed/stills/round-one/retakes/contact_sheet.jpg",
+  "graders": {
+    "clip": "openai/clip-vit-large-patch14",
+    "shot_size": {
+      "anime": {
+        "checkpoint": "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
+        "sha256": "9dc18d3d3df13309886facaf6102f1588fc755d6f5fa1e3ba86a88d3f4ad91ba"
+      }
+    },
+    "people": []
+  }
+}

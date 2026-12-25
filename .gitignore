@@ -50,4 +50,29 @@ data/outputs/figures/reference_*.jpg
 
 # Generated audio and video (animatics, scenes, films): large, regenerated from code
 data/outputs/media/
+# the shoot's sound and video files; their recipes and settings are committed
+stories/*/music/*.wav
+stories/*/voices/*.wav
+stories/*/effects/*.wav
+stories/*/clips/*.mp4
 .venv-voice/
+
+# LaTeX build files (the PDFs are committed)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.nav
+paper/*.snm
+paper/*.toc
+paper/*.vrb
+slides/*.aux
+slides/*.bbl
+slides/*.blg
+slides/*.log
+slides/*.out
+slides/*.nav
+slides/*.snm
+slides/*.toc
+slides/*.vrb

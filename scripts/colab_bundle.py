@@ -22,11 +22,12 @@ INCLUDE = ["scripts", "src", "tests", "notebooks", "docs", "setup.py", "requirem
            # the round-one story, and the control images built on the Mac by scripts.stills.structure.
            # Control images are pose skeletons and depth maps only: no trailer pixel is ever bundled.
            "models/shotcheck_resnet50_full.pt", "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
-           "stories/round-one", "data/processed/stills/structure"]
+           "stories/round-one", "stories/round-one-pickups", "data/processed/stills/structure"]
 # The graders are optional here: when a checkpoint is not in the zip, the stills code pulls it from the
 # Hugging Face store (story_stills.fetch_from_store) and checks its sha256.
 STILLS_REQUIRED = {"data/processed/stills/structure"}
 SKIP_PARTS = {"__pycache__", ".pytest_cache"}
+SKIP_SUFFIXES = {".mp4", ".wav"}            # clips and sounds already made: no run reads them back from the zip
 
 
 def main(checkpoints: bool = True) -> Path:
@@ -43,7 +44,7 @@ def main(checkpoints: bool = True) -> Path:
                                         "`python -m scripts.stills.structure --slug eval` and `--slug round-one`)")
             files = [p] if p.is_file() else sorted(f for f in p.rglob("*") if f.is_file())
             for f in files:
-                if SKIP_PARTS & set(f.parts) or (not checkpoints and f.suffix == ".pt"):
+                if SKIP_PARTS & set(f.parts) or f.suffix in SKIP_SUFFIXES or (not checkpoints and f.suffix == ".pt"):
                     continue
                 z.write(f, Path("almighty-steven") / f.relative_to(ROOT))
                 n += 1

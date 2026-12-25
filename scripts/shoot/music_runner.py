@@ -18,7 +18,9 @@ def main(job_path: str) -> None:
     job = json.loads(Path(job_path).read_text())
     out = Path(job["out_dir"])
     t0 = time.time()
-    pipe = ACEStepPipeline(checkpoint_dir=job["weights"], dtype="bfloat16", torch_compile=False, cpu_offload=False)
+    # One T4 holds the 8.3 GB of bf16 weights. offload keeps only the part in use on the card (the model's own option).
+    pipe = ACEStepPipeline(checkpoint_dir=job["weights"], dtype="bfloat16", torch_compile=False,
+                           cpu_offload=job.get("offload", False))
     load_s = time.time() - t0
     brief, cues = job["brief"], []
     for seed in job["seeds"]:

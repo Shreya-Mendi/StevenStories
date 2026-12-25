@@ -1,0 +1,58 @@
+{
+  "stage": "stills",
+  "model": "Animagine XL 4.0 + xinsir ControlNet Union ProMax",
+  "split": "round-one",
+  "n": {
+    "shots": 12,
+    "stills": 48
+  },
+  "metrics": {
+    "shots": 12,
+    "framing_matched": 10,
+    "seeds_with_framing_match": 35,
+    "mean_clip_picked": 23.145,
+    "mean_clip_all": 20.692,
+    "median_seconds_per_still": 43.99,
+    "peak_vram_gb": 8.33
+  },
+  "config": {
+    "candidate": "animagine_xl_4",
+    "mode": "anime",
+    "seeds_per_shot": 4,
+    "steps": 28,
+    "guidance": {
+      "guidance_scale": 5.0
+    },
+    "width": 1344,
+    "height": 768,
+    "control_strength": 1.0,
+    "rule": "framing first (anime shotcheck ResNet-50, 3 classes, equal to the planned close/medium/wide), then CLIPScore of the still against the beat; no framing match -> best CLIPScore, flagged",
+    "smoke": false
+  },
+  "seed": 540,
+  "seconds": 2253.16,
+  "git_commit": null,
+  "code_sha256": "a7cfade47889495db41dad258cf11e7be1e1db8259d1b74dbd008e25c6f50ce9",
+  "code_files": [
+    "scripts/stills/graders.py",
+    "scripts/stills/models.py",
+    "scripts/stills/prompts.py",
+    "scripts/stills/renderers.py",
+    "scripts/stills/story_stills.py",
+    "scripts/stills/structure.py"
+  ],
+  "python": "3.13.16",
+  "created": "2026-12-24T23:16:02+0000",
+  "picks": "data/processed/stills/round-one/film/picks.json",
+  "contact_sheet": "data/processed/stills/round-one/film/contact_sheet.jpg",
+  "graders": {
+    "clip": "openai/clip-vit-large-patch14",
+    "shot_size": {
+      "anime": {
+        "checkpoint": "models/shotcheck_anime_resnet50_full_la_lr9e-05.pt",
+        "sha256": "9dc18d3d3df13309886facaf6102f1588fc755d6f5fa1e3ba86a88d3f4ad91ba"
+      }
+    },
+    "people": []
+  }
+}

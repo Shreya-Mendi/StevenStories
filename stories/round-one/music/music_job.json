@@ -1,0 +1,17 @@
+{
+  "weights": "/content/shoot/sound/music_weights",
+  "brief": {
+    "prompt": "film score, solo piano, soft strings, warm, gentle, bittersweet, slow tempo, 68 bpm, instrumental",
+    "lyrics": "[instrumental]",
+    "audio_duration": 56.0,
+    "tone": "Quiet and dry-humored: a stoic man slowly melting, warm and funny with a bittersweet snip at the end."
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "out_dir": "/tmp/almighty-steven/stories/round-one/music",
+  "steps": 60,
+  "guidance_scale": 15.0
+}

@@ -1,0 +1,457 @@
+{
+  "model": "deep_learning",
+  "split": "test",
+  "confidence_from": "classical boundary probability",
+  "boundary": {
+    "false_positive": [
+      {
+        "film": "Titanic_1997",
+        "i": 2,
+        "p_boundary": 0.999,
+        "classical_same": true,
+        "context": [
+          "  BLACKNESS",
+          "  Then two faint lights appear, close together... growing brighter. They resolve into two DEEP SUBMERSIBLES, free-falling toward us like express elevators. One is ahead of the other, and passes close en",
+          "> on one of the falling submersibles, called MIR ONE, right up to its circular viewport to see the occupants. INSIDE, it is a cramped seven foot sphere, crammed with equipment. ANATOLY MIKAILAVICH, the ",
+          "  A pale, dead-flat lunar landscape. It gets brighter, lit from above, as MIR ONE enters FRAME and drops to the seafloor in a downblast from its thrusters. It hits bottom after its two hour free-fall wi"
+        ]
+      },
+      {
+        "film": "Her_2013",
+        "i": 1082,
+        "p_boundary": 0.999,
+        "classical_same": true,
+        "context": [
+          "  SAMANTHA: \"I am.\"",
+          "  MONTAGE",
+          "> Montage of Theodore and Samantha's life together: - Theodore walking to work (Day) - At home, hanging out on the balcony (Dusk) - Viewing an outdoor art installation of a 747 balanced on it's nose (Da",
+          "  Theodore and Paul are walking along a bluff in Catalina, overlooking the ocean."
+        ]
+      },
+      {
+        "film": "Taxi Driver_1976",
+        "i": 3,
+        "p_boundary": 0.999,
+        "classical_same": true,
+        "context": [
+          "  END CREDITS",
+          "  TRAVIS BICKLE, age 26, lean, hard, the consummate loner. On the surface he appears good-looking, even handsome; he has a quiet steady look and a disarming smile which flashes from nowhere, lighting up",
+          "> sign above driveway reads, \"Taxi Enter Here\". Yellow cabs scuttle in and out. It is WINTER, snow is piled on the curbs, the wind is howling. INSIDE GARAGE are parked row upon row of multi-colored taxi",
+          "  Lettering on ajar door reads: PERSONAL OFFICE Marvis Cab Company Blue and White Cab Co. Acme Taxi Dependable Taxi Services JRB Cab Company Speedo Taxi Service SOUND of office busywork: shuffling, typi"
+        ]
+      },
+      {
+        "film": "John Wick_2014",
+        "i": 214,
+        "p_boundary": 0.999,
+        "classical_same": true,
+        "context": [
+          "  a pair of police cars round the corner- -and overhead, the helicopter banks, its sights set on the Mustang.",
+          "  BEGIN S BETWEEN INTERIORS AND EXTERIORS OF THE VEHICLES",
+          "> John leads the cops further and further into the city...... with traffic growing heavier with every block...... and yet John maintains his speed- -driving down narrow service alleys with reckless aban",
+          "  END S"
+        ]
+      },
+      {
+        "film": "Taxi Driver_1976",
+        "i": 743,
+        "p_boundary": 0.999,
+        "classical_same": true,
+        "context": [
+          "  HIPPIE HOOKER: \"Hey cabbie! You comin' or goin'?\"",
+          "  TRAVIS quickly turns his face away from her in a combination of shock, embarrassment and revulsion. He is the child caught with his hand in the cookie jar. The very presence of this crassly, openly se",
+          "> A HOT JUNE DAY. TRAVIS ' taxi, the \"Off Duty\" sign on, is parked against the curb somewhere in HARLEM. WHITE COPS, SECRET SERVICE MEN and REPORTERS, punctuate the otherwise BLACK CROWDS which walk to ",
+          "  A BLOCK AWAY, PALANTINE stands on a platform outside his uptown campaign headquarters. On the platform sit an array of BLACK DIGNITARIES. Nearby we recognize the SECRET SERVICE MAN TRAVIS spoke to at "
+        ]
+      },
+      {
+        "film": "Titanic_1997",
+        "i": 1563,
+        "p_boundary": 0.999,
+        "classical_same": true,
+        "context": [
+          "  They leave him, walking forward along the deck. Hartley puts his violin to his chin and bows the first notes of \"Nearer My God to Thee\". One by one the band memebers turn, hearing the lonely melody. W",
+          "  THE HYMN PLAYS OVER THE FOLLOWING SEQUENCE",
+          "> 237 A seaman pulls off his lifebelt and catches up to Captain Smith as he walks to the bridge. He proffers it, but Smith seems to stare through him. Without a word he turns and goes onto the bridge. H",
+          "  242 IN A we see a wave travel up the boat deck as the bridge house sinks into the water. 243 ON THE PORT SIDE Collapsible B is picked up by water. Working frantically, the men try to detach it from th"
+        ]
+      },
+      {
+        "film": "Taxi Driver_1976",
+        "i": 1040,
+        "p_boundary": 0.999,
+        "classical_same": true,
+        "context": [
+          "  past red flashing lights, running POLICEMEN and parked police cars -- to the ongoing nightlife of the Lower East Side, curious but basically unconcerned, looking then heading its own way.",
+          "  It is EARLY FALL. The trees are losing their leaves.",
+          "> SLOW across INT. APARTMENT. Room appears pretty much the same, although there is a new portable TV and an inexpensive easy chair. VISUAL: TRACK begins at table and works across the room to the mattres",
+          "  IRIS' FATHER: \"Dear Mr. Bickle, I ca n't say how happy Mrs. Steensma and I were to hear that you are well and recuperating. We tried to visit you at the hospital when we were in New York to pick up Ir"
+        ]
+      },
+      {
+        "film": "Taxi Driver_1976",
+        "i": 629,
+        "p_boundary": 0.998,
+        "classical_same": true,
+        "context": [
+          "  TRAVIS: \"Damn, damn.\"",
+          "  TRAVIS bends over in the chair and places his head in his hands, despairing of himself.",
+          "> About 1 a.m. TRAVIS pulls his cab behind a line of empty taxis parked outside the Bellmore Cafeteria, a cabbie hangout on Park Avenue South. He locks his cab and walks past the line of taxis. He sides",
+          "  WIZARD: \"You know Eddie, he's the new hippie kid in our group, long hair...\""
+        ]
+      }
+    ],
+    "false_negative": [
+      {
+        "film": "Indiana Jones and the Last Crusade_1989",
+        "i": 746,
+        "p_boundary": 0.001,
+        "classical_same": true,
+        "context": [
+          "  HENRY: \"What?\"",
+          "  BRODY: \"But do n't you see? The pen is mightier than the sword.\"",
+          "> BRODY: \"Look what you didl\"",
+          "  HENRY: \"It's war.\""
+        ]
+      },
+      {
+        "film": "Knives Out_2019",
+        "i": 1421,
+        "p_boundary": 0.001,
+        "classical_same": true,
+        "context": [
+          "  Marta holding Fran on the floor, her dying words",
+          "  FRAN: \"you... did this...\"",
+          "> MARTA: \"She didn't say \"you did this,\" she wasn't talking about me, she said\"",
+          "  Exact same moment but this time we hear"
+        ]
+      },
+      {
+        "film": "Austin Powers: International Man of Mystery_1997",
+        "i": 456,
+        "p_boundary": 0.001,
+        "classical_same": true,
+        "context": [
+          "  Austin breaks free of the charm bracelet/garotte, grabs Patty O'Brien's head, and pulls it between his legs so that it hovers above the toilet bowl.",
+          "  AUSTIN: \"Who does Number Two work for?\"",
+          "> TEXAN: \"That's right! Show that turd who's boss!\"",
+          "  AUSTIN: \"Who does Number Two work for?\""
+        ]
+      },
+      {
+        "film": "Indiana Jones and the Last Crusade_1989",
+        "i": 341,
+        "p_boundary": 0.001,
+        "classical_same": true,
+        "context": [
+          "  INDY: \"What do you know about this place?\"",
+          "  ELSA: \"I know the Brunwalds are famous art collectors.\"",
+          "> ELSA: \"What are you going to do?\"",
+          "  INDY: \"Do n't know. Think of something. He glances up to the beret ELSA is wearing. She reaches up and adjusts it.\""
+        ]
+      },
+      {
+        "film": "The Internship_2013",
+        "i": 224,
+        "p_boundary": 0.001,
+        "classical_same": true,
+        "context": [
+          "  Joe sits at a desktop PC with a chunky monitor and big block processor. It's probably only five years old but it looks completely ancient. His browser's open to GOOGLE. Joe types: \"sales jobs ohio\" in",
+          "  JOE: \"No.\"",
+          "> JOE: \"No.\"",
+          "  HTML."
+        ]
+      },
+      {
+        "film": "500 Days of Summer_2009",
+        "i": 920,
+        "p_boundary": 0.001,
+        "classical_same": true,
+        "context": [
+          "  TOM: \"No, I will. That's fine.\"",
+          "  SUMMER: \"Ok. A few more silent beats. Something's in the air.\"",
+          "> TOM: \"Hey. He goes to hug her. He hugs her. It's unclear if she hugs back.\"",
+          "  TOM: \"Hey Sum, it's just a movie.\""
+        ]
+      },
+      {
+        "film": "The Theory of Everything_2014",
+        "i": 419,
+        "p_boundary": 0.001,
+        "classical_same": true,
+        "context": [
+          "  More knocks.",
+          "  JANE: \"STEPHEN? Let me in. Please. Please let me in.\"",
+          "> STEPHEN: \"Go away!\"",
+          "  JANE: \"Are you going to talk about this or not?\""
+        ]
+      },
+      {
+        "film": "Real Genius_1985",
+        "i": 1386,
+        "p_boundary": 0.001,
+        "classical_same": true,
+        "context": [
+          "  MITCH: \"Not yet. Have you been touching yourself?\"",
+          "  KENT: \"Yes. I mean, no.\"",
+          "> MITCH: \"Good, Kent. Dad, my father, you know, God, wants to show you something.\"",
+          "  KENT: \"Why? I mean, what?\""
+        ]
+      }
+    ]
+  },
+  "int_ext": [
+    {
+      "confusion": "INT -> EXT",
+      "count": 2526,
+      "shared_with_classical": 1133,
+      "examples": [
+        {
+          "film": "Game 6_2005",
+          "scene": 96,
+          "classical_same": true,
+          "text": "Shock and dread. MATTHEW: \"It's all right. It's a tie game. We can still win it next inning.\" Nicky drinks his stinger. BAR CROWD: \"Mookie, Mookie, Mookie, Mookie!\" TOYOTA: \"This is the time. Trust in people. Believe in life. Faith is hard work. Do n't give in. Do n't give up.\" MATTHEW: \"Life is true.\" NICKY: \"Life is real.\" TOYOTA: \"Trust your team.\" TV SCREEN Stanley delivers to Wilson. Sound fa"
+        },
+        {
+          "film": "Entrapment_1999",
+          "scene": 177,
+          "classical_same": true,
+          "text": "The station clock ticks to 6:35. The station is completely deserted except for Gin, who is sitting on a platform seat watching the clock. No Mac. Gin's eyes fill with tears. We know what it means if he's late. But she is determined to give him a few more minutes. It's 6:40. There's scuffing on the pavement behind her. She turns. It's Mac! She leaps up, joyful, runs to him. He's walking stiffly tow"
+        },
+        {
+          "film": "The Farewell_2019",
+          "scene": 94,
+          "classical_same": false,
+          "text": "Billi tries to console Hao Hao. They can't communicate, but it's a tender moment."
+        },
+        {
+          "film": "Colette_2018",
+          "scene": 40,
+          "classical_same": false,
+          "text": "WILLY: \"That's 153 plus 278 plus 34 plus 106 for your hats... That makes it 571. For one month, Lotte...\" LOTTE: \"Do you want me to look cheap?\" Willy is with the voluptuous LOTTE KINCELER. Between them the damning evidence: an accounting ledger. WILLY: \"But for that money I could be laid five times as often by a prostitute.\""
+        }
+      ]
+    },
+    {
+      "confusion": "EXT -> INT",
+      "count": 1119,
+      "shared_with_classical": 882,
+      "examples": [
+        {
+          "film": "Oppenheimer_2023",
+          "scene": 71,
+          "classical_same": false,
+          "text": "Dressed in ARMY UNIFORM, I show Rabi and Condon the CHAOTIC SNOWY and MUDDY mesa. CONSTRUCTION CREWS at work. Feynman approaches FEYNMAN: \"The Harvard guys say the building's too small for their cyclotron.\" OPPENHEIMER: \"Get 'em together with the architects.\" Condon hurries off with Feynman. Rabi turns to me. RABI: \"When's this place supposed to open?\" OPPENHEIMER: \"Two months.\" RABI: \"Robert, you"
+        },
+        {
+          "film": "Good Will Hunting_1997",
+          "scene": 16,
+          "classical_same": true,
+          "text": "A crowded Harvard Bar. Will and our gang walk by a line of several Harvard students, waiting to be carded. MORGAN: \"What happened?\" MORGAN: \"You got fired, huh?\" WILL: \"Yeah, Morgan. I got fired.\" MORGAN: \"How fuckin' retarded do you have to be to get shit - canned from that job? How hard is it to push a fuckin' broom?\" CHUCKIE: \"You got fired from pushing a broom, you little bitch.\" MORGAN: \"Yah,"
+        },
+        {
+          "film": "The Wedding Date_2005",
+          "scene": 109,
+          "classical_same": false,
+          "text": "Kat stands in the car park behind the salon, furtively sucking on a cigarette as she pulls off an old nicotine patch. Choking, she throws down the cigarette as the salon door opens and Bunny steps out. BUNNY: \"What's going on with you two?\" KAT: \"I was pretty hard on her last night.\" KAT: \"And now she's getting married.\" BUNNY: \"There's a reason I always tell that Tony Pee - Pants story, you know."
+        },
+        {
+          "film": "Fences_2016",
+          "scene": 6,
+          "classical_same": false,
+          "text": "bono: Well, look here, since you got to keep up your vigilance . . . let me have the bottle. troy: Aw hell, I shouldn't have told you that part. I should have left out that part. rose: Troy be talking that stuff and half the time don't even know what he be talking about. troy: Bono know me better than that. bono: That's right. I know you. I know you got some Uncle Remus in your blood. You got more"
+        }
+      ]
+    },
+    {
+      "confusion": "INT -> INT/EXT",
+      "count": 907,
+      "shared_with_classical": 161,
+      "examples": [
+        {
+          "film": "Upstream Color_2013",
+          "scene": 166,
+          "classical_same": false,
+          "text": "KRIS: \"I don't know. I need you to help me.\" Panicking, she looks down both ends of a blank corridor with intersecting halls. Her hand is now WRAPPED in BLOODY CLOTH. He pulls over. Thinks. Then, like he's reading a map JEFF: \"Go down.\" KRIS: \"Which way?\" JEFF: \"Straight. Past the chairs. Then left.\" He resumes driving, making a U-turn. She moves down the hall, passes a row of CHAIRS, turns left. "
+        },
+        {
+          "film": "Collateral Damage_2002",
+          "scene": 126,
+          "classical_same": false,
+          "text": "Brandt's in the rear seat wearing a headset. The L.O.H. PILOT, wearing night-vision goggles, checks his GPS, speaks to Brandt via headset L.O.H. PILOT: \"Lead chops are twenty seconds out.\""
+        },
+        {
+          "film": "Kalifornia_1993",
+          "scene": 53,
+          "classical_same": false,
+          "text": "Brian begins talking into a small portable tape recorder. BRIAN: \"The Novaks are all gone but the fence that Michael Zaruba was hired to put up is still here.\" He glances to Carrie, who fires off several photos of the fence and yard. The Lincoln continues slowly down the long drive. Up ahead through the windshield Brian sees a beautiful old farm house. BRIAN: \"The Novaks embraced the young drifter"
+        },
+        {
+          "film": "Blade Runner 2049_2017",
+          "scene": 31,
+          "classical_same": false,
+          "text": "ON AN AD SPIRE as an AD PLAYS... FOR THE JOI DIJI. A sexed- up crass version winks at us. A MALE MODEL (DIJI BOI) also available. The jingle and copy come with the WALLACE LOGO: \"Whatever you want to see. Whatever you want to hear. Joi.\" K's SPINNER flies by."
+        }
+      ]
+    }
+  ],
+  "time_of_day": [
+    {
+      "confusion": "NIGHT -> DAY",
+      "count": 3241,
+      "shared_with_classical": 2099,
+      "examples": [
+        {
+          "film": "Catch Me If You Can_2002",
+          "scene": 132,
+          "classical_same": true,
+          "text": "Frank stands next to Robert in the library, the two men sipping brandy as they stare at some paintings on the walls. FRANK: \"Who is this?\" ROBERT: \"President Johnson.\" FRANK: \"Right. That's very good, Sir.\" ROBERT: \"It's just a hobby. Every Sunday night I go into the garage, pretend I'm an artist. Sometimes I stay in there for hours, hiding from the world, making a fool out of myself.\" FRANK: \"No,"
+        },
+        {
+          "film": "Mother and Child_2009",
+          "scene": 95,
+          "classical_same": true,
+          "text": "Elizabeth writes a letter. ELIZABETH: \"I was born November 7, 1973. I don't want to impose myself on you. I don't want to be a nuisance. I am pregnant and I'd like my baby to know where she comes from. I live in Los Angeles. I am successful in my work and financially independent. I am open to sharing more about myself and if you were open to that as well, it would be welcome. If you don't want to "
+        },
+        {
+          "film": "Bamboozled_2000",
+          "scene": 60,
+          "classical_same": false,
+          "text": "Sloan and Delacroix enter the dressing room."
+        },
+        {
+          "film": "Funny People_2009",
+          "scene": 40,
+          "classical_same": true,
+          "text": "George and Ira are waiting at the parking valet. The car pulls up. As they get in GEORGE: \"I was thinking about it. I could throw you some money every week for coming up with new jokes for me. Maybe you can organize them in the computer, keep track of what I'm doing.\" IRA: \"Absolutely. What do you want to pay me?\" They close the doors, drive off. GEORGE: \"I'll throw you $ 1500 a week.\" IRA: \"Okay,"
+        }
+      ]
+    },
+    {
+      "confusion": "DAY -> NIGHT",
+      "count": 2766,
+      "shared_with_classical": 1828,
+      "examples": [
+        {
+          "film": "A Star Is Born_2018",
+          "scene": 18,
+          "classical_same": false,
+          "text": "Jack's SUV pulling up in front of a house with three identical BLACK SUVs parked along the curb ALLY: \"Thank you, sir. It's right here, on the right.\""
+        },
+        {
+          "film": "Outlaw King_2018",
+          "scene": 77,
+          "classical_same": false,
+          "text": "The Prince walks in to greet his knights kneeling before him. He raises the DRAGON BANNER. PRINCE OF WALES: \"When this flag is raised, there will be no mercy, no quarter. No prisoners shall be taken. Robert Bruce is to be hounded from here to hell. Anyone calling him their king forfeits their right to decent death. Now, rise before us as knights.\" A deafening clatter of steel as THREE HUNDRED KNIG"
+        },
+        {
+          "film": "Crime Spree_2003",
+          "scene": 84,
+          "classical_same": true,
+          "text": "Agent Hadley steps out of the bathroom, a towel wrapped around the burn on his hand. AGENT HADLEY: \"This is turning to shit. If word gets out of my involvement in this I'll go to prison.\" SOPHIE: \"Listen, we know their names. They do n't know the city. You'll find them. You're the FBI.\" AGENT HADLEY: \"I ca n't bring the Bureau into this. If I do the tapes become evidence.\" SOPHIE: \"They're suppose"
+        },
+        {
+          "film": "Fences_2016",
+          "scene": 8,
+          "classical_same": false,
+          "text": "Bono walks down the front steps as we hear . . . troy (o.s.): I done told you what I'm gonna be doing."
+        }
+      ]
+    }
+  ],
+  "shot": [
+    {
+      "confusion": "medium -> close",
+      "count": 97,
+      "shared_with_classical": 73,
+      "examples": [
+        {
+          "film": "Charade_1963",
+          "i": 1290,
+          "classical_same": true,
+          "text": "GIDEON. As he sits bolt upright in bed, startled. The room is dark and the phone is ringing. He switches on the lamp, looks at the clock (it reads 3:30) and shakes his head before picking up the receiver."
+        },
+        {
+          "film": "The Witch_2015",
+          "i": 9,
+          "classical_same": true,
+          "text": "WIDE: THOMASIN & CALEB stand in a row beside the TWINS, JONAS & MERCY (5) and their PREGNANT MOTHER, KATHERINE, WHOSE FACE WE DO NOT SEE. JUST THE CHILDREN."
+        },
+        {
+          "film": "The Taking of Pelham One Two Three_1974",
+          "i": 1167,
+          "classical_same": true,
+          "text": "FIRST CAR-O'KEEFE'S The lone car, lit from within-and the silhouette of Brown at the rear storm door. JAMES Standing behind his pillar. Now he turns his peaked cap around and, turning his face to the pillar, slowly moves his head to one side. FIRST CAR-JAMES ' SHOOTING from behind the pillar. As the CAMERA slowly CRABS, the subway car comes into view-and we see Brown standing at the rear door, muc"
+        },
+        {
+          "film": "The Jackie Robinson Story_1950",
+          "i": 811,
+          "classical_same": true,
+          "text": "He is watching game. Two reporters, the cynic included, sit with Rickey. JACKIE AT PLATE RICKEY'S ANGLE The first pitch is a called strike. The second is a ball. The third is a ball. Fourth a strike. Fifth a ball. Sixth a ball and Jackie walks."
+        }
+      ]
+    },
+    {
+      "confusion": "wide -> close",
+      "count": 64,
+      "shared_with_classical": 38,
+      "examples": [
+        {
+          "film": "A Star Is Born_2018",
+          "i": 1203,
+          "classical_same": true,
+          "text": "Ally looks up at him with tears in her eyes. THE BILLBOARD Two dwarfed figures on the balcony going back into the room..."
+        },
+        {
+          "film": "The Lord of the Rings: The Fellowship of the Ring_2001",
+          "i": 543,
+          "classical_same": true,
+          "text": "MERRY SNORING SOFTLY ON HIS PILLOW. PIPPIN stirs slightly, then settles back to sleep. the door creaks open. THE FOUR RINGWRAITHS silently slide into the Hobbit's room. The LOOM above each bed, raising their SHINING SWORDS ABOVE THE SLEEPING HOBBITS. QUICK Sam's eyes open wide. In unison, the RINGWRAITS STAB THE HOBBITS, in a Slashing, hacking frenzy."
+        },
+        {
+          "film": "Marcel the Shell with Shoes On_2021",
+          "i": 75,
+          "classical_same": true,
+          "text": "The ROTTED PLYWOOD LADDER of what was probably once a kid's treehouse. Marcel stands atop one of the slats, eyeing a length of TWINE which is stretched taut (like a TIGHTROPE) to something off-screen. Dangling underneath the tightrope is a TODDLER-SIZED ATHLETIC SNEAKER with the shoelaces looped over the twine to form a ZIP LINE. Marcel tiptoes a little ways out onto the twine until he's directly "
+        },
+        {
+          "film": "Carrie_1976",
+          "i": 71,
+          "classical_same": false,
+          "text": "locked out by Morton, trying to get back in. The door won't open. She debates going to try another door. UNDER STAGE-CHRIS AND BILLY as the song reaches its crescendo: ALL. (o.s.) With pride we wear the red and whyyyte. BILLY. (leering.) It can stay there until hell freezes over, Chuckie. Chris shudders involuntarily at the mention of this nickname. She violently jerks the cord with both hands, ya"
+        }
+      ]
+    },
+    {
+      "confusion": "close -> wide",
+      "count": 48,
+      "shared_with_classical": 26,
+      "examples": [
+        {
+          "film": "Soldier_1998",
+          "i": 717,
+          "classical_same": true,
+          "text": "Still firing, CRAWLER ONE grinds up to the lip of the trench. NEW SOLDIERS charging toward the trench behind the CRAWLER. CRAWLER ONE'S HOOD where a small trap opens and a nozzle pops out like a little penis and. SQUIRTS a stream of liquid! The liquid stream arcs fifty yards along the trench and diminishes backward like a man pissing."
+        },
+        {
+          "film": "The Silence of the Lambs_1991",
+          "i": 974,
+          "classical_same": false,
+          "text": "ANGLE-sweeping rapidly DOWN into the barnyard towards the arriving highway patrol car, as it stops. RUSHING to the little girl as she steps from the car, holding the lamb. The dark figure of the rancher ENTERS FRAME. As he roughly takes the lamb from her, we HOLD on a of her face-stunned, blank. She EXITS FRAME."
+        },
+        {
+          "film": "The French Connection_1971",
+          "i": 868,
+          "classical_same": false,
+          "text": "of DOYLE and RUSSO from the front. DOYLE looks after ANGIE's car."
+        },
+        {
+          "film": "The French Connection_1971",
+          "i": 950,
+          "classical_same": true,
+          "text": "Medium of the Lincoln. We can't see the driver immediately. As we follow the car, it hesitates; horns sound and it moves ahead with a jerk."
+        }
+      ]
+    }
+  ]
+}

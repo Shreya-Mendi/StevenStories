@@ -17,8 +17,8 @@
   "git_commit": null,
   "code_sha256": "d582ba74ffed86032d6cc982629116d9954b1c12ade665d557a9a4b206737a37",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/docs/anime_label_guide.md",
-    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_claude_labels.py"
+    "docs/anime_label_guide.md",
+    "scripts/shotcheck/anime_claude_labels.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-18T03:57:16-0500",

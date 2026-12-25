@@ -1,0 +1,197 @@
+{
+  "stage": "breakdown",
+  "model": "deep_learning",
+  "split": "test",
+  "n": {
+    "units": 262827,
+    "scenes": 30328,
+    "films": 196
+  },
+  "metrics": {
+    "slices": {
+      "boundary": {
+        "true_breaks": 30132,
+        "missed": 4563,
+        "dialogue_to_dialogue_breaks": 694,
+        "dialogue_to_dialogue_found": 8,
+        "recall_elsewhere": 0.8683,
+        "false_breaks": 2034,
+        "false_breaks_next_to_found_break": 673,
+        "scenes_with_heading_lacking_int_ext_and_time": 586
+      },
+      "int_ext": {
+        "n": 29611,
+        "errors": 5374,
+        "error_rate_by_length": {
+          "0-100": {
+            "n": 3685,
+            "error": 0.2353
+          },
+          "100-300": {
+            "n": 8286,
+            "error": 0.2189
+          },
+          "300-1000": {
+            "n": 10306,
+            "error": 0.1679
+          },
+          "1000-1000000000": {
+            "n": 7334,
+            "error": 0.1313
+          }
+        },
+        "same_as_previous_scene": 0.585
+      },
+      "tod": {
+        "n": 23237,
+        "errors": 6007,
+        "error_rate_by_length": {
+          "0-100": {
+            "n": 2504,
+            "error": 0.2752
+          },
+          "100-300": {
+            "n": 6372,
+            "error": 0.2693
+          },
+          "300-1000": {
+            "n": 8296,
+            "error": 0.2496
+          },
+          "1000-1000000000": {
+            "n": 6065,
+            "error": 0.2524
+          }
+        },
+        "same_as_previous_scene": 0.8507,
+        "share_with_time_word": 0.2641,
+        "no_time_word": {
+          "n": 15650,
+          "model_accuracy": 0.7282,
+          "copy_previous_gold_accuracy": 0.8698,
+          "copy_previous_prediction_accuracy": 0.7029
+        }
+      },
+      "shot": {
+        "labeled": 1256,
+        "errors": 228,
+        "cue_mid_line": {
+          "n": 530,
+          "errors": 133,
+          "error": 0.2509
+        },
+        "cue_at_line_start": {
+          "n": 726,
+          "error": 0.1309
+        },
+        "medium_found": 10,
+        "medium_total": 118
+      }
+    },
+    "mispredictions": [
+      {
+        "number": 1,
+        "head": "boundary",
+        "kind": "missed break",
+        "film": "The Theory of Everything_2014",
+        "i": 419,
+        "cause": "The scene cuts from Stephen's room to the hallway in the middle of an argument. Headings are removed from the input, so both sides of the cut are lines of the same shouting match and nothing in the text marks the change. When a cut falls between two lines of dialogue the model finds 8 of 694; everywhere else it finds 87%.",
+        "mitigation": "Keep the writer's headings when the script has them, which Claude's Fountain scripts do, and use the model only on prose. For prose, keep the off-screen marks (O.S., V.O.) that the parser drops today. Here the off-screen mark moves from Jane to Stephen at the cut, which is the only sign the camera changed rooms.",
+        "mitigation_tested": false,
+        "gold": 1,
+        "pred": 0,
+        "classical": 0,
+        "context": [
+          "  More knocks.",
+          "  JANE: \"STEPHEN? Let me in. Please. Please let me in.\"",
+          "> STEPHEN: \"Go away!\"",
+          "  JANE: \"Are you going to talk about this or not?\""
+        ]
+      },
+      {
+        "number": 2,
+        "head": "boundary",
+        "kind": "false break",
+        "film": "Taxi Driver_1976",
+        "i": 743,
+        "cause": "The label is wrong, not the model. The writer moves to Harlem with CUT TO: and no heading, so MovieSum keeps the line in the old scene. One line later its parser reads the tail of a sentence, \".38 Smith and Wesson bulge\", as a heading and starts a scene there. The model breaks at the real change and at the fake one. 673 of the 2,034 false breaks sit right next to a break the model found, so many are one change marked twice rather than a scene made up.",
+        "mitigation": "Audit gold breaks whose heading names no INT/EXT and no time (586 test scenes), and count a CUT TO: with no heading after it as a break. For the model, allow one break per two neighbouring lines and keep the stronger, which needs its probabilities saved with the predictions.",
+        "mitigation_tested": false,
+        "gold": 0,
+        "pred": 1,
+        "classical": 1,
+        "context": [
+          "  HIPPIE HOOKER: \"Hey cabbie! You comin' or goin'?\"",
+          "  TRAVIS quickly turns his face away from her in a combination of shock, embarrassment and revulsion. He is the child caught with his hand in the cookie jar. The very presence of this crassly, openly se",
+          "> A HOT JUNE DAY. TRAVIS ' taxi, the \"Off Duty\" sign on, is parked against the curb somewhere in HARLEM. WHITE COPS, SECRET SERVICE MEN and REPORTERS, punctuate the otherwise BLACK CROWDS which walk to ",
+          "  A BLOCK AWAY, PALANTINE stands on a platform outside his uptown campaign headquarters. On the platform sit an array of BLACK DIGNITARIES. Nearby we recognize the SECRET SERVICE MAN TRAVIS spoke to at "
+        ]
+      },
+      {
+        "number": 3,
+        "head": "int_ext",
+        "kind": "INT read as EXT",
+        "film": "The Farewell_2019",
+        "scene": 94,
+        "cause": "The whole scene is two short sentences: Billi tries to console Hao Hao, and they can't communicate. There is no place in them, so the model guesses, and it guessed outside. The scene before is set in a room with a stage. Short scenes are where INT/EXT fails most: the error is 0.235 under 100 characters and 0.131 over 1,000.",
+        "mitigation": "Give the model the scenes before and after as extra context, since they often name the room, and show short scenes as unsure in the app instead of guessing. Copying the scene before is not enough on its own: neighbouring scenes share INT/EXT only 58% of the time.",
+        "mitigation_tested": false,
+        "gold": "INT",
+        "pred": "EXT",
+        "classical": "INT",
+        "context": [
+          "Scene before (INT): ON STAGE. A YOUNG CHINESE WOMAN sings a melancholic Italian opera. In the middle of the room, Hao Hao bawls uncontrollably. Seeing this, Gu Gu runs up to him. A few TEEN GIRLS also huddle around him. Gu Gu locks eyes with Billi and waves frantically. Billi rushes over, searching the room for Nai Nai",
+          "> Billi tries to console Hao Hao. They can't communicate, but it's a tender moment."
+        ]
+      },
+      {
+        "number": 4,
+        "head": "time_of_day",
+        "kind": "NIGHT read as DAY",
+        "film": "Mother and Child_2009",
+        "scene": 95,
+        "cause": "Elizabeth writes a letter, and nothing in the scene says what time it is. The heading said NIGHT and the scene before was night too, but headings never reach the model. Only 26% of scenes have a time word in their text, while a scene keeps the time of the scene before it 85% of the time.",
+        "mitigation": "Read the film as a sequence of scenes, for example a small recurrent layer or CRF over the scene predictions, so a scene with no clue can borrow time from its neighbours. On scenes with no time word, copying the true label of the scene before would be right 87% of the time, but copying the model's own previous guess only 70%, so the sequence has to be learned from the scenes that do name the time.",
+        "mitigation_tested": false,
+        "gold": "NIGHT",
+        "pred": "DAY",
+        "classical": "DAY",
+        "context": [
+          "Scene before (NIGHT): Ada runs in just as Lucy is picking up the baby and dances around with her, trying to calm her down. LUCY: \"We can't let her cry herself to sleep. Okay? We're not going to. Tell me we're not going to.\" ADA: \"Fine -- we won't.\" calmly. LUCY: \"What's the secret?\" Ada gestures \"who knows?\". Lucy holds ",
+          "> Elizabeth writes a letter. ELIZABETH: \"I was born November 7, 1973. I don't want to impose myself on you. I don't want to be a nuisance. I am pregnant and I'd like my baby to know where she comes from. I live in Los Angeles. I am successful in my work and financially independent. I am open to sharin"
+        ]
+      },
+      {
+        "number": 5,
+        "head": "shot",
+        "kind": "wide read as close",
+        "film": "A Star Is Born_2018",
+        "i": 1203,
+        "cause": "The line holds two shots: Ally looking up with tears in her eyes, then WIDE SHOT of the billboard. The label comes from the camera word, so it only describes the second half, and the model answered close, which fits the first. When the camera word sits partway into a line the error is 0.251 against 0.131 when it opens the line, and those lines hold 133 of the 228 shot errors.",
+        "mitigation": "Split action lines at camera words before labeling, so each unit holds one shot and its own label. The rule that finds the label already finds the split point.",
+        "mitigation_tested": false,
+        "gold": "wide",
+        "pred": "close",
+        "classical": "close",
+        "context": [
+          "Ally looks up at him with tears in her eyes. THE BILLBOARD Two dwarfed figures on the balcony going back into the room..."
+        ],
+        "raw_line": "Ally looks up at him with tears in her eyes. WIDE SHOT - THE BILLBOARD Two dwarfed figures on the balcony going back into the room..."
+      }
+    ]
+  },
+  "config": {
+    "mid_line_chars": 40,
+    "time_words": "\\b(?:night|nights|tonight|midnight|dark|darkness|moon|moonlight|stars|lamp|lamps|candle|streetlight|neon|dawn|dusk|sunset|sunrise|sun|sunlight|sunny|morning|noon|afternoon|evening|daylight|bright|asleep|bed|pajamas|breakfast|lunch|dinner)\\b"
+  },
+  "seed": null,
+  "seconds": 17.23,
+  "git_commit": "23905db4994a24fae767da008fd6511321e1c613",
+  "code_sha256": "c898f10d4915bc715453b2df5c5313344ea87a48f3b74428be9afb1b189413a0",
+  "code_files": [
+    "scripts/breakdown/error_analysis.py",
+    "scripts/breakdown/screenplay.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-24T17:43:51-0500"
+}

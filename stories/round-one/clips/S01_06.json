@@ -1,0 +1,35 @@
+{
+  "model": "hunyuan15-i2v-480p-distilled",
+  "style": "anime",
+  "shot_id": "S01_06",
+  "move": "pan_left",
+  "graded_class": "left",
+  "camera_control": {
+    "mode": "prompt",
+    "lora_repo": null,
+    "lora_weight": null
+  },
+  "prompt": "the old man in the gray cardigan and thick black glasses grumbles and turns his head away with a scowl, steam rising from the teacup, while the tiny striped yarn doll with button eyes peeks up at him from beside the table. Soft daylight through the paper screens. Soft hand-painted present-day Japan. The camera pans left from a fixed position. Anime style, hand-drawn 2D cel animation.",
+  "seed": 628242015,
+  "base_seed": 0,
+  "seconds": 1073.372,
+  "num_frames": 97,
+  "fps": 24,
+  "width": 816,
+  "height": 480,
+  "planned_frames": 97,
+  "clip_seconds": 4.042,
+  "capped": false,
+  "duration_s": 4.0,
+  "codec": "h264",
+  "memory_plan": "two_gpus",
+  "characters": [
+    "TETSUO",
+    "AMI"
+  ],
+  "people_in_frame": 1,
+  "scale": "MS",
+  "still": "/tmp/almighty-steven/stories/round-one/stills/anime/S01_06.png",
+  "clip": "S01_06.mp4",
+  "created": "2026-12-25T07:31:10+0000"
+}

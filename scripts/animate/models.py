@@ -81,7 +81,8 @@ LORA_SCALE = 1.0  # the only strength shown on the LTX-2 camera LoRA cards
 NEGATIVE_PROMPT = ("blurry, distorted, deformed, low quality, jittery, flickering, morphing, "
                    "watermark, text, subtitles")
 
-MEMORY_PLANS = ("gpu", "model", "model+int8", "sequential")
+# "two_gpus" (two 16 GB cards, HunyuanVideo-1.5 only) lives in scripts/animate/two_small_gpus.py.
+MEMORY_PLANS = ("gpu", "model", "model+int8", "sequential", "two_gpus")
 
 
 @dataclass(frozen=True)
@@ -383,6 +384,8 @@ class DiffusersVideoGenerator:
         plan = memory_plan or spec.memory_plans[0]
         if plan not in MEMORY_PLANS:
             raise ValueError(f"unknown memory plan {plan!r}; choose from {MEMORY_PLANS}")
+        if plan == "two_gpus":
+            raise ValueError("the two_gpus plan needs the prompts at load time: use TwoCardGenerator.load")
         src = source or spec.repo_id
         kwargs = {"torch_dtype": torch.bfloat16, **{c: None for c in spec.skip_components}}
         if spec.vae_fp32:

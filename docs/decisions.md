@@ -973,6 +973,57 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
 - **Retries, same night (Chrome):** G4 three times and A100 twice, each HTTP 503 after 180 s. A CPU runtime
   connected in 3 s and was deleted, so the account and notebook work and the big GPUs were simply not
   available. Nothing was billed. Retries stopped at 06:34 UTC.
+- **Second night, 2026-12-20 ~23:00 EST (Shreya: "yes delete the L4 and try the A100").** The notebook's runtime
+  was an L4 (22.5 GB GPU, ~2.73 units/h), idle and disconnected; I said the shoot needs 40 GB (wrong, see 2026-12-23), so it was deleted
+  (73.14 -> 70.98 units since the night before). Two A100 requests: the first allocated ~7.5 min and ended with
+  no runtime; the second ~11 min, then Colab connected a T4 on its own ("The selected GPU type was not
+  available"). The T4 was deleted within a minute. Colab also switched the notebook's runtime type to T4, so a
+  plain Connect now asks for a T4.
+
+## 2026-12-23: the shoot runs on an L4 (Shreya: "yes make the changes and start the L4 run")
+
+- **Correction.** The 40 GB floor was mine, set while planning for an A100, not a need of the models. The
+  L4 deleted on 2026-12-20 could probably have been used. What the model pages say: HunyuanVideo-1.5 14 GB
+  minimum with offloading; HunyuanVideo-Foley xxl 20 GB, or 12 GB with `--enable_offload`; ACE-Step 8 GB with
+  offloading. Stills (SDXL + union ControlNet) ~10 GB is inferred. None of it measured on an L4 yet.
+- **Change.** Floor 40 -> 22 GB (`require_gpu`), which still refuses the T4 Colab falls back to. The speed test
+  tries the video model's memory plans in order (model offload, then sequential) and the clips step keeps
+  the one that worked; before this the shoot only ever tried the first. Sound effects offload on cards under
+  30 GB (my cut-off). Offloading changes speed, not the model or its weights.
+- **Pause.** `stop_after="speed_test"` ends the run after the stills and one clip, both saved to the store, so
+  Shreya can look before the other 11. The first clip used to be saved only with the rest.
+- **Cap.** 40 units for the whole shoot: a second runtime passes the first one's units as `spent_before`.
+- **Alternatives checked.** GCP free trial excludes GPUs and all four of her billing accounts are closed. Modal
+  gives $30 of credit a month (A100 40 GB $0.000608/s on its pricing page, so at most ~13.7 h); kept for the
+  video bake-off, whose other two models do not fit an L4 without streaming their weights.
+
+## 2026-12-24: the shoot runs on Kaggle's two free T4s (Shreya: "no i dont wantto use money", "we already have access to kaggle now", "yes make the changes and run it on kaggle")
+
+- **Why Kaggle.** No spending on GPUs (hers), and Colab kept falling back to a T4 or to nothing. Kaggle gives 30
+  GPU hours a week, shared with another project of hers. Measured 2026-12-24 in a one-minute check: 2x T4 at 15,360 MiB,
+  31 GB of RAM, 4 CPUs, 20 GB in /kaggle/working and terabytes free outside it, internet on.
+- **My 22 GB floor was too strict** for the stills, sound and music. For the video model one T4 really is too small:
+  transformer 16.7 GB, text encoder 14.1 GB. CPU offload is no way out either, 34.6 GB of weights against 31 GB of RAM.
+- **Model parallelism instead of 8-bit** (`scripts/animate/two_small_gpus.py`, plan `two_gpus`). The prompts are encoded
+  first and the text encoder dropped, then the 54 transformer blocks are split 23 + 31 over the two cards, then the
+  first card's blocks move to CPU memory while the VAE decodes. The cards take turns, so this buys memory, not
+  speed. I had proposed 8-bit; the split keeps the full weights and needs no quantization library.
+- **fp16 instead of bf16.** Read in PyTorch 2.11's `sdp_utils.cpp`: on cards older than Ampere the memory-efficient
+  attention takes only fp16 and fp32, so bf16 would fall back to attention whose memory grows with tokens squared.
+  Tencent's pipeline runs the VAE and encoders in fp16 and the transformer in bf16; ComfyUI lists fp16 first for
+  this model. fp16 can overflow, so every denoising step is checked and stops at the first NaN or infinity.
+- **Attention without the padding mask.** The stock attention builds a tokens x tokens mask to hide padded text; at
+  ~50,000 tokens (a 5 s clip) that is ~2.5 GB a copy. `AttendRealTokens` leaves the padded tokens out instead. Same
+  numbers for every real token: checked on the Mac against a masked attention written out in the test. The check
+  against the real diffusers class (tiny random model) needs diffusers, so it first runs on Kaggle.
+- **Decoding** tries 256, 192, then 128 px tiles, moving on only when memory runs out. Smaller tiles can show seams.
+- **Stills:** SDXL's parts take turns on a card under 20 GB (model CPU offload); same pictures, a little slower.
+- **Budget.** Same guard, counted in GPU hours: 10 for the whole shoot, 3 h hard stop on the test run. Estimate ~2 h for
+  the test, ~5 to 8 h in all (inferred, no T4 timing published). The test clip is S01_01, one of the two 5 s shots,
+  so it is the worst case for memory and the slowest.
+- **Running it.** `notebooks/shoot_round_one_kaggle.ipynb` is one cell: fetch the zip, run
+  `scripts/shoot/kaggle_shoot.py`, which runs the tests on the real cards before any model loads. The token is a
+  fine-grained one that reaches only the private results repo, kept as a Kaggle secret.
 
 ## 2026-12-20: breakdown deep learning results pulled from the 2026-12-10 A100 run (Shreya: "yes pull the breakdown results")
 
@@ -1050,6 +1101,243 @@ bake-off, then recuts it on the Mac. The bake-offs stay in the plan for after.
   no `context/`, no weights or bulk frames, no key-shaped strings, the 13 manifest samples are the only
   images, largest file 0.6 MB, ~3.8 MB in all. The first push is hers (no GitHub credentials on the Mac
   for command-line git).
+
+## 2026-12-24: five mispredictions each for breakdown and live-action shotcheck (Shreya: "yes start the mispredictions and continue with the other things too")
+
+- **How the ten were picked.** By reading, not by sampling: every one of the 74 wrong shotcheck frames on a contact
+  sheet, and for breakdown the most confident mistakes per head plus the raw MovieSum XML. One per cause, all four
+  breakdown heads covered. Written up in `data/outputs/shotcheck_errors.json` and `breakdown_errors.json`; every
+  number in the text is filled from slices in the same file.
+- **Breakdown confidence comes from the classical model.** The deep model's A100 predictions were saved as labels
+  only, so its own probabilities are gone. Next training run should save them.
+- **Two rules of mine behind the breakdown slices:** a camera word counts as mid-line from 40 characters in
+  (`MID_LINE_CHARS`), and "has a time word" uses a fixed list (night, dawn, breakfast, lamp, ...). Both are in the
+  results file's config. Neither was tuned.
+- **Shotcheck probabilities** are the A100 checkpoint re-run on the Mac; the re-run reproduces every saved label.
+  People and their height come from the reference stage's detector (YOLOX-L), already on disk.
+- **The one mitigation that was tested:** say "not sure" below a confidence of 0.532, a cut-off picked on validation
+  to hold back 10% of frames. On test it holds back 33 of 514 frames, 14 of them wrong, and the error on the rest is
+  12.5% against 14.4% overall. The other nine mitigations are proposals and the page says so.
+- **What the ten say together.** Most breakdown errors come from what the input leaves out (headings, off-screen marks,
+  neighbouring scenes) and from labels made by rules, not from the encoder. In shotcheck, 65 of 74 errors are one size
+  off, and on 28 Qwen gives the same "wrong" answer, so part of the gap is label noise.
+- **On the page:** both sets are now in the Errors section, so the 2026-12-20 note "not on the page yet" no longer covers them.
+  Five more trailer frames are shown, same rule as before (480 px or less, credited, in the manifest). They become
+  public only when `main` is pushed, which waits for her yes.
+
+## 2026-12-24: README, paper draft and slides (Shreya: "continue with the other things while it runs")
+
+- **No typed numbers.** The text lives in `docs/writeup/` with named slots, and `scripts/write_up.py` fills them from
+  `site/results.json` or a file in `data/outputs/`. `make_figures.py` runs it. `tests/test_write_up.py` fails on a stale
+  file, on a slot that points nowhere, and on a number in the text that looks like a result.
+- **Paper structure** follows her CineStyle paper's sections. Plain `article` class, because `neurips_2024.sty` is not on
+  this Mac. Titles, authors and years in `paper/references.bib` were checked against arXiv, Crossref and the ACL Anthology.
+- **ShotVL comparison checked** (`scripts/shotcheck/reference_check.py`, `shotcheck_reference_check.json`). The page said the
+  ResNet matches ShotVL-7B at three sizes on ShotBench. 10 of ShotVL's 477 answers were unreadable and count as wrong, and
+  the longer-answer rerun planned on 2026-12-10 never ran. Paired bootstrap, 10,000 draws: +0.003 on all frames (95% range -0.045
+  to +0.052), -0.007 on the 467 readable ones. The claim stands and the page now shows the range. At five sizes ShotVL is ahead by 0.152 on
+  ShotBench and behind by 0.309 on the trailer test.
+- **FLOPs** (`scripts/model_costs.py`, `model_costs.json`): ResNet-50 14.0 GFLOPs for a 224 x 384 frame, ModernBERT 112.9
+  for a 512-token window, counting a multiply-add as 2. Parameter counts match the trained checkpoints.
+- **Claims corrected while writing.** The page said "I read every error of the selected model"; breakdown makes thousands, so
+  the line now says only what was done. Its anime causes called Shreya by name in a first-person page.
+- **Format claim corrected everywhere.** The page said "the format carries a lot of the signal", and my drafts said it carries
+  most of it. The numbers say otherwise: words alone give 0.721, line type and length add 0.098, ModernBERT is 0.067 above that.
+- **Anime claim corrected too.** The page said "most of the anime gap is batch statistics". AdaBN goes from 0.292 to 0.503 and
+  fine-tuning to 0.712, so it is half of the gain at five sizes and about a third at three. `test_write_up.py` now ties both worded claims to
+  the numbers. The live page still has the old wording until `main` is pushed.
+- **Slides** are beamer in the page's colors (`docs/writeup/slides.tex` to `slides/slides.pdf`, 11 slides), with the same slots.
+- **Not reported, because it never ran:** the ResNet recipe experiment planned on 2026-12-10 (`scripts/shotcheck/optimize.py`).
+- **Old agent worktrees removed** (four, all merged and clean). Two git-ignored folders found only there were copied into the
+  main folder first: the control images for the 50-shot stills bake-off and the round-one edit's working files.
+
+## 2026-12-24: the first stills (Kaggle, all 12 shots, 48 pictures; `stills_round-one_film.json`)
+
+- **The run works in fp16 on a T4:** no black frames, 8.3 GB peak, 44 s a picture at the median, 38 minutes for everything.
+- **By eye (Claude, not yet Shreya):** shots 3 and 11 tell their beat, 1, 6 and 8 partly, and the other seven do not. The father looks like the
+  same person where his face is in frame. Ami never reads as one small doll, in any of her seven shots. Rain falls indoors in most shots.
+- **Cause (depth maps next to the renders):** depth control runs at strength 1.0, so the model traces the objects of the trailer frame, and the
+  frames were matched on size and people count far more than on content (median CLIP match 0.21). Shot 12, his smile on the phone, was
+  drawn from a hand over a basket. Shot 9, the scissors, from a pair of glasses. Shot 10's depth map is nearly blank, and there the
+  model did draw yarn dolls, only too many. The indoor rain probably comes from the bare tag `rain`; not tested.
+- **The framing score is no measure of this.** It says 10 of 12 shots match. It passes 4, 9 and 12, which are wrong, and
+  fails 6 and 11, which are among the best. Size alone cannot say whether the right thing is in the frame, so the paper has to
+  report a content check next to it.
+
+## 2026-12-24: film first, and a second round of stills
+
+- **Scope (Shreya):** finish the round-one film first, no paper work for now. The stills and animate tier comparisons are not planned, so no GPU
+  hours go to them.
+- **One run instead of two.** The approved plan was a 24-picture strength test and then a redraw. The test isolated one variable for the
+  paper. Without the paper it is folded into the redraw (`story_stills.RETAKES`): every shot twice without control and twice with control at
+  0.5, on the first round's seeds 0 and 1, so the two strengths are still compared on the same shots and seeds. 48 pictures, ~40 GPU minutes
+  (the first round took 37.6). It has its own folder and store stage, `retakes`, next to the first round.
+- **Rain:** indoor prompts no longer carry the scene's bare weather tag. Against the first round this is a second change, so the 1.0 pictures are not a
+  clean third arm.
+- **Face rule for references:** a CS shot of a person only takes frames where the pose model is at least 0.5 sure of the nose and both eyes
+  (297 of the 324 one-person close-ups pass). It changed shot 12 only: from a hand over a basket to an older man in glasses, mid-smile. The first
+  round's control images are kept in `structure/round-one-first`.
+
+## 2026-12-24: the test clip (Kaggle, two T4s; `shoot_speed_test_round-one.json`)
+
+- **It works on free GPUs:** shot 1, 5.0 s at 816x480 and 24 fps, in 28 minutes (12 steps at ~126 s each, then decoding in 128 px tiles after 256 and
+  192 ran out of memory). Peak 13.2 GB on one card and 14.6 GB on the other.
+- **By eye (Claude):** a smooth push in and the father stays the same man. The scarf was missing from the still, so the video model added one in the
+  first second, in blue and white where the story says red and navy. A still has to show the props its beat needs.
+- **Cost of the rest:** all 12 clips are ~4.3 GPU hours at this speed (projected from one clip). Shot 1 is made again from its new still.
+
+## 2026-12-24: getting the final shoot ready (Shreya: go on with new pictures, then all 12 clips and the sound)
+
+- **Every clip is saved as it is made.** The clips step used to save once at the end, so a crash in hour four would have lost all of them.
+- **The final shoot is a new take** (`shoot(take="final")`, store stage `shoot/round-one-final`), drawn from `stories/round-one/chosen/`, the pictures
+  Shreya picks. The first round's stills and test clip stay where they are.
+- **Music runs before the clips.** It needs none of them, and a setup problem shows in the first minutes. A sound step that fails no longer stops the
+  clips; it is raised at the end, and a rerun makes only what is missing.
+- **The sound setups pin torch 2.7.1 (cu126) and packages as of 2025-10-01**, not the host's torch. From torchaudio 2.9 on, saving audio needs
+  TorchCodec, which neither model installs, so on Kaggle's 2.11 both would have failed at the last line. Checked: both package sets resolve with
+  these pins (pip dry run, without a few source-only helpers). Not yet run on a GPU.
+- **Silent audio is reported** (RMS under -80 dB, or values that are not numbers), because half precision can overflow without an error.
+
+## 2026-12-25 (UTC): the redraw, and why the doll shots still miss
+
+- **Result, judged by Claude's eye, not yet by Shreya:** of 12 shots, 2 have a picture that works (3, 11), 3 partly (1, 8, 12), 7 have none
+  (2, 4, 5, 6, 7, 9, 10). 48 pictures, 41.3 s each at the median, 2,220 s of session (0.62 GPU hours, 1.85 so far). `stills_round-one_retakes.json`.
+- **The automatic pick cannot see this.** It calls 11 of 12 shots framed right, because the framing grader and CLIPScore do not notice a man with
+  button eyes. The pictures for the clips are chosen by eye.
+- **No control against half strength:** framing matched 17 of 24 against 19 of 24, CLIPScore 20.56 against 20.81. No real difference on these shots.
+- **Likely causes, read in the prompts:** the man's look and the doll's look sit in one tag list, and the model blends them; every prop of the scene is
+  in every prompt, so the kotatsu fills shots 7 and 10; the composition line ("doll in his weathered palm") never reaches a tag prompt.
+- **Next, waiting for Shreya's go:** one prompt line per missed shot (`stories/round-one/shot_tags.json`, written by Claude, so these stills are no
+  longer made by the rules alone), and one picture of Ami as a reference so she is the same doll in every shot.
+
+## 2026-12-25 (UTC): one prompt line per shot fixes the shots with Tetsuo alone
+
+- **Shots 1, 9 and 12, four pictures each from their own line, no control:** by Claude's eye all three now show the beat (knitting with rain outside
+  the window, hands and scissors on the thread, a smile on the phone). On the same six seeds, CLIPScore went from 21.01 to 25.43; six pictures is
+  a small sample. Still off: the scarf is mostly red, and shot 12 has a corded phone where shot 11 has a smartphone.
+- **Ami alone, eight pictures:** none is the red-and-navy doll as written, and five of the eight have more than one doll. Claude's pick is the
+  right-hand doll of `AMI_plain_s2`, cropped, with its stripes shifted to red and navy. Shreya picks.
+- 1,046.4 s of session (0.29 GPU hours, 2.14 so far). `stills_round-one_fixes.json`.
+- **The second run is built, not run:** her seven shots from the picked picture (IP-Adapter Plus at 0.6), masked to the box where she sits so her look
+  does not reach Tetsuo. Never run on a GPU here, and the adapter was trained on SDXL base, not on an anime model.
+
+## 2026-12-25 (UTC): Ami drawn from one picked picture
+
+- **Her picture:** Shreya picked the striped doll, the right-hand one of `AMI_plain_s2`. Cut out, hidden edge mirrored, orange and pale stripes shifted
+  to red and navy (`stories/round-one/characters/cut_ami.py`, sha256 in `AMI.json`).
+- **Her seven shots from it** (IP-Adapter Plus at 0.6, acting only inside each shot's `doll_box`), four pictures each, by Claude's eye: she is the same doll
+  in shots 2, 4, 7 and 10 in all four pictures, where only a hand or nobody else is in frame. With Tetsuo's face in frame, shot 6 gives one good picture
+  of four, and shots 5 and 8 none. The adapter trained on plain SDXL does work on the anime model.
+- **Why 5 and 8 miss (inferred):** shot 5's box lies where the table's blanket is drawn, so she became a head under the table. In shot 8 her box is small
+  and behind him, and the prompt's doll turned into several little dolls elsewhere, since the box limits the picture and not the words.
+- **Shot 12 without a reference,** its line now naming a smartphone, a red scarf and wrinkled skin: matches shot 11. The scarf is red, not red and navy as
+  written, because shots 1 and 11 drew it red.
+- 32 pictures, median 43.637 s each, peak 9.19 GB; 1,703.8 s of session (0.47 GPU hours, 2.61 so far). `stills_round-one_ami.json`.
+- **Not measured:** there is no number here for how alike she is across shots; "the same doll" is a judgement by eye.
+
+## 2026-12-25 (UTC): shots 5 and 8 redrawn, and the film's twelve pictures
+
+- **Shot 5:** the table's blanket left out of the prompt and Ami's box moved onto the tabletop. By Claude's eye two of six pictures work. The one used
+  had an extra little man on the table, painted out on the Mac (`stories/round-one/chosen/paint_out.py`). She sits upright in it; the clip tips her over.
+- **Shot 8 shows Tetsuo alone** (Shreya's go): Ami's "Papa." is heard off screen, right after shot 7 shows her at the window.
+- **The clips get their prompt from the chosen picture, not the story's beat** (`motion` and `light` in `chosen.json`, written by Claude). The beats still
+  name things the pictures lack, such as a teacup she hides behind, and an image-to-video model may draw those in (inferred, not tested). The story,
+  the captions and the music brief are unchanged.
+- 12 pictures, median 47.507 s each; 867.2 s of session (0.24 GPU hours, 2.86 so far of 10). `stills_round-one_again.json`.
+
+## 2026-12-25 (UTC): the film's music (Shreya: "i like 2 , buts silent for the last 8 seconds", "yes use this version for the film")
+
+- **ACE-Step ran on a T4 with the pinned setup:** three 56 s scores from one brief, seeds 1 to 3, 126 to 136 s each, 7.5 minutes with setup and download
+  (`stories/round-one/music/music_cues.json`).
+- **Shreya picked seed 2.** It fades from about 48 s and is near silent by 54 s, where the film's last shot and end card are. The model was asked for 56 s and
+  wrote its own ending inside that.
+- **Made longer, not made again:** `longer.py` jumps back 8.17 s once, at 36.37 s, where 3 s of notes on each side match best (cosine 0.67 on semitone
+  features, 0.21 for a typical pair), with a 0.12 s crossfade. 64.08 s in all; no stretch under -40 dB in the 54 s the film uses. Shreya listened and
+  approved it.
+
+## 2026-12-25 (UTC): the twelve clips, and what our own graders say about them
+
+- **All 12 clips made in one Kaggle run,** 11 to 28 minutes each (HunyuanVideo-1.5 480p step-distilled across two T4s). The whole run, with the music
+  and the sound effects, took 15,707 s (4.36 GPU hours, ~7.4 so far of 10). Per-clip records in `stories/round-one/clips/*.json`.
+- **By eye:** Shreya keeps shots 4 and 6. Flaws left in: shot 11 has two phones on the table and Tetsuo looks a little young in it (Claude's reading).
+- **Scored with our graders** (`film_round-one_clips.json`, the 11 clips the film uses; shot 9 is being made again): the camera grader reads the move that was
+  asked for in 10 of 11, all 7 moving shots and 3 of 4 static ones. Shotcheck reads the planned size in 7 of 11. Both right in 6.
+- **The camera miss is the grader's:** in shot 4 the window behind the hand never moves, but the fingers close inward and mean flow reads that as a pull back.
+  This is the known limit written in `camera_grader.py` (subject motion counts as camera motion).
+- **The size misses:** 3 reads medium for a planned close; 7, 8 and 10 read close for a planned wide, medium and wide. They start in the stills, not in the
+  clips: the same shots missed on the chosen pictures. Two of them have Ami alone, who fills the frame, and a doll is nothing the grader saw in training
+  (inferred).
+- **What this is not:** there is no naive or middle tier on these shots, so the scores describe the film and do not compare methods.
+
+## 2026-12-25 (UTC): the first practice cut, and what Shreya asked to change
+
+- **Her words:** "the audio is the worst i dont like the title cars. i love the animations but i stiull dont understand the story yet". She approved all the
+  changes below ("yes make all the changes and run kaggle again i like it").
+- **Voices:** a mistake of ours. The edit made each line again with a new seed, so she heard other performances than the ones she had picked. The film now plays
+  fixed recordings (`stories/round-one/voices/voices.json`, checked by sha256), with a short room echo at -13 dB, and "Dad?" cut to a phone line's band.
+- **Title:** no cards. The title is written over the rainy window in shot 1, underlined by a red thread; the film starts and ends on black.
+- **Story:** nothing on screen said who Kenji is. Added: an opening shot of his photo on the empty desk ("You left this behind, Kenji."), "Kenji did that
+  too." in shot 6, "You want to go, too." in shot 7, his name on the ringing phone, and shot 9 made again with one thread clearly cut. The three new
+  lines are Chatterbox seed 2 of three, picked by Claude on pitch and not yet confirmed by Shreya.
+- **The film is one cut list** (`stories/round-one/final_cut.json`, `python -m scripts.film.final_cut`), so every choice is in a file and it can be made again.
+
+## 2026-12-25 (UTC): the sound model's effects are mostly unusable, so the film's rain is written in code
+
+- **HunyuanVideo-Foley xxl ran on a T4** with the pinned setup, 12 of 12 effects in 34 minutes with setup and download. None is silent by our check.
+- **Judged from spectrograms, not by ear** (Claude cannot listen): 6 and 12 hold speech-like babble although the negative prompt says no voices, 7 is held musical
+  chords, 4 is a rumble near full scale, 10 a loud steady hum; 3 and 11 are close to nothing. A silence check passes all of these, so it was the wrong check
+  on its own. Only shot 1's faint ticks are kept, since they could be needles.
+- **Instead, one rain track runs under the scene** (`room_sound.rain`), at each shot's own level and unbroken across the cuts, louder at the window in shot 7, and it
+  ends when the window opens to sunlight in shot 10. After that, only quiet air. The snip and the ringing phone were already code.
+- **The pickup shots get no effects run,** which saves its GPU time.
+
+## 2026-12-25 (UTC): the three pickup pictures, and what in them is drawn by code (Shreya: "yes i like the pictures")
+
+- **Drawn on Kaggle:** 18 shot pictures (three shots, six seeds) and 8 design pictures, median 48.724 s per shot picture, 1,477.7 s of session (0.41 GPU hours, ~7.8 so
+  far of 10). `stills_round-one-pickups_film.json`. No shot worked as drawn, so all three were finished on the Mac. Scripts and sources are in
+  `stories/round-one-pickups/chosen/`.
+- **The photo (new opening shot):** the boy in the frame comes from a separate design picture, placed in and dimmed to the room's light, and a second small photo is
+  taken off the desk (`one_photo.py`). The model's own boy had his eyes closed, which reads as a memorial portrait, and Kenji is alive.
+- **The thread (shot 9):** none of the six pictures has a thread between the blades, and in most the scissors are broken (Claude's eye). The best pair is cropped to the
+  hand and blades, and one red thread is drawn through them (`thread.py`).
+- **The phone (shot 11B):** the hand and blank phone are the model's; the screen, the call and the slow push in are code (`phone_call.py`), so this clip needs no GPU.
+- **Shot 9 is filmed twice** from the same picture and words with two seeds (`again` in `chosen.json`), since a clean cut is the hardest motion here. The fallback is
+  to animate the snip in code.
+
+## 2026-12-25 (UTC): the last three clips, and the finished film
+
+- **One Kaggle run,** the photo once and the thread twice: 3,628.7 s of session (1.01 GPU hours, ~8.8 in all of 10). 1,091.7 s, 880.6 s and 883.8 s a clip
+  (`stories/round-one-pickups/clips/*.json`). No more GPU runs are planned for this film.
+- **The photo:** a slow, clean move in; Kenji's picture stays still inside the frame, as the motion line asked.
+- **The thread, seed 1:** the blades close, but the thread comes loose from above the scissors instead of between them. Not used.
+- **The thread, seed 2 (used):** cut between the blades, one end up and one down, but a loose third bit of thread grows sideways out of the cut. It is taken out
+  of 35 frames by `one_cut.py`, which fills along the blade's direction. Two simpler fills failed by eye: inpainting smeared steel into the dark, and copying
+  a matching patch left visible blocks.
+- **Timing:** the first frame is held 0.5 s, so the blades close just after "Go on, then."; the snip sounds 1.24 s into the shot, as they meet.
+- **Scores for all 14 clips** (`film_round-one_clips.json`): the camera move reads as planned in 11 of 14, all 8 moving shots and 3 of 6 static ones; shot size in 9 of 14; both
+  in 6. The three static misses: shot 4's fingers and shot 9's scissors move while the camera does not (the grader's known limit), and shot 11B really does push
+  in, because `phone_call.py` adds that move although the plan says static.
+- **Drawn or changed by code in this film:** shot 0's photo, shot 5's painted-out figure, shot 9's thread and its clean cut, all of shot 11B's screen and movement, the title, the
+  rain, the snip and the ringing phone.
+
+## 2026-12-25: no voices, and the film on the research page
+
+- **The voices are out (Shreya: "remove the voices theyre bad").** The cut list has `"voices": false`; the nine lines and their recordings stay, so one word
+  brings them back. Picture and timing are unchanged. Without lines the music never dips; the film measures -21.4 LUFS with a peak of -8.3 dBFS.
+- **On the page:** `python -m scripts.film.release` makes the film again, a 6.5 MB web copy in `site/film/`, a poster, and `film_round-one_release.json`.
+- **Claims corrected.** The page and the README said our models find each shot's reference frame and pick the best still, and that a LoRA per character is
+  the film's top tier. In this film the reference frames were tested and not used, the final pictures were picked by eye (suggested by Claude, approved by
+  Shreya), and the LoRA was never trained. The page now says so, and shows how often the film kept its plan.
+- **GPU time is 8.64 hours,** not the ~8.8 written above. That running total had passed a rounded-up figure from one session to the next. The eight sessions
+  are listed in `shoot_gpu_hours_round-one.json`.
+- **This computer's folder path** was in 18 result files that are also on the public `main`. `save_results` now writes paths relative to the project, and the
+  files are cleaned. Older commits on `main` still have it.
+- **HunyuanVideo-1.5's license** (Tencent Hunyuan Community License) claims no rights in outputs, asks that public posts say they are machine generated
+  (the page does), and says outputs may not be displayed in the EU, the UK or South Korea. A public page can be opened from there. Shreya
+  was told and decided to keep the film on the page.
+- **Published without two things.** The paper and slides drafts stay on this computer (no paper plans for now), so the public `main` gets this work as one
+  commit without them. The five trailer frames on the live-action error cards were never approved for the public page, so the cards show their text only
+  (`SHOW_LIVE_ERROR_FRAMES` in `scripts/research_page.py`).
 
 ## Open
 

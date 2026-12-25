@@ -195,13 +195,16 @@ def main() -> list[Path]:
 if __name__ == "__main__":
     import argparse
     import sys
-    ap = argparse.ArgumentParser(description="Tables for the README and paper from data/outputs/*.json.")
+    ap = argparse.ArgumentParser(description="Tables from data/outputs/*.json, then the README, paper and slides that use them.")
     ap.add_argument("--site", action="store_true",
                     help="also rebuild the research page's numbers and sample frames (scripts/research_page.py)")
     args = ap.parse_args()
     main()
+    sys.path.insert(0, str(ROOT))
     if args.site:
-        sys.path.insert(0, str(ROOT))
         from scripts import research_page
         for p in research_page.build():
             print(p.relative_to(ROOT))
+    from scripts import write_up  # last: it reads the numbers the page build just wrote
+    for p in write_up.main():
+        print(p.relative_to(ROOT))

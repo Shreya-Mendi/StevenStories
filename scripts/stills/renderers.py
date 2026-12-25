@@ -43,6 +43,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from scripts.colab_session import gpu_gb
 from scripts.stills.models import (
     DIFFUSERS_VERSION, IP_ADAPTER_PLUS, IP_ADAPTER_SCALE, SCHEDULERS, VIDEOX_FUN, Candidate, Weights,
 )
@@ -52,6 +53,8 @@ VIDEOX_DIR = Path(os.environ.get("VIDEOX_FUN_DIR", "/content/VideoX-Fun"))
 XINSIR_MODE = {"pose": 0, "depth": 1}     # ControlNetPlus and ProMax: 0 openpose, 1 depth
 SDXL_TOKENS = 77
 CHUNK_TOKENS = SDXL_TOKENS - 2            # start and end tokens take two of the 77
+# UNet, ControlNet and text encoders are ~10 GB in fp16 (inferred), and SDXL's VAE decodes in fp32 on top.
+SDXL_OFFLOAD_BELOW_GB = 20.0
 UNION_CACHE = Path(os.environ.get("UNION_CACHE", Path.home() / ".cache" / "almighty-steven" / "union"))
 
 
@@ -79,6 +82,16 @@ def union_folder(weights: Weights, snapshot: Path | None = None, cache: Path | N
             link.unlink()
         link.symlink_to((snapshot / src).resolve())
     return out
+
+
+def box_mask(box, width: int, height: int) -> Image.Image:
+    """White inside the box (left, top, right, bottom as fractions of the frame), black outside."""
+    x0, y0, x1, y1 = box
+    if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):
+        raise ValueError(f"not a box inside the frame: {box}")
+    mask = Image.new("L", (width, height), 0)
+    mask.paste(255, (round(x0 * width), round(y0 * height), round(x1 * width), round(y1 * height)))
+    return mask
 
 
 def chunk_prompt(prompt: str, count_tokens, limit: int = CHUNK_TOKENS) -> list[str]:
@@ -314,7 +327,12 @@ class SdxlUnionRenderer:
             self.pipe.load_ip_adapter(str(ip), subfolder="sdxl_models",
                                       weight_name="ip-adapter-plus_sdxl_vit-h.safetensors")
             self.pipe.set_ip_adapter_scale(IP_ADAPTER_SCALE)
-        self.pipe.to(device)
+        gb = gpu_gb() if device.startswith("cuda") else None
+        if gb is not None and gb < SDXL_OFFLOAD_BELOW_GB:
+            self.pipe.enable_model_cpu_offload()            # one part on the GPU at a time; same pictures
+            log(f"{cand.label}: {gb:.1f} GB card, so its parts take turns on the GPU")
+        else:
+            self.pipe.to(device)
         self.adapters: dict[str, str] = {}
 
     def use_loras(self, loras: list[tuple[str, float]]) -> None:
@@ -376,6 +394,11 @@ class SdxlUnionRenderer:
             # nobody in frame its scale goes to 0 for that render.
             self.pipe.set_ip_adapter_scale(IP_ADAPTER_SCALE if refs else 0.0)
             kwargs["ip_adapter_image"] = refs[0] if refs else Image.new("RGB", (224, 224))
+            if refs and request.get("reference_box"):       # the reference acts only inside this part of the frame
+                from diffusers.image_processor import IPAdapterMaskProcessor
+                mask = box_mask(request["reference_box"], cand.width, cand.height)
+                kwargs["cross_attention_kwargs"] = {"ip_adapter_masks": IPAdapterMaskProcessor().preprocess(
+                    [mask], height=cand.height, width=cand.width)}
         request["prompt_tokens"] = self.prompt_tokens(request["prompt"])
         with torch.no_grad():
             return self.pipe(**kwargs).images[0]

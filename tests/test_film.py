@@ -120,6 +120,19 @@ def test_edge_voice_is_used_cached_and_retired_names_resolve(tmp_path, fake_edge
     assert line.file_s > line.spoken_s
 
 
+def test_a_line_can_wait_for_its_moment_in_the_shot():
+    shots = [{"id": "A", "lines": [{"speaker": "X", "text": "one"}]}, {"id": "B", "lines": [{"speaker": "Y", "text": "two"}]},
+             {"id": "C"}]
+    segs = timeline.layout([("A", "shot", 2.0, 0), ("B", "shot", 4.0, 0), ("C", "shot", 1.0, 0)], FPS)
+    times = edit.line_times("B=1.5", {"shots": shots})
+    a, b = timeline.schedule_lines(segs, shots, {("A", 0): 0.5, ("B", 0): 1.0}, FPS, line_at=times)
+    assert a.start_s == timeline.LEAD_IN_S and b.start_s == 3.5 and b.delay_s == 0 and b.overrun_s == 0
+    assert edit.line_times("", {"shots": shots}) == {}
+    with pytest.raises(ValueError, match="no spoken line"):
+        edit.line_times("C=1", {"shots": shots})
+
+
+
 def test_say_fallback_when_edge_fails_or_offline(tmp_path, fake_edge, monkeypatch):
     said = []
     monkeypatch.setattr(voice, "say_synthesize", lambda text, v, out: (said.append(v), tone_wav(out, 0.5)))

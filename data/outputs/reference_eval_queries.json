@@ -36,7 +36,7 @@
   "git_commit": "6ea1276aa58eae2219f92e95a35c41c51857c43e",
   "code_sha256": "5e74029436f42f61d90a3a647263a273a159037da45d3adaa367de02afcde71a",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/scripts/reference/find_reference.py"
+    "scripts/reference/find_reference.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-19T23:04:57-0500",

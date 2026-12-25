@@ -1,0 +1,34 @@
+{
+  "model": "hunyuan15-i2v-480p-distilled",
+  "style": "anime",
+  "shot_id": "S01_09B",
+  "move": "static",
+  "graded_class": "static",
+  "camera_control": {
+    "mode": "prompt",
+    "lora_repo": null,
+    "lora_weight": null
+  },
+  "prompt": "The scissor blades snap shut on the taut red thread and cut it in two, and the two cut ends spring apart, one up and one down, and fall away out of the picture. Dark blue background, bright light along the steel blades. Soft hand-painted present-day Japan. The camera holds perfectly still, a locked-off tripod shot. Anime style, hand-drawn 2D cel animation.",
+  "seed": 909766061,
+  "base_seed": 0,
+  "seconds": 883.8,
+  "num_frames": 85,
+  "fps": 24,
+  "width": 816,
+  "height": 480,
+  "planned_frames": 85,
+  "clip_seconds": 3.542,
+  "capped": false,
+  "duration_s": 3.5,
+  "codec": "h264",
+  "memory_plan": "two_gpus",
+  "characters": [
+    "TETSUO"
+  ],
+  "people_in_frame": 1,
+  "scale": "ECS",
+  "still": "/tmp/almighty-steven/stories/round-one-pickups/stills/anime/S01_09B.png",
+  "clip": "S01_09B.mp4",
+  "created": "2026-12-25T17:48:11+0000"
+}

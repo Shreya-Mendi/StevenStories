@@ -1,0 +1,294 @@
+{
+  "stage": "shotcheck",
+  "model": "resnet50_full",
+  "split": "test",
+  "n": {
+    "frames": 514,
+    "films": 118,
+    "wrong": 74
+  },
+  "metrics": {
+    "slices": {
+      "frames": 514,
+      "films": 118,
+      "errors": 74,
+      "rerun_matches_saved_labels": 1.0,
+      "one_size_off": 65,
+      "errors_by_true_size": {
+        "ECS": 11,
+        "CS": 27,
+        "MS": 11,
+        "FS": 15,
+        "LS": 10
+      },
+      "frames_by_true_size": {
+        "ECS": 111,
+        "CS": 116,
+        "MS": 108,
+        "FS": 94,
+        "LS": 85
+      },
+      "pairs": [
+        [
+          "CS->MS",
+          14
+        ],
+        [
+          "CS->ECS",
+          12
+        ],
+        [
+          "LS->FS",
+          9
+        ],
+        [
+          "ECS->CS",
+          8
+        ],
+        [
+          "FS->MS",
+          7
+        ],
+        [
+          "FS->LS",
+          6
+        ],
+        [
+          "MS->CS",
+          6
+        ],
+        [
+          "MS->FS",
+          3
+        ],
+        [
+          "MS->ECS",
+          2
+        ],
+        [
+          "ECS->LS",
+          2
+        ],
+        [
+          "CS->FS",
+          1
+        ],
+        [
+          "ECS->MS",
+          1
+        ],
+        [
+          "FS->CS",
+          1
+        ],
+        [
+          "FS->ECS",
+          1
+        ],
+        [
+          "LS->ECS",
+          1
+        ]
+      ],
+      "classical_same_wrong_label": 33,
+      "classical_also_wrong": 50,
+      "confidence": {
+        "median_p_max_correct": 0.9416,
+        "median_p_max_wrong": 0.6667
+      },
+      "letterbox": {
+        "frames": 188,
+        "error_with_bars": 0.1649,
+        "error_without_bars": 0.1319
+      },
+      "qwen_also_wrong": 41,
+      "qwen_agrees_with_resnet": 28,
+      "abstain": {
+        "cutoff_from_val": 0.5322,
+        "val_share_held": 0.1,
+        "test_share_held": 0.0642,
+        "test_frames_held": 33,
+        "errors_held": 14,
+        "error_rate_on_kept": 0.1247,
+        "held_frames": [
+          "tt2036401_shot_0034_3",
+          "tt2042559_shot_0035_3",
+          "tt2059193_shot_0025_3",
+          "tt2062589_shot_0045_3",
+          "tt2062661_shot_0014_5",
+          "tt2072227_shot_0012_3",
+          "tt2072933_shot_0008_3",
+          "tt2076897_shot_0013_3",
+          "tt2077904_shot_0059_3",
+          "tt2103281_shot_0018_3",
+          "tt2109184_shot_0024_3",
+          "tt2114440_shot_0007_0",
+          "tt2120152_shot_0044_3",
+          "tt2130114_shot_0014_3",
+          "tt2145719_shot_0003_3",
+          "tt2166934_shot_0049_3",
+          "tt2182241_shot_0036_4",
+          "tt2184338_shot_0024_3",
+          "tt2187161_shot_0062_3",
+          "tt2203939_shot_0048_3",
+          "tt2207484_shot_0012_3",
+          "tt2214852_shot_0013_3",
+          "tt2232578_shot_0006_3",
+          "tt2245151_shot_0015_3",
+          "tt2245151_shot_0072_3",
+          "tt2263640_shot_0020_3",
+          "tt2278668_shot_0011_3",
+          "tt2278668_shot_0015_3",
+          "tt2278668_shot_0022_3",
+          "tt2278668_shot_0050_3",
+          "tt2281215_shot_0087_3",
+          "tt2298780_shot_0056_3",
+          "tt2298780_shot_0067_3"
+        ]
+      },
+      "wide_shortcut": {
+        "LS_with_person": {
+          "n": 19,
+          "error": 0.3684
+        },
+        "LS_no_person": {
+          "n": 66,
+          "error": 0.0455
+        },
+        "FS_with_person": {
+          "n": 83,
+          "error": 0.1205
+        },
+        "FS_no_person": {
+          "n": 11,
+          "error": 0.4545
+        }
+      },
+      "errors_with_confidence_0.9_or_more": 12,
+      "errors_at_3_sizes": 39,
+      "ecs_cs_errors": 20,
+      "blank_frames": [
+        "tt2059193_shot_0025_3"
+      ]
+    },
+    "mispredictions": [
+      {
+        "number": 1,
+        "frame": "tt2114440_shot_0007_0",
+        "path": "trailershotscale/images/tt2114440_shot_0007_0.jpg",
+        "film": "tt2114440",
+        "kind": "not a shot",
+        "label": "ECS",
+        "pred": "LS",
+        "confidence": 0.2759,
+        "p_label": 0.2672,
+        "classical": "ECS",
+        "qwen": "LS",
+        "people": 0,
+        "tallest_person": 0.0,
+        "classes_apart": 4,
+        "held_by_abstain": true,
+        "cause": "This is not a shot of anything. It is a black title card with a line of Turkish text, and the dataset labels it ECS anyway. The test set also holds a pure white frame labeled MS. With no person and no scene there is no size to read, and the model's confidence shows it: 0.28 here, against a median of 0.94 on frames it gets right.",
+        "mitigation": "Drop blank frames and title cards before training and testing. In the app, say \"not sure\" instead of a size when confidence is low. A cut-off picked on the validation split to hold back 10% of frames holds back 6% of test frames, which contain 14 of the 74 errors, this card and the white frame among them.",
+        "mitigation_tested": true
+      },
+      {
+        "number": 2,
+        "frame": "tt2089723_shot_0011_3",
+        "path": "trailershotscale/images/tt2089723_shot_0011_3.jpg",
+        "film": "tt2089723",
+        "kind": "the ECS/CS line",
+        "label": "ECS",
+        "pred": "CS",
+        "confidence": 0.6593,
+        "p_label": 0.3349,
+        "classical": "CS",
+        "qwen": "CS",
+        "people": 2,
+        "tallest_person": 0.9506,
+        "classes_apart": 1,
+        "held_by_abstain": false,
+        "cause": "A face with the shoulders showing is labeled an extreme close-up. Our grader, the classical model and Qwen all call it a close-up. Where ECS stops and CS starts is a judgment call, and 20 of the 74 errors sit on that one line.",
+        "mitigation": "Grade at three sizes (close, medium, wide) wherever the shot plan only needs that, as the anime grader already does; at three sizes 35 of the 74 errors go away. For five sizes, write the ECS rule down (for example, part of the face is cut off) and relabel the frames near the line.",
+        "mitigation_tested": false
+      },
+      {
+        "number": 3,
+        "frame": "tt2107648_shot_0036_3",
+        "path": "trailershotscale/images/tt2107648_shot_0036_3.jpg",
+        "film": "tt2107648",
+        "kind": "bodies hidden by a table",
+        "label": "FS",
+        "pred": "MS",
+        "confidence": 0.9682,
+        "p_label": 0.0292,
+        "classical": "FS",
+        "qwen": "MS",
+        "people": 4,
+        "tallest_person": 0.8686,
+        "classes_apart": 1,
+        "held_by_abstain": false,
+        "cause": "A family eats at a table, and the label is a full shot. The table hides everyone below the waist, so the picture looks like a medium shot, and Qwen calls it medium too. The label goes by how far back the camera is, with the whole table and the room in view, while the model can only measure how much body it sees. It is one of 12 errors made with 0.9 confidence or more.",
+        "mitigation": "Teach the difference between a body hidden by furniture and a body cut by the frame edge. The pose model in the reference stage already finds hips and knees, so the grader can be given that signal and more seated group frames in train.",
+        "mitigation_tested": false
+      },
+      {
+        "number": 4,
+        "frame": "tt2203939_shot_0046_3",
+        "path": "trailershotscale/images/tt2203939_shot_0046_3.jpg",
+        "film": "tt2203939",
+        "kind": "a person in a long shot",
+        "label": "LS",
+        "pred": "FS",
+        "confidence": 0.7036,
+        "p_label": 0.2824,
+        "classical": "FS",
+        "qwen": "LS",
+        "people": 13,
+        "tallest_person": 0.3128,
+        "classes_apart": 1,
+        "held_by_abstain": false,
+        "cause": "A beach with 13 people on it, the tallest only 31% of the picture height, is labeled a long shot and called a full shot. On the wide end the grader seems to decide by whether anyone is in the picture, not by how big they are: long shots with a person in them are wrong 37% of the time (n=19), long shots without one only 5% (n=66), and full shots without a person 45% (n=11).",
+        "mitigation": "Give the grader the tallest person's height, which the reference stage's detector already measures, and add long shots with people in them to train, so person size and not person presence decides between FS and LS.",
+        "mitigation_tested": false
+      },
+      {
+        "number": 5,
+        "frame": "tt2187114_shot_0020_3",
+        "path": "trailershotscale/images/tt2187114_shot_0020_3.jpg",
+        "film": "tt2187114",
+        "kind": "a doubtful label",
+        "label": "FS",
+        "pred": "LS",
+        "confidence": 0.9043,
+        "p_label": 0.0864,
+        "classical": "FS",
+        "qwen": "LS",
+        "people": 0,
+        "tallest_person": 0.0,
+        "classes_apart": 1,
+        "held_by_abstain": false,
+        "cause": "A city skyline at dusk with one car on the highway is labeled a full shot. Our grader says long shot, and so does Qwen, which never saw these labels. On 28 of the 74 errors Qwen picks the same wrong answer as our grader, so some test labels are likely wrong rather than the model.",
+        "mitigation": "Have a person relabel those 28 frames blind, the way the anime test labels were checked, and report the score on both label sets. Until then the top of the results table carries some label noise.",
+        "mitigation_tested": false
+      }
+    ]
+  },
+  "config": {
+    "abstain_share_on_val": 0.1,
+    "blank_rule": "grayscale std < 2",
+    "people": "YOLOX-L person boxes (reference stage), black bars trimmed",
+    "probabilities": "checkpoint re-run on the Mac; must reproduce the saved A100 labels"
+  },
+  "seed": 0,
+  "seconds": 70.89,
+  "git_commit": "23905db4994a24fae767da008fd6511321e1c613",
+  "code_sha256": "c7dbce915e79926d91f93e431a09d6e43edaff3d344ad763b6c1b61bdb11c18c",
+  "code_files": [
+    "scripts/shotcheck/frames.py",
+    "scripts/shotcheck/live_errors.py",
+    "scripts/shotcheck/train_deep_learning.py"
+  ],
+  "python": "3.13.7",
+  "created": "2026-12-20T04:08:41-0500"
+}

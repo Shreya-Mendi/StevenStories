@@ -306,24 +306,52 @@ function sampleStrip(M, host) {
   }).filter(Boolean));
 }
 
+const misLabel = (i) => el("p", { class: "hand-label" }, `Misprediction ${String(i + 1).padStart(2, "0")}`);
+const fixBox = (e) => el("div", { class: "takeaway" }, el("b", {}, e.tested ? "Fix (measured): " : "Fix: "), e.mitigation);
+
+function frameCard(e, i, f, alt, name, extra) {
+  const off = `${e.classes_apart} ${e.classes_apart === 1 ? "size" : "sizes"} off`;
+  return el("article", { class: "sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20 flex flex-col" },
+    ...(e.image ? [el("img", { src: e.image, alt, loading: "lazy",
+                               class: "sticker-img w-full aspect-video object-cover rounded-lg bg-surface-high mb-5" })] : []),
+    misLabel(i),
+    el("div", { class: "flex flex-wrap gap-1.5 mb-3" },
+      el("span", { class: "pill p-none" }, "label " + e.label),
+      el("span", { class: "pill p-safety" }, "predicted " + e.pred),
+      el("span", { class: e.classes_apart > 1 ? "pill p-accel" : "pill p-cmc" }, off), ...(extra || [])),
+    el("p", { class: "text-sm text-fg-muted leading-relaxed" }, e.cause),
+    fixBox(e),
+    el("div", { class: "credit mt-auto pt-3" }, f.link ? el("a", { href: f.link, rel: "noopener" }, f.credit) : name));
+}
+
 function errorCards(R, M, host) {
   const byFile = Object.fromEntries(M.files.map((f) => [f.file, f]));
   host.replaceChildren(...R.anime.errors.written_up.map((e, i) => {
-    const f = byFile[e.image] || {};
     const name = e.franchise.replace(/\b\w/g, (c) => c.toUpperCase());
-    const off = `${e.classes_apart} ${e.classes_apart === 1 ? "size" : "sizes"} off`;
-    return el("article", { class: "sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20 flex flex-col" },
-      el("img", { src: e.image, alt: `Anime frame from ${name}, labeled ${e.label}, predicted ${e.pred}`, loading: "lazy",
-                  class: "sticker-img w-full aspect-video object-cover rounded-lg bg-surface-high mb-5" }),
-      el("p", { class: "hand-label" }, `Misprediction ${String(i + 1).padStart(2, "0")}`),
-      el("div", { class: "flex flex-wrap gap-1.5 mb-3" },
-        el("span", { class: "pill p-none" }, "label " + e.label),
-        el("span", { class: "pill p-safety" }, "predicted " + e.pred),
-        el("span", { class: e.classes_apart > 1 ? "pill p-accel" : "pill p-cmc" }, off)),
-      el("p", { class: "text-sm text-fg-muted leading-relaxed" }, e.cause),
-      el("div", { class: "takeaway" }, el("b", {}, "Fix: "), e.mitigation),
-      el("div", { class: "credit mt-3" }, f.link ? el("a", { href: f.link, rel: "noopener" }, f.credit) : name));
+    return frameCard(e, i, byFile[e.image] || {}, `Anime frame from ${name}, labeled ${e.label}, predicted ${e.pred}`, name);
   }));
+}
+
+function liveErrorCards(R, M, host) {
+  const byFile = Object.fromEntries(M.files.map((f) => [f.file, f]));
+  host.replaceChildren(...R.shotcheck.errors.written_up.map((e, i) =>
+    frameCard(e, i, byFile[e.image] || {}, `Trailer frame (${e.kind}), labeled ${e.label}, predicted ${e.pred}`, e.film,
+              [el("span", { class: "pill p-none" }, `confidence ${e.confidence.toFixed(2)}`)])));
+}
+
+function breakdownErrorCards(R, host) {
+  host.replaceChildren(...R.breakdown.errors.written_up.map((e, i) =>
+    el("article", { class: "sticker bg-surface-lowest p-5 rounded-xl border border-outline-v/20 flex flex-col" },
+      misLabel(i),
+      el("div", { class: "flex flex-wrap gap-1.5 mb-3" },
+        el("span", { class: "pill p-cmc" }, e.head),
+        el("span", { class: "pill p-none" }, "label " + e.gold),
+        el("span", { class: "pill p-safety" }, "predicted " + e.pred)),
+      el("div", { class: "script mb-4" }, ...e.quotes.map((q) =>
+        el("p", { class: q.mark ? "mark" : "" }, q.note ? el("span", { class: "note" }, q.note) : "", q.text))),
+      el("p", { class: "text-sm text-fg-muted leading-relaxed" }, e.cause),
+      fixBox(e),
+      el("div", { class: "credit mt-auto pt-3" }, `${e.film}, MovieSum test split${e.classical_same ? " · the classical model made the same mistake" : ""}`))));
 }
 
 function credits(M) {
@@ -400,8 +428,8 @@ function pipeline() {
 async function main() {
   pipeline();
   const [R, M] = await Promise.all([
-    fetch("results.json").then((r) => r.json()),
-    fetch("media/samples/manifest.json").then((r) => r.json()).catch(() => ({ files: [], rule: "" })),
+    fetch("results.json", { cache: "no-cache" }).then((r) => r.json()),
+    fetch("media/samples/manifest.json", { cache: "no-cache" }).then((r) => r.json()).catch(() => ({ files: [], rule: "" })),
   ]);
   fillNumbers(R);
   const tables = { breakdown: tableBreakdown, "breakdown-sweep": tableBreakdownSweep, shotcheck: tableShotcheck, anime: tableAnime };
@@ -413,6 +441,8 @@ async function main() {
   document.querySelectorAll("[data-chart]").forEach((h) => charts[h.dataset.chart](R, h));
   document.querySelectorAll('[data-samples="class"]').forEach((h) => sampleStrip(M, h));
   document.querySelectorAll('[data-errors="anime"]').forEach((h) => errorCards(R, M, h));
+  document.querySelectorAll('[data-errors="live"]').forEach((h) => liveErrorCards(R, M, h));
+  document.querySelectorAll('[data-errors="breakdown"]').forEach((h) => breakdownErrorCards(R, h));
   credits(M);
   document.documentElement.dataset.ready = "1";
 }

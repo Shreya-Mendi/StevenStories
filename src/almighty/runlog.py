@@ -9,6 +9,7 @@ code hash is what ties a number to the exact code).
 import hashlib
 import json
 import platform
+import re
 import subprocess
 import time
 from pathlib import Path
@@ -35,6 +36,11 @@ def git_commit() -> str | None:
         return None
 
 
+def without_home(text: str) -> str:
+    """Paths inside the project become relative to it: the result files are public, this computer's folders are not."""
+    return re.sub(re.escape(str(ROOT)) + r"/(?:\.claude/worktrees/[^/\s\"]+/)?", "", text)
+
+
 def save_results(name: str, *, stage: str, model: str, split: str, n: dict, metrics: dict,
                  code_files: list[str | Path], config: dict | None = None, seed: int | None = None,
                  seconds: float | None = None, extra: dict | None = None) -> Path:
@@ -52,5 +58,5 @@ def save_results(name: str, *, stage: str, model: str, split: str, n: dict, metr
     }
     OUTPUTS.mkdir(parents=True, exist_ok=True)
     path = OUTPUTS / f"{name}.json"
-    path.write_text(json.dumps(record, indent=2))
+    path.write_text(without_home(json.dumps(record, indent=2)))
     return path

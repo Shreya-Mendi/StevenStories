@@ -21,7 +21,7 @@
   "git_commit": null,
   "code_sha256": "48e52efc9e25c3378ca9f8220d0bf767f1b19e0ca60aed1703c08b662d382e13",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/scripts/shotcheck/anime_labels.py"
+    "scripts/shotcheck/anime_labels.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-18T04:04:24-0500",

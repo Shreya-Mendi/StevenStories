@@ -18,8 +18,8 @@
   "git_commit": "6ea1276aa58eae2219f92e95a35c41c51857c43e",
   "code_sha256": "3c26b7322dd91820065595f7519acd91c46e88fce42c2e63337012982b7b4a44",
   "code_files": [
-    "/Users/shreyamendi/almighty-steven/.claude/worktrees/agent-afb6cd9d1293f54ab/scripts/film/voice.py",
-    "/Users/shreyamendi/almighty-steven/.claude/worktrees/agent-afb6cd9d1293f54ab/scripts/story/interview.py"
+    "scripts/film/voice.py",
+    "scripts/story/interview.py"
   ],
   "python": "3.13.7",
   "created": "2026-12-19T23:10:58-0500",
